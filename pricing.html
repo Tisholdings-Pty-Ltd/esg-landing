@@ -13,15 +13,11 @@ header{border-bottom:1px solid #e8e8e8;background:#fff;position:sticky;top:0;z-i
 nav a{font-size:.8rem;color:#666;text-decoration:none;margin-left:1.5rem}
 nav a:hover{color:#d4af37}
 nav a.active{color:#d4af37;font-weight:600}
-
-/* Hero */
 .hero{text-align:center;padding:3.5rem 1.5rem 2rem;background:linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%);color:#fff}
 .hero h1{font-size:2rem;font-weight:700;margin-bottom:.5rem;letter-spacing:-.02em}
-.hero p{font-size:.9rem;color:rgba(255,255,255,.7);max-width:560px;margin:0 auto 1.75rem;line-height:1.6}
+.hero p{font-size:.9rem;color:rgba(255,255,255,.7);max-width:620px;margin:0 auto 1.75rem;line-height:1.6}
 .badge-row{display:flex;justify-content:center;gap:.75rem;flex-wrap:wrap;margin-bottom:1.5rem}
 .badge{font-size:.6rem;padding:.3rem .7rem;border-radius:20px;background:rgba(212,175,55,.15);color:#d4af37;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
-
-/* Toggle */
 .toggle-wrap{display:flex;align-items:center;justify-content:center;gap:.75rem;margin-bottom:.5rem}
 .toggle-label{font-size:.8rem;color:rgba(255,255,255,.6);cursor:pointer;transition:color .2s}
 .toggle-label.active{color:#fff;font-weight:600}
@@ -30,10 +26,19 @@ nav a.active{color:#d4af37;font-weight:600}
 .toggle::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;background:#fff;border-radius:50%;transition:transform .3s}
 .toggle.on::after{transform:translateX(22px)}
 .save-tag{font-size:.65rem;color:#22c55e;font-weight:600;margin-left:.25rem}
-
+section{max-width:1200px;margin:0 auto;padding:2rem 1.5rem}
+.sec-title{font-size:1.35rem;font-weight:700;text-align:center;margin-bottom:.35rem;color:#1a1a1a}
+.sec-sub{font-size:.8rem;color:#888;text-align:center;max-width:600px;margin:0 auto 2rem;line-height:1.6}
+/* Lifecycle */
+.lifecycle{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;margin-bottom:1rem}
+.lc-step{background:#fff;border:1px solid #e8e8e8;border-radius:14px;padding:1.25rem 1rem;text-align:center;position:relative;transition:all .3s}
+.lc-step:hover{box-shadow:0 6px 24px rgba(0,0,0,.06);transform:translateY(-2px)}
+.lc-num{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#d4af37,#e8cc6e);color:#000;font-size:.7rem;font-weight:700;display:inline-grid;place-items:center;margin-bottom:.6rem}
+.lc-name{font-size:.8rem;font-weight:700;color:#1a1a1a;margin-bottom:.25rem}
+.lc-desc{font-size:.62rem;color:#999;line-height:1.5}
+.lc-arrow{position:absolute;right:-12px;top:50%;transform:translateY(-50%);color:#d4af37;font-size:.9rem;font-weight:700}
 /* Plans Grid */
-.plans-section{max-width:1200px;margin:0 auto;padding:2rem 1.5rem 3rem}
-.plans-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;margin-bottom:3rem}
+.plans-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;margin-bottom:1.5rem}
 .plan-card{background:#fff;border:1px solid #e8e8e8;border-radius:16px;padding:1.75rem 1.5rem;position:relative;transition:all .3s}
 .plan-card:hover{box-shadow:0 8px 30px rgba(0,0,0,.08);transform:translateY(-2px)}
 .plan-card.featured{border:2px solid #d4af37;box-shadow:0 4px 20px rgba(212,175,55,.12)}
@@ -48,219 +53,254 @@ nav a.active{color:#d4af37;font-weight:600}
 .plan-cta.primary{background:linear-gradient(135deg,#d4af37,#e8cc6e);color:#000}
 .plan-cta.primary:hover{box-shadow:0 4px 16px rgba(212,175,55,.3);transform:translateY(-1px)}
 .plan-cta.outline{background:transparent;border:1.5px solid #d4af37;color:#d4af37}
-.plan-cta.outline:hover{background:rgba(212,175,55,.06)}
 .plan-cta.dark{background:#1a1a2e;color:#fff}
 .plan-cta.dark:hover{background:#0f3460}
-.plan-divider{height:1px;background:#eee;margin:1.25rem 0}
-.plan-features{list-style:none;padding:0}
-.plan-features li{font-size:.72rem;color:#555;padding:.3rem 0 .3rem 1.2rem;position:relative;line-height:1.45}
-.plan-features li::before{content:"\2713";position:absolute;left:0;color:#d4af37;font-weight:700;font-size:.7rem}
-.plan-features li.no::before{content:"\2717";color:#ddd}
-.plan-features li.no{color:#ccc}
-
-/* Sections */
-.section{max-width:1200px;margin:0 auto;padding:0 1.5rem 3rem}
-.section-title{font-size:1.25rem;font-weight:700;color:#1a1a1a;margin-bottom:.35rem}
-.section-sub{font-size:.8rem;color:#999;margin-bottom:1.5rem}
-
-/* Add-ons */
-.addons-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
-.addon{background:#fff;border:1px solid #e8e8e8;border-radius:12px;padding:1.25rem;transition:border-color .2s}
-.addon:hover{border-color:#d4af37}
-.addon-icon{font-size:1.25rem;margin-bottom:.5rem}
-.addon-name{font-size:.82rem;font-weight:600;color:#1a1a1a;margin-bottom:.2rem}
-.addon-desc{font-size:.68rem;color:#999;line-height:1.5;margin-bottom:.65rem}
-.addon-price{font-size:.85rem;font-weight:700;color:#d4af37}
-.addon-price span{font-size:.65rem;font-weight:400;color:#999}
-
-/* Sector Modules */
+.plan-divider{height:1px;background:#f0f0f0;margin:1.25rem 0}
+.plan-features{list-style:none;font-size:.7rem;color:#666;line-height:2}
+.plan-features li::before{content:"✓ ";color:#22c55e;font-weight:700}
+/* Agents */
+.agents-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.agent-card{background:#fff;border:1px solid #e8e8e8;border-radius:14px;padding:1.25rem;transition:all .3s}
+.agent-card:hover{box-shadow:0 6px 24px rgba(0,0,0,.06);transform:translateY(-2px)}
+.agent-icon{font-size:1.5rem;margin-bottom:.5rem}
+.agent-name{font-size:.8rem;font-weight:700;color:#1a1a1a;margin-bottom:.25rem}
+.agent-desc{font-size:.65rem;color:#888;line-height:1.5;margin-bottom:.6rem}
+.agent-meta{font-size:.58rem;color:#bbb;display:flex;gap:.75rem}
+.agent-meta span{background:#f5f5f5;padding:.2rem .5rem;border-radius:6px}
+/* Agent Pricing */
+.agent-pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.5rem}
+.ap-card{background:#fff;border:1px solid #e8e8e8;border-radius:14px;padding:1.25rem;text-align:center}
+.ap-segment{font-size:.7rem;font-weight:700;color:#d4af37;text-transform:uppercase;letter-spacing:.06em;margin-bottom:.5rem}
+.ap-range{font-size:1.1rem;font-weight:700;color:#1a1a1a;margin-bottom:.15rem}
+.ap-unit{font-size:.6rem;color:#999;margin-bottom:.5rem}
+.ap-bundle{font-size:.75rem;font-weight:600;color:#1a1a1a;padding:.4rem .75rem;background:#fef9e7;border-radius:8px;display:inline-block}
+.ap-bundle span{font-size:.55rem;color:#22c55e;display:block;margin-top:.15rem}
+/* Sectors */
 .sector-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
-.sector{background:#fff;border:1px solid #e8e8e8;border-radius:12px;padding:1.25rem;transition:all .2s}
-.sector:hover{border-color:#d4af37;box-shadow:0 4px 12px rgba(0,0,0,.04)}
-.sector-tag{font-size:.55rem;text-transform:uppercase;letter-spacing:.08em;color:#fff;background:#1a1a2e;padding:.2rem .5rem;border-radius:4px;display:inline-block;margin-bottom:.5rem;font-weight:600}
-.sector-name{font-size:.88rem;font-weight:700;color:#1a1a1a;margin-bottom:.2rem}
-.sector-desc{font-size:.68rem;color:#999;line-height:1.5;margin-bottom:.65rem}
-.sector-price{font-size:.82rem;font-weight:700;color:#1a1a1a}
-.sector-price span{font-size:.65rem;color:#999;font-weight:400}
-.sector-items{list-style:none;padding:0;margin-top:.5rem}
-.sector-items li{font-size:.65rem;color:#777;padding:.15rem 0 .15rem .9rem;position:relative}
-.sector-items li::before{content:"•";position:absolute;left:0;color:#d4af37}
-
-/* Comparison Table */
-.compare-wrap{overflow-x:auto;margin-top:1.5rem}
-table{width:100%;border-collapse:collapse;font-size:.72rem}
-thead th{background:#1a1a2e;color:#fff;padding:.65rem .75rem;text-align:left;font-weight:600;font-size:.65rem;text-transform:uppercase;letter-spacing:.04em;position:sticky;top:72px}
-thead th:first-child{border-radius:8px 0 0 0}
-thead th:last-child{border-radius:0 8px 0 0}
-tbody td{padding:.6rem .75rem;border-bottom:1px solid #f0f0f0;color:#555}
-tbody tr:hover{background:#fafafa}
-tbody td:first-child{font-weight:600;color:#1a1a1a;font-size:.7rem}
-.check{color:#d4af37;font-weight:700;text-align:center}
-.dash{color:#ddd;text-align:center}
-.cat-row td{background:#f5f5f5;font-weight:700;color:#1a1a1a;font-size:.68rem;text-transform:uppercase;letter-spacing:.04em}
-
-/* Volume Discounts */
-.discount-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
-.discount-card{background:#fff;border:1px solid #e8e8e8;border-radius:12px;padding:1.25rem;text-align:center;transition:all .2s}
-.discount-card:hover{border-color:#d4af37}
-.disc-pct{font-size:1.5rem;font-weight:700;color:#d4af37;margin-bottom:.25rem}
-.disc-term{font-size:.82rem;font-weight:600;color:#1a1a1a;margin-bottom:.15rem}
-.disc-desc{font-size:.68rem;color:#999}
-
-/* Payment */
-.payment-info{background:#fff;border:1px solid #e8e8e8;border-radius:12px;padding:1.75rem;display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:1.5rem}
-.pay-col h4{font-size:.82rem;font-weight:700;color:#1a1a1a;margin-bottom:.5rem}
-.pay-col p{font-size:.72rem;color:#777;line-height:1.6}
-.pay-methods{display:flex;gap:.5rem;margin-top:.5rem;flex-wrap:wrap}
-.pay-method{font-size:.62rem;padding:.25rem .5rem;background:#f5f5f5;border-radius:4px;color:#555;font-weight:500}
-
-/* CTA Bottom */
-.cta-bottom{background:linear-gradient(135deg,#1a1a2e,#0f3460);border-radius:16px;padding:2.5rem;text-align:center;margin-top:3rem;color:#fff}
-.cta-bottom h2{font-size:1.5rem;font-weight:700;margin-bottom:.5rem}
-.cta-bottom p{font-size:.82rem;color:rgba(255,255,255,.7);margin-bottom:1.5rem;max-width:480px;margin-left:auto;margin-right:auto}
-.cta-buttons{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap}
-.cta-btn{padding:.7rem 1.5rem;border-radius:10px;font-size:.8rem;font-weight:600;text-decoration:none;transition:all .2s;border:none;cursor:pointer;font-family:system-ui}
+.sector{background:#fff;border:1px solid #e8e8e8;border-radius:14px;padding:1.25rem}
+.sector:hover{box-shadow:0 6px 24px rgba(0,0,0,.06)}
+.sector-tag{font-size:.55rem;text-transform:uppercase;letter-spacing:.08em;color:#d4af37;font-weight:600}
+.sector-name{font-size:.85rem;font-weight:700;margin:.35rem 0 .2rem}
+.sector-desc{font-size:.65rem;color:#888;line-height:1.5;margin-bottom:.6rem}
+.sector-price{font-size:1rem;font-weight:700;margin-bottom:.5rem}
+.sector-price span{font-size:.6rem;color:#999;font-weight:400}
+.sector-items{list-style:none;font-size:.62rem;color:#666;line-height:2}
+.sector-items li::before{content:"✓ ";color:#22c55e;font-weight:700}
+/* Tier 1 */
+.tier1-wrap{background:linear-gradient(135deg,#1a1a2e,#0f3460);border-radius:20px;padding:2.5rem;color:#fff;margin-top:1rem}
+.tier1-wrap .sec-title{color:#fff}
+.tier1-wrap .sec-sub{color:rgba(255,255,255,.6)}
+.tier1-phases{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem;margin-bottom:1.5rem}
+.t1-phase{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:1.25rem}
+.t1-label{font-size:.55rem;text-transform:uppercase;letter-spacing:.1em;color:#d4af37;font-weight:600;margin-bottom:.4rem}
+.t1-name{font-size:.85rem;font-weight:700;margin-bottom:.35rem}
+.t1-desc{font-size:.65rem;color:rgba(255,255,255,.5);line-height:1.5;margin-bottom:.5rem}
+.t1-price{font-size:.8rem;font-weight:600;color:#d4af37}
+.tier1-summary{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem}
+.t1s-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:1.25rem;text-align:center}
+.t1s-label{font-size:.6rem;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.35rem}
+.t1s-val{font-size:1.25rem;font-weight:700;color:#d4af37}
+.t1s-note{font-size:.6rem;color:rgba(255,255,255,.4);margin-top:.25rem}
+/* Compare */
+.compare-section{overflow-x:auto;margin-top:1rem}
+table{width:100%;border-collapse:collapse;font-size:.7rem;background:#fff;border-radius:14px;overflow:hidden;border:1px solid #e8e8e8}
+th{padding:.75rem 1rem;background:#fafafa;font-weight:600;text-align:left;border-bottom:1px solid #e8e8e8;font-size:.65rem;text-transform:uppercase;letter-spacing:.04em;color:#888}
+th:first-child{text-align:left}
+td{padding:.6rem 1rem;border-bottom:1px solid #f5f5f5;text-align:center;color:#666}
+td:first-child{text-align:left;font-weight:500;color:#1a1a1a}
+.cat-row td{background:#f8f8f8;font-weight:700;color:#1a1a1a;font-size:.65rem;text-transform:uppercase;letter-spacing:.04em}
+.check{color:#22c55e;font-weight:700}
+.dash{color:#ddd}
+/* Volume */
+.volume-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.5rem}
+.vol-card{background:#fff;border:1px solid #e8e8e8;border-radius:14px;padding:1.25rem;text-align:center}
+.vol-pct{font-size:1.5rem;font-weight:700;color:#d4af37}
+.vol-term{font-size:.75rem;font-weight:600;margin:.25rem 0}
+.vol-desc{font-size:.6rem;color:#999}
+/* CTA */
+.bottom-cta{text-align:center;padding:3rem 1.5rem;background:linear-gradient(135deg,#1a1a2e,#0f3460);color:#fff;margin-top:2rem}
+.bottom-cta h2{font-size:1.5rem;font-weight:700;margin-bottom:.5rem}
+.bottom-cta p{color:rgba(255,255,255,.6);font-size:.8rem;margin-bottom:1.5rem;max-width:500px;margin-left:auto;margin-right:auto;line-height:1.6}
+.cta-row{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
+.cta-btn{padding:.75rem 2rem;border-radius:10px;font-size:.8rem;font-weight:600;text-decoration:none;transition:all .2s;border:none;cursor:pointer;font-family:system-ui}
 .cta-btn.gold{background:linear-gradient(135deg,#d4af37,#e8cc6e);color:#000}
-.cta-btn.gold:hover{box-shadow:0 4px 16px rgba(212,175,55,.3)}
-.cta-btn.white{background:transparent;border:1.5px solid rgba(255,255,255,.3);color:#fff}
-.cta-btn.white:hover{border-color:#fff}
-
-footer{border-top:1px solid #e8e8e8;padding:1.25rem 0;text-align:center;background:#fff}
-footer .copy{font-size:.62rem;color:#ccc}
+.cta-btn.ghost{background:transparent;border:1.5px solid rgba(255,255,255,.3);color:#fff}
+/* Credentials */
+.cred-row{display:flex;justify-content:center;gap:2rem;flex-wrap:wrap;margin:1.5rem 0;padding:1rem 0;border-top:1px solid rgba(255,255,255,.1)}
+.cred{font-size:.6rem;color:rgba(255,255,255,.5);text-align:center}
+.cred strong{display:block;color:#d4af37;font-size:.65rem;margin-bottom:.15rem}
+footer{text-align:center;padding:2rem 1.5rem;font-size:.65rem;color:#999;border-top:1px solid #e8e8e8;background:#fff}
 footer a{color:#d4af37;text-decoration:none}
-
 @media(max-width:900px){
-.plans-grid{grid-template-columns:repeat(2,1fr)}
-.addons-grid,.sector-grid,.discount-grid{grid-template-columns:1fr 1fr}
-.payment-info{grid-template-columns:1fr}
+.plans-grid,.agents-grid,.agent-pricing,.tier1-phases,.tier1-summary{grid-template-columns:1fr 1fr}
+.lifecycle{grid-template-columns:1fr;gap:.75rem}
+.lc-arrow{display:none}
+.sector-grid,.volume-grid{grid-template-columns:1fr}
 }
 @media(max-width:600px){
-.plans-grid,.addons-grid,.sector-grid,.discount-grid{grid-template-columns:1fr}
-.hero h1{font-size:1.5rem}
+.plans-grid,.agents-grid,.agent-pricing,.tier1-phases,.tier1-summary{grid-template-columns:1fr}
 }
 </style>
 </head>
 <body>
-
 <header><div class="hdr">
-<a href="/" class="logo"><span class="logo-icon">ESG</span> ESG Navigator</a>
-<nav><a href="/">Home</a><a href="/dashboard.html">Dashboard</a><a href="/assistant.html">Assistant</a><a href="/pricing.html" class="active">Pricing</a><a href="/register.html">Register</a><a href="/training.html">Training</a></nav>
+<a href="index.html" class="logo"><div class="logo-icon">ESG</div>ESG Navigator</a>
+<nav>
+<a href="index.html">Home</a>
+<a href="dashboard.html">Dashboard</a>
+<a href="assistant.html">Assistant</a>
+<a href="pricing.html" class="active">Pricing</a>
+<a href="register.html">Register</a>
+<a href="training.html">Training</a>
+</nav>
 </div></header>
 
 <!-- HERO -->
 <div class="hero">
 <div class="badge-row">
-<span class="badge">IBM Watsonx Partner</span>
-<span class="badge">Anthropic Claude AI</span>
+<span class="badge">IBM Business Partner Plus</span>
+<span class="badge">Anthropic AI</span>
 <span class="badge">AWS Cloud</span>
 <span class="badge">ISO Standards4Sustainability</span>
+<span class="badge">DRATA SOC2</span>
 </div>
-<h1>Simple, Transparent Pricing</h1>
-<p>AI-powered ESG-GRC compliance intelligence built for African enterprises. Choose the plan that fits your organisation.</p>
+<h1>AI-Powered Compliance, Priced for Impact</h1>
+<p>ESG Navigator is a managed, AI-powered compliance engagement — not just software. 8 specialised agents, 641+ assessment questions, and a proven 5-stage lifecycle from assessment to continuous monitoring.</p>
 <div class="toggle-wrap">
-<span class="toggle-label active" id="lbl-m">Monthly</span>
+<span class="toggle-label active" id="lbl-m" onclick="toggleBilling()">Monthly</span>
 <div class="toggle" id="billing-toggle" onclick="toggleBilling()"></div>
-<span class="toggle-label" id="lbl-a">Annual</span>
-<span class="save-tag">Save 12%</span>
+<span class="toggle-label" id="lbl-a" onclick="toggleBilling()">Annual <span class="save-tag">Save 12%</span></span>
 </div>
 </div>
 
-<!-- PLANS -->
-<div class="plans-section">
-<div class="plans-grid" id="plans-grid">
-<!-- Rendered by JS -->
+<!-- 5-STAGE LIFECYCLE -->
+<section>
+<div class="sec-title">The 5-Stage Engagement Lifecycle</div>
+<div class="sec-sub">Every engagement follows a structured journey — from initial assessment through continuous improvement. AI agents orchestrate each stage.</div>
+<div class="lifecycle">
+<div class="lc-step"><div class="lc-num">1</div><div class="lc-name">Assess</div><div class="lc-desc">AI-powered baseline across your compliance frameworks. 641+ structured questions.</div><span class="lc-arrow">→</span></div>
+<div class="lc-step"><div class="lc-num">2</div><div class="lc-name">Analyse</div><div class="lc-desc">Gap identification with severity classification, risk heat maps &amp; supplier ecosystem scan.</div><span class="lc-arrow">→</span></div>
+<div class="lc-step"><div class="lc-num">3</div><div class="lc-name">Recommend</div><div class="lc-desc">30/60/90-day remediation roadmap with checklists, resource &amp; budget estimates.</div><span class="lc-arrow">→</span></div>
+<div class="lc-step"><div class="lc-num">4</div><div class="lc-name">Implement</div><div class="lc-desc">Milestone tracking, evidence collection, approval workflows &amp; consulting support.</div><span class="lc-arrow">→</span></div>
+<div class="lc-step"><div class="lc-num">5</div><div class="lc-name">Monitor</div><div class="lc-desc">Continuous compliance dashboards, automated alerts &amp; quarterly reassessment.</div></div>
 </div>
+</section>
 
-<!-- ADD-ONS -->
-<div class="section">
-<div class="section-title">Consumption Add-Ons</div>
-<div class="section-sub">Scale your plan with additional capacity as you grow</div>
-<div class="addons-grid" id="addons-grid"></div>
-</div>
+<!-- SUBSCRIPTION TIERS -->
+<section>
+<div class="sec-title">Subscription Tiers</div>
+<div class="sec-sub">Platform access level determines your AI agents, dashboards, and support. Annual billing saves 12%.</div>
+<div class="plans-grid" id="plans-grid"></div>
+</section>
+
+<!-- 8 AI AGENTS -->
+<section>
+<div class="sec-title">8 Specialised AI Agents</div>
+<div class="sec-sub">Purpose-built for specific compliance domains. 641+ assessment questions across 12 regulatory frameworks.</div>
+<div class="agents-grid" id="agents-grid"></div>
+<div class="agent-pricing" id="agent-pricing"></div>
+</section>
 
 <!-- SECTOR MODULES -->
-<div class="section">
-<div class="section-title">Sector-Specific Modules</div>
-<div class="section-sub">Deep compliance frameworks tailored to your industry</div>
+<section>
+<div class="sec-title">Sector-Specific Modules</div>
+<div class="sec-sub">Deep compliance coverage tailored to your industry. Add to any subscription tier.</div>
 <div class="sector-grid" id="sector-grid"></div>
+</section>
+
+<!-- TIER 1 ENTERPRISE -->
+<section>
+<div class="tier1-wrap">
+<div class="sec-title">Tier 1 Enterprise Engagement</div>
+<div class="sec-sub">For mining houses, JSE-listed companies &amp; multinationals — a managed programme, not a self-service subscription.</div>
+<div class="tier1-phases">
+<div class="t1-phase"><div class="t1-label">Phase 1 · Weeks 1–4</div><div class="t1-name">Discovery &amp; Assessment</div><div class="t1-desc">Stakeholder alignment, ESG baseline (52 questions), ISO compliance (272 questions), GISTM tailings (164 questions), ISSB climate readiness (48 questions), supplier ecosystem scan (65 per supplier).</div><div class="t1-price">R350K – R900K</div></div>
+<div class="t1-phase"><div class="t1-label">Phase 2 · Weeks 5–8</div><div class="t1-name">Analysis &amp; Roadmap</div><div class="t1-desc">Multi-framework gap analysis, 30/60/90-day remediation roadmap, resource &amp; budget estimation, board-ready executive summary.</div><div class="t1-price">Included or R150K – R400K standalone</div></div>
+<div class="t1-phase"><div class="t1-label">Phase 3 · Months 3–12</div><div class="t1-name">Implementation Support</div><div class="t1-desc">Milestone tracking, evidence collection, quarterly reassessment, regulatory change monitoring. Consulting retainer available.</div><div class="t1-price">Platform + R35K – R250K/month</div></div>
+<div class="t1-phase"><div class="t1-label">Phase 4 · Ongoing</div><div class="t1-name">Continuous Monitoring</div><div class="t1-desc">Real-time compliance dashboards, supplier risk monitoring, annual comprehensive reassessment, audit &amp; assurance support.</div><div class="t1-price">Enterprise subscription + annual reassessment</div></div>
 </div>
+<div class="tier1-summary">
+<div class="t1s-card"><div class="t1s-label">Year 1 Investment</div><div class="t1s-val">R2.5M – R5M+</div><div class="t1s-note">Assessment + Platform + Consulting</div></div>
+<div class="t1s-card"><div class="t1s-label">Year 2+ Investment</div><div class="t1s-val">R2.2M – R4M+</div><div class="t1s-note">Platform + Reduced retainer + Reassessment</div></div>
+</div>
+</div>
+</section>
 
 <!-- COMPARISON TABLE -->
-<div class="section">
-<div class="section-title">Full Feature Comparison</div>
-<div class="section-sub">Everything included at each tier</div>
-<div class="compare-wrap" id="compare-wrap"></div>
-</div>
+<section>
+<div class="sec-title">Full Feature Comparison</div>
+<div class="sec-sub">See exactly what's included in each tier.</div>
+<div class="compare-section" id="compare-wrap"></div>
+</section>
 
 <!-- VOLUME DISCOUNTS -->
-<div class="section">
-<div class="section-title">Volume &amp; Commitment Discounts</div>
-<div class="section-sub">Lock in savings with longer commitments</div>
-<div class="discount-grid">
-<div class="discount-card"><div class="disc-pct">12%</div><div class="disc-term">1-Year Commitment</div><div class="disc-desc">Annual billing, paid upfront or quarterly</div></div>
-<div class="discount-card"><div class="disc-pct">18%</div><div class="disc-term">2-Year Commitment</div><div class="disc-desc">Best value for growing organisations</div></div>
-<div class="discount-card"><div class="disc-pct">25%</div><div class="disc-term">3-Year Commitment</div><div class="disc-desc">Maximum savings, dedicated success manager</div></div>
+<section>
+<div class="sec-title">Volume &amp; Commitment Discounts</div>
+<div class="sec-sub">Lock in savings with longer commitments.</div>
+<div class="volume-grid">
+<div class="vol-card"><div class="vol-pct">12%</div><div class="vol-term">1-Year Commitment</div><div class="vol-desc">Annual billing discount applied automatically</div></div>
+<div class="vol-card"><div class="vol-pct">18%</div><div class="vol-term">2-Year Commitment</div><div class="vol-desc">Extended partnership with guaranteed pricing</div></div>
+<div class="vol-card"><div class="vol-pct">25%</div><div class="vol-term">3-Year Commitment</div><div class="vol-desc">Maximum savings for long-term partners</div></div>
+</div>
+</section>
+
+<!-- BOTTOM CTA -->
+<div class="bottom-cta">
+<h2>Start Your Compliance Journey</h2>
+<p>14-day free trial with full platform access. No credit card required. Or schedule a discovery call for a tailored enterprise engagement.</p>
+<div class="cta-row">
+<a href="register.html" class="cta-btn gold">Start Free Trial</a>
+<a href="mailto:terry@tisholdings.co.za?subject=ESG Navigator Enterprise Enquiry" class="cta-btn ghost">Contact Sales</a>
+</div>
+<div class="cred-row">
+<div class="cred"><strong>IBM Business Partner Plus</strong>Enterprise technology validation</div>
+<div class="cred"><strong>ISO Standards4Sustainability</strong>1 of 3 globally selected</div>
+<div class="cred"><strong>Anthropic AI Partnership</strong>Constitutional AI powering 8 agents</div>
+<div class="cred"><strong>AWS Cloud</strong>Enterprise-grade infrastructure</div>
+<div class="cred"><strong>DRATA SOC2 Pathway</strong>Compliance governance maturity</div>
+<div class="cred"><strong>University of Venda</strong>5-year strategic partnership</div>
+</div>
+<p style="font-size:.6rem;color:rgba(255,255,255,.3);margin-top:1rem">All data processed in compliance with POPIA · Full data lineage on every AI output · "No Data Without Lineage"</p>
 </div>
 
-<!-- PAYMENT INFO -->
-<div class="payment-info">
-<div class="pay-col">
-<h4>Payment Methods</h4>
-<p>We accept multiple payment methods for your convenience across Africa and globally.</p>
-<div class="pay-methods">
-<span class="pay-method">Stripe</span>
-<span class="pay-method">PayStack</span>
-<span class="pay-method">EFT / Bank Transfer</span>
-<span class="pay-method">Purchase Order</span>
-</div>
-</div>
-<div class="pay-col">
-<h4>Billing Terms</h4>
-<p>Monthly plans billed on the 1st. Annual plans billed upfront or quarterly by arrangement. All prices exclude VAT (15%). Enterprise invoicing available on NET-30 terms. Cancel monthly plans anytime with 30-day notice.</p>
-</div>
-</div>
-</div>
-
-<!-- CTA BOTTOM -->
-<div class="section">
-<div class="cta-bottom">
-<h2>Ready to Transform Your ESG Compliance?</h2>
-<p>Join leading African enterprises using AI-powered compliance intelligence. Start with a 14-day free trial — no credit card required.</p>
-<div class="cta-buttons">
-<a href="/register.html?plan=trial" class="cta-btn gold">Start Free Trial</a>
-<a href="mailto:info@tisholdings.co.za?subject=Enterprise%20Pricing%20Enquiry" class="cta-btn white">Contact Sales</a>
-</div>
-</div>
-</div>
-</div>
-
-<footer><div class="copy">&copy; 2026 <a href="https://www.tis-holdings.com">TIS Holdings Pty Ltd</a> &mdash; ESG Navigator. All data protected under POPIA. Powered by Anthropic Claude &middot; IBM Watsonx &middot; AWS</div></footer>
+<footer>
+<p>© 2026 TIS Holdings Pty Ltd. All rights reserved. · <a href="privacy.html">Privacy</a> · <a href="paia.html">PAIA</a></p>
+<p style="margin-top:.5rem;color:#bbb">Powered by TIS-IntelliMat · <em>"PURPOSE drives behavior"</em> — Accountability | Responsibility | Governance | Integrity</p>
+</footer>
 
 <script>
 var annual=false;
 var plans=[
-{id:"trial",tier:"FREE",name:"Free Trial",desc:"14-day full access. Explore all features with sample data. No credit card required.",priceM:0,users:1,companies:2,features:["1 user account","2 sample companies","All 8 AI agents (limited queries)","Dashboard & reporting preview","Email support","POPIA-compliant data handling"],cta:"Start Free Trial",ctaClass:"outline",ctaLink:"/register.html?plan=trial"},
-{id:"essentials",tier:"ESSENTIALS",name:"Essentials",desc:"For SMEs beginning their ESG journey. Core compliance monitoring and reporting.",priceM:12500,users:3,companies:5,features:["3 user accounts","5 company profiles","ESG Compliance & ISO agents","Basic dashboard & reports","Monthly ESG scorecard","Email support (48hr SLA)","Quarterly compliance digest","Data export (CSV/PDF)"],cta:"Get Started",ctaClass:"outline",ctaLink:"/register.html?plan=essentials"},
-{id:"standard",tier:"STANDARD",name:"Standard",desc:"For growing enterprises needing full compliance coverage and supplier risk visibility.",priceM:45000,users:10,companies:25,featured:true,features:["10 user accounts","25 company profiles","All 8 AI agents — full access","Advanced analytics dashboard","Supplier risk monitoring","GISTM & ISSB modules included","Priority support (24hr SLA)","API access (1,000 calls/month)","Custom report templates","Dedicated onboarding session"],cta:"Get Standard",ctaClass:"primary",ctaLink:"/register.html?plan=standard"},
-{id:"enterprise",tier:"ENTERPRISE",name:"Enterprise",desc:"For Tier-1 corporates & JSE-listed companies. Unlimited scale with dedicated support.",priceM:0,users:"Unlimited",companies:"Unlimited",features:["Unlimited users","Unlimited company profiles","All AI agents — unlimited queries","White-label reporting","Custom framework integration","SSO / SAML authentication","Dedicated success manager","24/7 phone & email support","Board-ready presentations","Custom API integrations","On-premise deployment option","SLA-backed uptime (99.9%)"],cta:"Contact Sales",ctaClass:"dark",ctaLink:"mailto:info@tisholdings.co.za?subject=Enterprise%20Enquiry"}
+{id:"explorer",tier:"FREE",name:"Free Trial",desc:"14-day full access. Explore all features with sample data. No credit card required.",priceM:0,users:"1",companies:"2 (sample)",featured:false,cta:"Start Free Trial",ctaLink:"register.html",ctaClass:"outline",features:["1 user account","2 sample companies","All 8 AI agents (limited queries)","50 queries/month","Preview dashboards","Self-service onboarding","Email support"]},
+{id:"essentials",tier:"ESSENTIALS",name:"Essentials",desc:"For SMEs beginning their ESG journey. Core compliance monitoring and reporting.",priceM:12500,users:"3",companies:"5",featured:false,cta:"Get Started",ctaLink:"register.html?plan=essentials",ctaClass:"outline",features:["3 user accounts","5 company profiles","ESG Compliance + ISO agents","500 queries/month","Monthly ESG scorecard","ISO 14001 & 45001 tracking","Guided onboarding","48hr email SLA","CSV/PDF export"]},
+{id:"standard",tier:"STANDARD",name:"Standard",desc:"For growing enterprises needing full compliance coverage and supplier risk visibility.",priceM:45000,users:"10",companies:"25",featured:true,cta:"Get Standard",ctaLink:"register.html?plan=standard",ctaClass:"primary",features:["10 user accounts","25 company profiles","All 8 AI agents — full access","5,000 queries/month","Weekly ESG scorecard","All ISO standards","Supplier risk monitoring","GISTM & ISSB modules included","1,000 API calls/month","Dedicated onboarding session","24hr priority SLA","Board-ready report templates"]},
+{id:"enterprise",tier:"ENTERPRISE",name:"Enterprise",desc:"For Tier 1 corporates & JSE-listed. Unlimited scale with dedicated support and managed engagement.",priceM:0,users:"Unlimited",companies:"Unlimited",featured:false,cta:"Contact Sales",ctaLink:"mailto:terry@tisholdings.co.za?subject=ESG Navigator Enterprise",ctaClass:"dark",features:["Unlimited users & companies","All 8 AI agents — unlimited queries","Real-time ESG dashboards","Custom frameworks & white-label","SSO / SAML integration","SAP, Oracle, ERP connectors","On-premise deployment option","Dedicated success manager","4hr SLA + 24/7 phone","10 training seats included","99.9% uptime SLA"]}
 ];
 
-var addons=[
-{icon:"🏢",name:"Additional Companies",desc:"Monitor more entities across your portfolio",price:"R1,200",unit:"/company/month"},
-{icon:"👤",name:"Additional Users",desc:"Expand team access to the platform",price:"R850",unit:"/user/month"},
-{icon:"🤖",name:"AI Query Pack",desc:"Extra AI agent queries beyond plan limits",price:"R3,500",unit:"/1,000 queries"},
-{icon:"📊",name:"Assessment Pack",desc:"Additional ESG assessments and audits",price:"R2,800",unit:"/10 assessments"},
-{icon:"🎓",name:"Training Seats",desc:"Add team members to IntelliMat Academy",price:"R3,500",unit:"/seat/course"},
-{icon:"🔌",name:"API Access Pack",desc:"Extended API calls for system integration",price:"R5,000",unit:"/5,000 calls/month"}
+var agents=[
+{icon:"📊",name:"ESG Compliance Agent",desc:"Comprehensive E, S, G scoring with gap analysis and benchmarking against JSE, GRI, CDP, TCFD, UN SDGs, King IV.",q:"52",fw:"6 frameworks"},
+{icon:"🔗",name:"Supplier Risk Agent",desc:"AI-powered multi-dimensional supplier due diligence and risk scoring across ISO 20400, SA8000, Mining Charter, B-BBEE.",q:"65",fw:"4 frameworks"},
+{icon:"📋",name:"ISO Standards Agent",desc:"Clause-by-clause compliance assessment across ISO 14001, 45001, 50001, and 27001.",q:"272",fw:"4 ISO standards"},
+{icon:"🏗️",name:"GISTM Tailings Agent",desc:"Tailings facility conformance across all 15 GISTM Principles, ICMM and ANCOLD alignment.",q:"164",fw:"3 frameworks"},
+{icon:"🌍",name:"ISSB Climate Agent",desc:"Climate disclosure automation — emissions inventory, scenario analysis, transition planning per ISSB S1 & S2.",q:"48",fw:"3 frameworks"},
+{icon:"🔍",name:"Data Enrichment Agent",desc:"Automated external intelligence — news monitoring, ESG ratings, public data integration from multiple sources.",q:"—",fw:"Multi-source"},
+{icon:"📈",name:"Business Intelligence Agent",desc:"Analytics, trend identification, portfolio views, and executive reporting across all frameworks.",q:"—",fw:"Cross-framework"},
+{icon:"🤝",name:"Partnership Evaluation Agent",desc:"Strategic partnership and M&A due diligence assessment using the TIS Partnership Framework.",q:"40+",fw:"TIS Framework"}
+];
+
+var agentPricing=[
+{segment:"Mining, Energy & Transport",range:"R22,000 – R40,000",unit:"per agent / month",bundle:"R185,000/month",save:"Save ~30% with all-8 bundle"},
+{segment:"Universities & Government",range:"R8,500 – R15,000",unit:"per agent / month",bundle:"R95,000/month",save:"Save ~30% with all-8 bundle"},
+{segment:"SMEs & Consultants",range:"R3,500 – R8,000",unit:"per agent / month",bundle:"R40,000/month",save:"Save ~30% with all-8 bundle"}
 ];
 
 var sectors=[
-{tag:"MINING",name:"Mining & GISTM",desc:"Tailings management, Mining Charter, MHSA compliance, environmental impact.",price:"R8,500",unit:"/month",items:["GISTM full framework","Mining Charter scorecard","MHSA compliance tracker","Tailings facility register","Environmental impact monitoring"]},
-{tag:"FINANCIAL SERVICES",name:"Financial Services",desc:"Basel III, FAIS, FICA compliance with risk-based ESG scoring for portfolios.",price:"R9,500",unit:"/month",items:["FAIS & FICA compliance","Portfolio ESG scoring","Credit risk integration","Regulatory reporting","Anti-money laundering ESG checks"]},
-{tag:"HEALTH",name:"Healthcare & Pharma",desc:"NHI readiness, clinical waste, occupational health and safety frameworks.",price:"R7,500",unit:"/month",items:["NHI compliance readiness","Clinical waste management","Occupational health tracking","Patient safety standards","Pharmaceutical supply chain ESG"]},
-{tag:"EDUCATION",name:"Higher Education",desc:"Institutional ESG integration, research ethics, campus sustainability frameworks.",price:"R6,500",unit:"/month",items:["Institutional ESG framework","Research ethics compliance","Campus sustainability metrics","Student welfare governance","DHET reporting alignment"]},
-{tag:"ISSB / CLIMATE",name:"ISSB Climate Disclosure",desc:"IFRS S1 & S2 compliance, carbon accounting, climate risk scenario analysis.",price:"R10,000",unit:"/month",items:["IFRS S1 & S2 alignment","Carbon accounting (Scope 1-3)","Climate scenario analysis","Transition risk assessment","TCFD-aligned reporting"]},
-{tag:"MULTI-JURISDICTION",name:"Multi-Jurisdiction",desc:"Cross-border compliance for organisations operating across African markets.",price:"R12,000",unit:"/month",items:["Pan-African regulatory mapping","Country-specific ESG frameworks","Cross-border reporting","Regulatory change alerts","Multi-currency support"]}
+{tag:"MINING & GISTM",name:"Mining & Tailings",desc:"Tailings compliance, Mining Charter alignment, ICMM standards and GISTM conformance.",price:"R15,000",unit:"/month",items:["All 15 GISTM Principles","Mining Charter requirements","ICMM alignment assessment","Tailings risk classification","Incident management protocols"]},
+{tag:"FINANCIAL SERVICES",name:"Financial Services",desc:"PCAF methodology, portfolio ESG scoring, financed emissions and climate risk.",price:"R12,000",unit:"/month",items:["PCAF financed emissions","Portfolio ESG scoring","Climate transition risk","Regulatory compliance (SARB)","Green bond alignment"]},
+{tag:"HEALTHCARE",name:"Healthcare & Pharma",desc:"Clinical governance, NHI readiness, patient safety, OHSC compliance and pharma supply chain.",price:"R10,000",unit:"/month",items:["Clinical governance frameworks","NHI readiness assessment","Patient safety monitoring","OHSC compliance tracking","Pharmaceutical supply chain audit","Medical waste management"]},
+{tag:"HIGHER EDUCATION",name:"Higher Education",desc:"Institutional governance, research ethics, community impact and sustainability reporting.",price:"R8,000",unit:"/month",items:["Institutional governance","Research ethics compliance","Community impact measurement","Campus sustainability","Student wellbeing metrics"]},
+{tag:"ISSB CLIMATE",name:"ISSB Climate Enhanced",desc:"Full Scope 1-3 emissions, scenario analysis, transition planning and TCFD alignment.",price:"R12,000",unit:"/month",items:["Complete Scope 1, 2 & 3","Climate scenario modelling","Transition pathway planning","TCFD-aligned disclosure","Carbon credit management"]},
+{tag:"MULTI-JURISDICTION",name:"Multi-Jurisdiction",desc:"Cross-border compliance for organisations operating across African and international markets.",price:"R18,000",unit:"/month",items:["Pan-African regulatory mapping","Country-specific ESG frameworks","Cross-border reporting","EU & UK regulatory alignment","Multi-currency support","SADC harmonisation"]}
 ];
 
 var compareData=[
@@ -283,14 +323,19 @@ var compareData=[
 {f:"Email support",v:["✓","48hr SLA","24hr SLA","4hr SLA"]},
 {f:"Phone support",v:["—","—","Business hours","24/7"]},
 {f:"Dedicated success manager",v:["—","—","—","✓"]},
-{f:"Onboarding",v:["Self-serve","Guide","Dedicated session","White-glove"]},
+{f:"Onboarding",v:["Self-serve","Guided","Dedicated session","White-glove"]},
 {f:"Training included",v:["—","—","2 seats","10 seats"]},
 {cat:"Security & Integration"},
 {f:"POPIA compliance",v:["✓","✓","✓","✓"]},
 {f:"SSO / SAML",v:["—","—","—","✓"]},
 {f:"API access",v:["—","—","1,000/month","Custom"]},
 {f:"On-premise option",v:["—","—","—","✓"]},
-{f:"SLA guarantee",v:["—","99.5%","99.5%","99.9%"]}
+{f:"SLA guarantee",v:["—","99.5%","99.5%","99.9%"]},
+{cat:"Data Governance"},
+{f:"Full data lineage",v:["✓","✓","✓","✓"]},
+{f:"Audit trail",v:["✓","✓","✓","✓"]},
+{f:"Agent confidence scores",v:["—","✓","✓","✓"]},
+{f:"Regulatory change alerts",v:["—","—","✓","✓"]}
 ];
 
 function toggleBilling(){
@@ -300,63 +345,46 @@ document.getElementById('lbl-m').classList.toggle('active',!annual);
 document.getElementById('lbl-a').classList.toggle('active',annual);
 renderPlans();
 }
-
 function fmt(n){return n===0?'Free':'R'+n.toLocaleString('en-ZA')}
-
 function renderPlans(){
-var g=document.getElementById('plans-grid');
-g.innerHTML='';
+var g=document.getElementById('plans-grid');g.innerHTML='';
 plans.forEach(function(p){
-var price=p.priceM;
-var period='/month';
+var price=p.priceM;var period='/month';
 if(annual&&price>0){price=Math.round(price*12*0.88);period='/year';}
 var card=document.createElement('div');
 card.className='plan-card'+(p.featured?' featured':'');
-var featHTML='';
-p.features.forEach(function(f){featHTML+='<li>'+f+'</li>';});
-card.innerHTML='<div class="plan-tier">'+p.tier+'</div><div class="plan-name">'+p.name+'</div><div class="plan-desc">'+p.desc+'</div><div class="plan-price">'+(p.id==='enterprise'?'Custom':fmt(price))+(p.id!=='enterprise'?' <span>'+period+'</span>':'')+'</div><div class="plan-period">'+(p.id==='enterprise'?'Tailored to your organisation':p.users+' users · '+p.companies+' companies')+'</div><a href="'+p.ctaLink+'" class="plan-cta '+p.ctaClass+'">'+p.cta+'</a><div class="plan-divider"></div><ul class="plan-features">'+featHTML+'</ul>';
+var fl='';p.features.forEach(function(f){fl+='<li>'+f+'</li>';});
+card.innerHTML='<div class="plan-tier">'+p.tier+'</div><div class="plan-name">'+p.name+'</div><div class="plan-desc">'+p.desc+'</div><div class="plan-price">'+(p.id==='enterprise'?'Custom':fmt(price))+(p.id!=='enterprise'?' <span>'+period+'</span>':'')+'</div><div class="plan-period">'+(p.id==='enterprise'?'Tailored to your organisation':p.users+' users · '+p.companies+' companies')+'</div><a href="'+p.ctaLink+'" class="plan-cta '+p.ctaClass+'">'+p.cta+'</a><div class="plan-divider"></div><ul class="plan-features">'+fl+'</ul>';
 g.appendChild(card);
 });
 }
-
-function renderAddons(){
-var g=document.getElementById('addons-grid');
-addons.forEach(function(a){
-g.innerHTML+='<div class="addon"><div class="addon-icon">'+a.icon+'</div><div class="addon-name">'+a.name+'</div><div class="addon-desc">'+a.desc+'</div><div class="addon-price">'+a.price+' <span>'+a.unit+'</span></div></div>';
+function renderAgents(){
+var g=document.getElementById('agents-grid');
+agents.forEach(function(a){
+g.innerHTML+='<div class="agent-card"><div class="agent-icon">'+a.icon+'</div><div class="agent-name">'+a.name+'</div><div class="agent-desc">'+a.desc+'</div><div class="agent-meta"><span>'+a.q+' questions</span><span>'+a.fw+'</span></div></div>';
+});
+var pg=document.getElementById('agent-pricing');
+agentPricing.forEach(function(a){
+pg.innerHTML+='<div class="ap-card"><div class="ap-segment">'+a.segment+'</div><div class="ap-range">'+a.range+'</div><div class="ap-unit">'+a.unit+'</div><div class="ap-bundle">'+a.bundle+'<span>'+a.save+'</span></div></div>';
 });
 }
-
 function renderSectors(){
 var g=document.getElementById('sector-grid');
 sectors.forEach(function(s){
-var items='';
-s.items.forEach(function(i){items+='<li>'+i+'</li>';});
+var items='';s.items.forEach(function(i){items+='<li>'+i+'</li>';});
 g.innerHTML+='<div class="sector"><span class="sector-tag">'+s.tag+'</span><div class="sector-name">'+s.name+'</div><div class="sector-desc">'+s.desc+'</div><div class="sector-price">'+s.price+' <span>'+s.unit+'</span></div><ul class="sector-items">'+items+'</ul></div>';
 });
 }
-
 function renderCompare(){
 var w=document.getElementById('compare-wrap');
 var h='<table><thead><tr><th>Feature</th><th>Free Trial</th><th>Essentials</th><th>Standard</th><th>Enterprise</th></tr></thead><tbody>';
 compareData.forEach(function(r){
-if(r.cat){h+='<tr class="cat-row"><td colspan="5">'+r.cat+'</td></tr>';}
-else{
-h+='<tr><td>'+r.f+'</td>';
-r.v.forEach(function(v){
-if(v==='✓')h+='<td class="check">✓</td>';
-else if(v==='—')h+='<td class="dash">—</td>';
-else h+='<td>'+v+'</td>';
+if(r.cat)h+='<tr class="cat-row"><td colspan="5">'+r.cat+'</td></tr>';
+else{h+='<tr><td>'+r.f+'</td>';r.v.forEach(function(v){h+=v==='✓'?'<td class="check">✓</td>':v==='—'?'<td class="dash">—</td>':'<td>'+v+'</td>';});h+='</tr>';}
 });
-h+='</tr>';}
-});
-h+='</tbody></table>';
-w.innerHTML=h;
+h+='</tbody></table>';w.innerHTML=h;
 }
-
-renderPlans();
-renderAddons();
-renderSectors();
-renderCompare();
+renderPlans();renderAgents();renderSectors();renderCompare();
 </script>
 </body>
 </html>
