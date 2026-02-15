@@ -1,210 +1,207 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script src="/js/auth-guard.js"></script>
-  <script src="/js/api-client.js"></script>
-<meta charset="UTF-8"><title>Register | ESG Navigator</title>
+<meta charset="UTF-8">
+<title>Register | ESG Navigator</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:system-ui,-apple-system,sans-serif;background:#fafafa;color:#1a1a1a;min-height:100vh;display:flex;flex-direction:column}
-header{border-bottom:1px solid #e8e8e8;background:#fff}
-.hdr{max-width:1200px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:72px}
-.logo{display:flex;align-items:center;gap:.75rem;font-size:.875rem;letter-spacing:.12em;text-transform:uppercase;color:#1a1a1a;text-decoration:none;font-weight:600}
-.logo-icon{width:34px;height:34px;border-radius:999px;background:#d4af37;display:grid;place-items:center;font-size:.65rem;color:#fff;font-weight:700}
-nav a{font-size:.8rem;color:#666;text-decoration:none;margin-left:1.5rem}
-nav a:hover{color:#d4af37}
-.main{flex:1;display:flex;align-items:center;justify-content:center;padding:2rem 1.5rem}
-.reg-container{display:grid;grid-template-columns:1fr 1fr;gap:3rem;max-width:960px;width:100%}
-.reg-info{padding:2rem 0}
-.reg-info h1{font-size:1.5rem;font-weight:700;color:#1a1a1a;margin-bottom:.75rem}
-.reg-info p{font-size:.85rem;color:#777;line-height:1.65;margin-bottom:1.5rem}
-.plan-selected{background:#fff;border:1px solid #e8e8e8;border-radius:12px;padding:1.25rem;margin-bottom:1.5rem}
-.plan-selected .ps-label{font-size:.6rem;text-transform:uppercase;letter-spacing:.1em;color:#d4af37;font-weight:600;margin-bottom:.35rem}
-.plan-selected .ps-name{font-size:1rem;font-weight:700;color:#1a1a1a}
-.plan-selected .ps-price{font-size:.82rem;color:#888;margin-top:.15rem}
-.plan-selected .ps-change{font-size:.72rem;color:#d4af37;text-decoration:none;margin-top:.5rem;display:inline-block}
-.benefits{list-style:none;padding:0}
-.benefits li{font-size:.78rem;color:#555;padding:.35rem 0 .35rem 1.2rem;position:relative;line-height:1.45}
-.benefits li::before{content:"\2713";position:absolute;left:0;color:#d4af37;font-weight:700}
-.trust-row{display:flex;gap:1.25rem;margin-top:1.5rem;flex-wrap:wrap}
-.trust-item{font-size:.65rem;color:#aaa;display:flex;align-items:center;gap:.3rem}
-.trust-item strong{color:#888}
-.reg-form-wrap{background:#fff;border:1px solid #e8e8e8;border-radius:16px;padding:2rem;box-shadow:0 2px 8px rgba(0,0,0,0.04)}
-.reg-form-wrap h2{font-size:1.1rem;font-weight:700;color:#1a1a1a;margin-bottom:.25rem}
-.reg-form-wrap .sub{font-size:.78rem;color:#999;margin-bottom:1.5rem}
-.form-row{margin-bottom:1rem}
-.form-row.double{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
-.form-row label{display:block;font-size:.7rem;font-weight:600;color:#555;margin-bottom:.3rem;text-transform:uppercase;letter-spacing:.04em}
-.form-row input,.form-row select{width:100%;padding:.65rem .85rem;border:1px solid #ddd;border-radius:8px;font-size:.82rem;font-family:system-ui;color:#1a1a1a;transition:border-color .2s;background:#fff}
-.form-row input:focus,.form-row select:focus{outline:none;border-color:#d4af37;box-shadow:0 0 0 3px rgba(212,175,55,0.1)}
-.form-row input::placeholder{color:#ccc}
-.divider{height:1px;background:#eee;margin:1.25rem 0}
-.form-row .hint{font-size:.62rem;color:#bbb;margin-top:.25rem}
-.checkbox-row{display:flex;align-items:flex-start;gap:.5rem;margin:1rem 0}
-.checkbox-row input[type="checkbox"]{margin-top:.15rem;accent-color:#d4af37}
-.checkbox-row label{font-size:.72rem;color:#777;line-height:1.45}
-.checkbox-row a{color:#d4af37;text-decoration:none}
-.submit-btn{width:100%;padding:.8rem;border:none;border-radius:10px;background:linear-gradient(135deg,#d4af37,#e8cc6e);color:#000;font-size:.88rem;font-weight:600;cursor:pointer;transition:all .2s;font-family:system-ui;margin-top:.5rem}
-.submit-btn:hover{box-shadow:0 4px 16px rgba(212,175,55,0.25);transform:translateY(-1px)}
-.or-divider{text-align:center;margin:1rem 0;font-size:.72rem;color:#ccc;position:relative}
-.or-divider::before,.or-divider::after{content:"";position:absolute;top:50%;height:1px;background:#eee;width:40%}
-.or-divider::before{left:0}
-.or-divider::after{right:0}
-.alt-login{display:flex;gap:.75rem}
-.alt-btn{flex:1;padding:.6rem;border:1px solid #e8e8e8;border-radius:8px;background:#fff;font-size:.75rem;font-weight:500;color:#555;cursor:pointer;text-align:center;transition:border-color .2s;font-family:system-ui}
-.alt-btn:hover{border-color:#d4af37;color:#b8960b}
-.login-link{text-align:center;margin-top:1rem;font-size:.75rem;color:#999}
-.login-link a{color:#d4af37;text-decoration:none;font-weight:600}
-.success{display:none;text-align:center;padding:3rem 2rem}
-.success h2{font-size:1.3rem;font-weight:700;color:#1a1a1a;margin-bottom:.75rem}
-.success p{font-size:.85rem;color:#777;line-height:1.6;margin-bottom:1.5rem}
-.success .chk-circle{width:64px;height:64px;border-radius:50%;background:rgba(34,197,94,0.1);display:grid;place-items:center;margin:0 auto 1.25rem;font-size:1.5rem;color:#22c55e}
-footer{border-top:1px solid #e8e8e8;padding:1rem 0;text-align:center;background:#fff}
-footer .copy{font-size:.62rem;color:#ccc}
-footer a{color:#d4af37;text-decoration:none}
-@media(max-width:768px){.reg-container{grid-template-columns:1fr}.form-row.double{grid-template-columns:1fr}}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#0f172a;color:#e2e8f0;min-height:100vh;display:flex;align-items:center;justify-content:center}
+.container{max-width:520px;width:100%;padding:20px}
+.logo{text-align:center;margin-bottom:32px}
+.logo h1{font-size:28px;color:#fff}
+.logo p{color:#94a3b8;font-size:14px;margin-top:4px}
+.card{background:#1e293b;border-radius:16px;padding:36px;border:1px solid #334155}
+.card h2{font-size:22px;color:#fff;margin-bottom:4px}
+.card .sub{color:#94a3b8;font-size:14px;margin-bottom:24px}
+.plan-badge{display:inline-block;background:#2563eb;color:#fff;padding:4px 14px;border-radius:20px;font-size:13px;font-weight:600;margin-bottom:16px}
+.field{margin-bottom:16px}
+.field label{display:block;color:#cbd5e1;font-size:13px;font-weight:500;margin-bottom:6px}
+.field input,.field select{width:100%;padding:12px 14px;background:#0f172a;border:1px solid #334155;border-radius:8px;color:#e2e8f0;font-size:14px;outline:none;transition:border .2s}
+.field input:focus,.field select:focus{border-color:#2563eb}
+.field select option{background:#1e293b;color:#e2e8f0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.popia{display:flex;align-items:flex-start;gap:10px;margin:20px 0;padding:14px;background:#0f172a;border-radius:8px;border:1px solid #334155}
+.popia input[type=checkbox]{margin-top:3px;width:18px;height:18px;accent-color:#2563eb}
+.popia label{color:#94a3b8;font-size:12px;line-height:1.5}
+.popia a{color:#60a5fa;text-decoration:none}
+.btn{width:100%;padding:14px;background:#2563eb;color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer;transition:background .2s;margin-top:8px}
+.btn:hover{background:#1d4ed8}
+.btn:disabled{background:#475569;cursor:not-allowed}
+.login-link{text-align:center;margin-top:20px;color:#94a3b8;font-size:13px}
+.login-link a{color:#60a5fa;text-decoration:none}
+.error{background:#7f1d1d;border:1px solid #dc2626;color:#fca5a5;padding:12px;border-radius:8px;font-size:13px;margin-bottom:16px;display:none}
+.success-card{text-align:center;padding:48px 36px}
+.success-card .icon{font-size:48px;margin-bottom:16px}
+.success-card h2{color:#fff;margin-bottom:8px}
+.success-card p{color:#94a3b8;line-height:1.6;margin-bottom:24px}
+.industry-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.ind-card{padding:14px 8px;background:#0f172a;border:2px solid #334155;border-radius:10px;text-align:center;cursor:pointer;transition:all .2s}
+.ind-card:hover{border-color:#475569}
+.ind-card.selected{border-color:#2563eb;background:#1e3a5f}
+.ind-card .emoji{font-size:24px;margin-bottom:4px}
+.ind-card .name{font-size:12px;font-weight:500;color:#cbd5e1}
+.ind-card .detail{font-size:10px;color:#64748b;margin-top:2px}
+.steps{display:flex;justify-content:center;gap:8px;margin-bottom:24px}
+.step{width:10px;height:10px;border-radius:50%;background:#334155;transition:background .2s}
+.step.active{background:#2563eb}
+.step.done{background:#22c55e}
+.spinner{display:inline-block;width:18px;height:18px;border:2px solid #fff;border-top-color:transparent;border-radius:50%;animation:spin .6s linear infinite;margin-right:8px;vertical-align:middle}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pwd-req{font-size:11px;color:#64748b;margin-top:4px}
 </style>
 </head>
 <body>
-
-<header><div class="hdr">
-<a href="/" class="logo"><span class="logo-icon">ESG</span> ESG Navigator</a>
-<nav><a href="/">Home</a><a href="/pricing.html">Pricing</a><a href="/training.html">Training</a></nav>
-</div></header>
-
-<div class="main">
-<div class="reg-container">
-
-<!-- Left Info Panel -->
-<div class="reg-info">
-<h1>Start Your ESG Compliance Journey</h1>
-<p>Create your ESG Navigator account to access AI-powered compliance intelligence across Mining, Health, Financial Services, and Education.</p>
-
-<div class="plan-selected" id="plan-info">
-<div class="ps-label">Selected Plan</div>
-<div class="ps-name" id="plan-name">Free Trial</div>
-<div class="ps-price" id="plan-price">14 days free — no credit card required</div>
-<a href="/pricing.html" class="ps-change">Change plan &rarr;</a>
+<div class="container">
+  <div class="logo"><h1>ESG Navigator</h1><p>by TIS Holdings</p></div>
+  <div class="steps"><div class="step active" id="s1"></div><div class="step" id="s2"></div><div class="step" id="s3"></div></div>
+  <div class="error" id="error"></div>
+  <div class="card" id="form-card">
+    <div id="step1">
+      <div class="plan-badge" id="plan-label">Explorer (Free)</div>
+      <h2>Create your account</h2>
+      <p class="sub">Start your ESG compliance journey</p>
+      <div class="field"><label>Full Name *</label><input type="text" id="name" placeholder="Dr. Jane Smith" required></div>
+      <div class="field"><label>Work Email *</label><input type="email" id="email" placeholder="jane@company.co.za" required></div>
+      <div class="row">
+        <div class="field"><label>Password *</label><input type="password" id="password" placeholder="Min 8 characters" required><div class="pwd-req">8+ chars, one uppercase, one number</div></div>
+        <div class="field"><label>Confirm Password *</label><input type="password" id="password2" placeholder="Confirm password" required></div>
+      </div>
+      <button class="btn" onclick="goStep(2)">Continue &rarr;</button>
+    </div>
+    <div id="step2" style="display:none">
+      <h2>Your Organisation</h2>
+      <p class="sub">This determines which AI agents are surfaced for you</p>
+      <div class="field"><label>Company Name *</label><input type="text" id="company" placeholder="Company (Pty) Ltd" required></div>
+      <div class="row">
+        <div class="field"><label>Country</label><select id="country"><option value="ZA" selected>South Africa</option><option value="BW">Botswana</option><option value="MZ">Mozambique</option><option value="NA">Namibia</option><option value="ZW">Zimbabwe</option><option value="GH">Ghana</option><option value="KE">Kenya</option><option value="NG">Nigeria</option><option value="TZ">Tanzania</option><option value="UG">Uganda</option><option value="OTHER">Other</option></select></div>
+        <div class="field"><label>Phone</label><input type="tel" id="phone" placeholder="+27 83 455 8115"></div>
+      </div>
+      <label style="color:#cbd5e1;font-size:13px;font-weight:500;margin-bottom:10px;display:block">Select your Industry *</label>
+      <div class="industry-grid">
+        <div class="ind-card" onclick="pickIndustry('mining',this)"><div class="emoji">&#9935;</div><div class="name">Mining</div><div class="detail">GISTM, ISO, ISSB</div></div>
+        <div class="ind-card" onclick="pickIndustry('financial_services',this)"><div class="emoji">&#127974;</div><div class="name">Financial</div><div class="detail">ISSB, PCAF, ESG</div></div>
+        <div class="ind-card" onclick="pickIndustry('energy',this)"><div class="emoji">&#9889;</div><div class="name">Energy</div><div class="detail">ISO 50001, Climate</div></div>
+        <div class="ind-card" onclick="pickIndustry('healthcare',this)"><div class="emoji">&#127973;</div><div class="name">Healthcare</div><div class="detail">ISO, NHI, OHSC</div></div>
+        <div class="ind-card" onclick="pickIndustry('education',this)"><div class="emoji">&#127891;</div><div class="name">Education</div><div class="detail">ISO 14001/27001</div></div>
+        <div class="ind-card" onclick="pickIndustry('government',this)"><div class="emoji">&#127963;</div><div class="name">Government</div><div class="detail">King IV, B-BBEE</div></div>
+      </div>
+      <button class="btn" onclick="goStep(3)" style="margin-top:8px">Continue &rarr;</button>
+      <button class="btn" onclick="goStep(1)" style="background:transparent;border:1px solid #334155;margin-top:8px">&larr; Back</button>
+    </div>
+    <div id="step3" style="display:none">
+      <h2>Almost there</h2>
+      <p class="sub">Review and confirm your details</p>
+      <div style="background:#0f172a;border-radius:8px;padding:16px;margin-bottom:16px;font-size:13px;color:#94a3b8;line-height:1.8">
+        <div><strong style="color:#cbd5e1">Name:</strong> <span id="rev-name"></span></div>
+        <div><strong style="color:#cbd5e1">Email:</strong> <span id="rev-email"></span></div>
+        <div><strong style="color:#cbd5e1">Company:</strong> <span id="rev-company"></span></div>
+        <div><strong style="color:#cbd5e1">Industry:</strong> <span id="rev-industry"></span></div>
+        <div><strong style="color:#cbd5e1">Plan:</strong> <span id="rev-plan"></span></div>
+      </div>
+      <div class="popia">
+        <input type="checkbox" id="popia">
+        <label for="popia">I consent to the processing of my personal information in accordance with the <a href="https://www.esgnavigator.ai/privacy.html" target="_blank">Protection of Personal Information Act (POPIA)</a>. I understand my data will be used to provide ESG compliance services and I can withdraw consent at any time.</label>
+      </div>
+      <button class="btn" id="submit-btn" onclick="submitRegistration()">Create Account</button>
+      <button class="btn" onclick="goStep(2)" style="background:transparent;border:1px solid #334155;margin-top:8px">&larr; Back</button>
+    </div>
+  </div>
+  <div class="card success-card" id="success-card" style="display:none">
+    <div class="icon">&#9989;</div>
+    <h2>Account Created!</h2>
+    <p id="success-msg">Please check your email to verify your account.</p>
+    <button class="btn" id="success-btn" onclick="window.location.href='login.html'">Go to Login</button>
+  </div>
+  <div class="login-link">Already have an account? <a href="login.html">Sign in</a></div>
 </div>
-
-<ul class="benefits">
-<li>14-day free trial with no commitment</li>
-<li>Access to ESG Compliance AI agent</li>
-<li>Sample company dashboard preview</li>
-<li>Upgrade to paid plan anytime</li>
-<li>Data protected under POPIA</li>
-<li>Cancel anytime — no lock-in</li>
-</ul>
-
-<div class="trust-row">
-<div class="trust-item"><strong>POPIA</strong> compliant</div>
-<div class="trust-item"><strong>SOC 2</strong> pathway</div>
-<div class="trust-item"><strong>AWS</strong> hosted</div>
-<div class="trust-item"><strong>ISO 27001</strong> aligned</div>
-</div>
-</div>
-
-<!-- Right Form -->
-<div class="reg-form-wrap" id="form-wrap">
-<h2>Create Your Account</h2>
-<div class="sub">Already have an account? <a href="#" style="color:#d4af37;text-decoration:none">Sign in</a></div>
-
-<div id="reg-form">
-<div class="form-row double">
-<div><label>First Name</label><input type="text" placeholder="Terry" required></div>
-<div><label>Last Name</label><input type="text" placeholder="Ramabulana" required></div>
-</div>
-<div class="form-row"><label>Work Email</label><input type="email" placeholder="you@company.co.za" required><div class="hint">We'll send your verification link here</div></div>
-<div class="form-row"><label>Company Name</label><input type="text" placeholder="Your organisation" required></div>
-<div class="form-row double">
-<div><label>Industry</label><select required>
-<option value="">Select sector</option>
-<option>Mining</option>
-<option>Financial Services</option>
-<option>Health</option>
-<option>Education</option>
-<option>Manufacturing</option>
-<option>Energy & Utilities</option>
-<option>Technology</option>
-<option>Government</option>
-<option>Other</option>
-</select></div>
-<div><label>Company Size</label><select required>
-<option value="">Select size</option>
-<option>1-10 employees</option>
-<option>11-50 employees</option>
-<option>51-200 employees</option>
-<option>201-1000 employees</option>
-<option>1000+ employees</option>
-</select></div>
-</div>
-<div class="form-row"><label>Country</label><select required>
-<option value="">Select country</option>
-<option selected>South Africa</option>
-<option>Botswana</option><option>Namibia</option><option>Mozambique</option><option>Zimbabwe</option><option>Zambia</option>
-<option>Kenya</option><option>Tanzania</option><option>Rwanda</option><option>Uganda</option><option>Ethiopia</option>
-<option>Nigeria</option><option>Ghana</option><option>DRC</option>
-<option>Egypt</option><option>Morocco</option><option>Saudi Arabia</option><option>UAE</option>
-<option>India</option><option>Singapore</option><option>Australia</option>
-<option>United Kingdom</option><option>Brazil</option><option>Canada</option>
-<option>Other</option>
-</select></div>
-
-<div class="divider"></div>
-
-<div class="form-row"><label>Password</label><input type="password" placeholder="Minimum 8 characters" required><div class="hint">At least 8 characters with one uppercase, one number, and one special character</div></div>
-<div class="form-row"><label>Confirm Password</label><input type="password" placeholder="Confirm your password" required></div>
-
-<div class="checkbox-row">
-<input type="checkbox" id="terms" required>
-<label for="terms">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>, and consent to the processing of my personal information in accordance with POPIA.</label>
-</div>
-<div class="checkbox-row">
-<input type="checkbox" id="marketing">
-<label for="marketing">I'd like to receive ESG compliance insights, product updates, and training announcements from TIS Holdings.</label>
-</div>
-
-<button class="submit-btn" onclick="submitForm()">Create Account &rarr;</button>
-
-<div class="or-divider">or continue with</div>
-<div class="alt-login">
-<button class="alt-btn">Microsoft SSO</button>
-<button class="alt-btn">Google Workspace</button>
-</div>
-
-<div class="login-link">Already registered? <a href="#">Sign in to your account</a></div>
-</div>
-
-<div class="success" id="success">
-<div class="chk-circle">&#10003;</div>
-<h2>Account Created Successfully</h2>
-<p>We've sent a verification email to your address. Please check your inbox and click the verification link to activate your ESG Navigator account.</p>
-<p style="font-size:.78rem;color:#999">Didn't receive it? Check your spam folder or <a href="#" style="color:#d4af37;text-decoration:none">resend verification email</a>.</p>
-<a href="/dashboard.html" class="submit-btn" style="display:inline-block;text-decoration:none;max-width:300px;margin-top:.5rem">Go to Dashboard &rarr;</a>
-</div>
-</div>
-
-</div>
-</div>
-
-<footer>
-<div class="copy">&copy; 2026 <a href="https://www.tis-holdings.com">TIS Holdings Pty Ltd</a> &mdash; ESG Navigator. All data protected under POPIA.</div>
-</footer>
-
 <script>
-// Read plan from URL
-var params=new URLSearchParams(window.location.search);
-var plan=params.get('plan');
-var plans={essentials:{name:"Essentials",price:"R12,500/month — 3 users, 5 companies"},standard:{name:"Standard",price:"R45,000/month — 10 users, 25 companies"},enterprise:{name:"Enterprise",price:"Custom pricing — contact sales"}};
-if(plan&&plans[plan]){
-document.getElementById('plan-name').textContent=plans[plan].name;
-document.getElementById('plan-price').textContent=plans[plan].price;
+const API='https://intellimat-repository-production-199f.up.railway.app';
+let selectedIndustry='';
+let selectedPlan='explorer';
+const params=new URLSearchParams(window.location.search);
+if(params.get('plan')){
+  selectedPlan=params.get('plan');
+  const labels={explorer:'Explorer (Free)',essentials:'Essentials - R12,500/mo',standard:'Standard - R45,000/mo',enterprise:'Enterprise - Custom'};
+  document.getElementById('plan-label').textContent=labels[selectedPlan]||selectedPlan;
 }
-function submitForm(){
-document.getElementById('reg-form').style.display='none';
-document.getElementById('success').style.display='block';
+function goStep(n){
+  hideError();
+  if(n===2){
+    const nm=document.getElementById('name').value.trim();
+    const em=document.getElementById('email').value.trim();
+    const pw=document.getElementById('password').value;
+    const pw2=document.getElementById('password2').value;
+    if(!nm||!em)return showError('Name and email are required');
+    if(!em.includes('@'))return showError('Please enter a valid email');
+    if(pw.length<8)return showError('Password must be at least 8 characters');
+    if(!/[A-Z]/.test(pw)||!/[0-9]/.test(pw))return showError('Password needs one uppercase letter and one number');
+    if(pw!==pw2)return showError('Passwords do not match');
+  }
+  if(n===3){
+    const co=document.getElementById('company').value.trim();
+    if(!co)return showError('Company name is required');
+    if(!selectedIndustry)return showError('Please select your industry');
+    document.getElementById('rev-name').textContent=document.getElementById('name').value;
+    document.getElementById('rev-email').textContent=document.getElementById('email').value;
+    document.getElementById('rev-company').textContent=co;
+    document.getElementById('rev-industry').textContent=selectedIndustry.replace('_',' ');
+    document.getElementById('rev-plan').textContent=selectedPlan;
+  }
+  document.getElementById('step1').style.display=n===1?'block':'none';
+  document.getElementById('step2').style.display=n===2?'block':'none';
+  document.getElementById('step3').style.display=n===3?'block':'none';
+  for(let i=1;i<=3;i++){document.getElementById('s'+i).className='step'+(i<n?' done':i===n?' active':'');}
 }
+function pickIndustry(val,el){
+  selectedIndustry=val;
+  document.querySelectorAll('.ind-card').forEach(c=>c.classList.remove('selected'));
+  el.classList.add('selected');
+}
+async function submitRegistration(){
+  hideError();
+  if(!document.getElementById('popia').checked)return showError('POPIA consent is required');
+  const btn=document.getElementById('submit-btn');
+  btn.disabled=true;
+  btn.innerHTML='<span class="spinner"></span> Creating account...';
+  const payload={
+    name:document.getElementById('name').value.trim(),
+    email:document.getElementById('email').value.trim().toLowerCase(),
+    password:document.getElementById('password').value,
+    company_name:document.getElementById('company').value.trim(),
+    industry:selectedIndustry,
+    country:document.getElementById('country').value,
+    phone:document.getElementById('phone').value.trim(),
+    plan:selectedPlan,
+    popia_consent:true
+  };
+  try{
+    const resp=await fetch(API+'/api/auth/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    const data=await resp.json();
+    if(!resp.ok||!data.success)throw new Error(data.error||'Registration failed');
+    localStorage.setItem('authToken',data.token);
+    localStorage.setItem('user',JSON.stringify(data.user));
+    document.getElementById('form-card').style.display='none';
+    document.getElementById('success-card').style.display='block';
+    if(selectedPlan!=='explorer'&&selectedPlan!=='enterprise'){
+      document.getElementById('success-msg').innerHTML='Account created! Redirecting to payment...<br><span style="font-size:12px;color:#64748b">You will be taken to PayFast to complete your subscription.</span>';
+      document.getElementById('success-btn').style.display='none';
+      const cr=await fetch(API+'/api/payments/checkout',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+data.token},body:JSON.stringify({plan:selectedPlan,billing:'monthly'})});
+      const checkout=await cr.json();
+      if(checkout.success){
+        const form=document.createElement('form');form.method='POST';form.action=checkout.payfast_url;
+        Object.entries(checkout.form_data).forEach(([k,v])=>{const inp=document.createElement('input');inp.type='hidden';inp.name=k;inp.value=v;form.appendChild(inp);});
+        document.body.appendChild(form);setTimeout(()=>form.submit(),2000);
+      }
+    }else if(selectedPlan==='enterprise'){
+      document.getElementById('success-msg').innerHTML='Thank you! Our team will contact you within 24 hours to discuss your Enterprise requirements.';
+      document.getElementById('success-btn').textContent='Return to Home';
+      document.getElementById('success-btn').onclick=()=>window.location.href='index.html';
+    }
+  }catch(err){btn.disabled=false;btn.textContent='Create Account';showError(err.message);}
+}
+function showError(msg){const el=document.getElementById('error');el.textContent=msg;el.style.display='block';window.scrollTo(0,0);}
+function hideError(){document.getElementById('error').style.display='none';}
 </script>
 </body>
 </html>
