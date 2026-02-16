@@ -1,157 +1,1052 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PAIA Manual — ESG Navigator</title>
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f8fafc; color: #1e293b; line-height: 1.7; }
-    .header { background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%); color: white; padding: 40px 20px; text-align: center; }
-    .header h1 { font-size: 28px; margin-bottom: 8px; }
-    .header p { color: #94a3b8; font-size: 14px; }
-    .container { max-width: 800px; margin: 0 auto; padding: 40px 24px; }
-    h2 { font-size: 20px; color: #0f172a; margin-top: 36px; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px solid #e2e8f0; }
-    h3 { font-size: 16px; color: #334155; margin-top: 20px; margin-bottom: 8px; }
-    p { margin-bottom: 12px; font-size: 15px; }
-    ul { margin-left: 20px; margin-bottom: 12px; }
-    li { margin-bottom: 6px; font-size: 15px; }
-    table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
-    th { background: #f1f5f9; text-align: left; padding: 10px 12px; border: 1px solid #e2e8f0; }
-    td { padding: 10px 12px; border: 1px solid #e2e8f0; }
-    .meta { background: #f1f5f9; padding: 16px; border-radius: 8px; margin-bottom: 24px; font-size: 14px; color: #64748b; }
-    .back-link { display: inline-block; margin: 20px 0; color: #3b82f6; text-decoration: none; font-size: 14px; }
-    .back-link:hover { text-decoration: underline; }
-    .footer { text-align: center; padding: 32px; color: #94a3b8; font-size: 13px; border-top: 1px solid #e2e8f0; margin-top: 40px; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAIA Manual - TIS Holdings Pty Ltd</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        header {
+            background: #1a472a;
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        nav {
+            background: #f8f9fa;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            border-left: 4px solid #1a472a;
+        }
+
+        nav h2 {
+            color: #1a472a;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        nav ul {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 10px;
+        }
+
+        nav a {
+            color: #1a472a;
+            text-decoration: none;
+            padding: 8px 12px;
+            display: block;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+
+        nav a:hover {
+            background: #e9ecef;
+        }
+
+        section {
+            margin-bottom: 50px;
+            padding: 20px 0;
+        }
+
+        section h2 {
+            color: #1a472a;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #1a472a;
+        }
+
+        section h3 {
+            color: #2d5f3d;
+            font-size: 1.3rem;
+            margin: 25px 0 15px 0;
+        }
+
+        section p, section li {
+            margin-bottom: 12px;
+            text-align: justify;
+        }
+
+        ul, ol {
+            margin-left: 25px;
+            margin-bottom: 20px;
+        }
+
+        .contact-box {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #1a472a;
+        }
+
+        .contact-box p {
+            margin: 8px 0;
+        }
+
+        .legislation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .legislation-item {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #1a472a;
+        }
+
+        .legislation-item h3 {
+            color: #1a472a;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+
+        .timeline {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .timeline-item {
+            padding: 12px 0;
+            border-left: 3px solid #1a472a;
+            padding-left: 20px;
+            margin: 10px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border: 1px solid #dee2e6;
+        }
+
+        th {
+            background: #1a472a;
+            color: white;
+            font-weight: 600;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .appendix {
+            background: #f8f9fa;
+            padding: 30px;
+            margin: 40px 0;
+            border-radius: 8px;
+            border-top: 4px solid #1a472a;
+        }
+
+        .approval-section {
+            margin: 50px 0;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .approval-box {
+            background: white;
+            padding: 30px;
+            border: 2px solid #1a472a;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        footer {
+            background: #1a472a;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+            .container {
+                box-shadow: none;
+            }
+            nav {
+                display: none;
+            }
+        }
+    </style>
 </head>
 <body>
-  <div class="header">
-    <h1>PAIA Section 51 Manual</h1>
-    <p>Promotion of Access to Information Act (Act 2 of 2000)</p>
-  </div>
-  <div class="container">
-    <a href="/" class="back-link">&larr; Back to Home</a>
-    <div class="meta">
-      <strong>Compiled in terms of:</strong> Section 51 of PAIA, read with Section 17 of POPIA &nbsp;|&nbsp;
-      <strong>Version:</strong> 1.0 &nbsp;|&nbsp;
-      <strong>Effective:</strong> 10 February 2026
+    <header>
+        <h1>PAIA Manual</h1>
+        <p>Promotion of Access to Information Act, 2000 (Act No. 2 of 2000)</p>
+        <p><strong>TIS Holdings Pty Ltd</strong></p>
+    </header>
+
+    <div class="container">
+        <nav>
+            <h2>Table of Contents</h2>
+            <ul>
+                <li><a href="#section1">1. Introduction</a></li>
+                <li><a href="#section2">2. Company Information</a></li>
+                <li><a href="#section3">3. Records Available</a></li>
+                <li><a href="#section4">4. Records per Legislation</a></li>
+                <li><a href="#section5">5. Request Procedure</a></li>
+                <li><a href="#section6">6. Fees</a></li>
+                <li><a href="#section7">7. Grounds for Refusal</a></li>
+                <li><a href="#section8">8. Remedies Available</a></li>
+                <li><a href="#section9">9. Contact Details</a></li>
+                <li><a href="#section10">10. Manual Availability</a></li>
+                <li><a href="#appendix-a">Appendix A: Processing Register</a></li>
+                <li><a href="#appendix-b">Appendix B: Third Parties</a></li>
+                <li><a href="#appendix-c">Appendix C: Data Categories</a></li>
+                <li><a href="#appendix-d">Appendix D: Security</a></li>
+            </ul>
+        </nav>
+
+        <section id="section1">
+            <h2>1. Introduction</h2>
+            
+            <h3>1.1 Purpose of This Manual</h3>
+            <p>This manual is compiled in accordance with Section 14 of the Promotion of Access to Information Act, 2000 (Act No. 2 of 2000) ("PAIA") and the Protection of Personal Information Act, 2013 (Act No. 4 of 2013) ("POPIA").</p>
+            
+            <p>The purpose of this manual is to:</p>
+            <ul>
+                <li>Foster a culture of transparency and accountability within TIS Holdings Pty Ltd</li>
+                <li>Give effect to the constitutional right of access to information</li>
+                <li>Provide information on the categories of records held by TIS Holdings</li>
+                <li>Outline the procedure for requesting access to records</li>
+                <li>Inform requesters of their rights and remedies</li>
+            </ul>
+
+            <h3>1.2 Legislative Framework</h3>
+            <p>This manual is prepared in terms of:</p>
+            <ul>
+                <li>The Constitution of the Republic of South Africa, 1996 (Section 32)</li>
+                <li>Promotion of Access to Information Act, 2000 (Act No. 2 of 2000)</li>
+                <li>Protection of Personal Information Act, 2013 (Act No. 4 of 2013)</li>
+                <li>Regulations made under PAIA</li>
+            </ul>
+
+            <h3>1.3 Definitions</h3>
+            <p><strong>Personal Information:</strong> Information relating to an identifiable, living, natural person, and where applicable, an identifiable, existing juristic person.</p>
+            
+            <p><strong>Private Body:</strong> A natural person who carries or has carried on any trade, business, or profession, but only in such capacity; a partnership which carries or has carried on any trade, business, or profession; or any former or existing juristic person (such as TIS Holdings Pty Ltd).</p>
+            
+            <p><strong>Record:</strong> Any recorded information regardless of form or medium, including written, electronic, or any other form.</p>
+            
+            <p><strong>Requester:</strong> Any person making a request for access to a record of TIS Holdings.</p>
+        </section>
+
+        <section id="section2">
+            <h2>2. Company Information</h2>
+            
+            <h3>2.1 Company Details</h3>
+            <div class="contact-box">
+                <p><strong>Registered Name:</strong> TIS Holdings Pty Ltd</p>
+                <p><strong>Registration Number:</strong> 2007/XXXXX/07</p>
+                <p><strong>Trading As:</strong> TIS-IntelliMat, ESG Navigator</p>
+                <p><strong>Year Founded:</strong> 2007</p>
+                <p><strong>Registered Office:</strong> [Physical Address]</p>
+                <p><strong>Website:</strong> <a href="https://esgnavigator.ai">https://esgnavigator.ai</a></p>
+            </div>
+
+            <h3>2.2 Nature of Business</h3>
+            <p>TIS Holdings Pty Ltd is a leading provider of AI-powered Environmental, Social, and Governance (ESG) compliance solutions. The company specializes in:</p>
+            <ul>
+                <li>ESG-GRC (Governance, Risk & Compliance) automation platforms</li>
+                <li>AI-driven supplier risk assessment and monitoring</li>
+                <li>ISO standards compliance (ISO 14001, 45001, 50001, 27001)</li>
+                <li>GISTM tailings management compliance</li>
+                <li>ISSB climate disclosure reporting</li>
+                <li>JSE sustainability requirements compliance</li>
+                <li>Mining sector ESG solutions</li>
+                <li>Data center sustainability assessments</li>
+            </ul>
+
+            <h3>2.3 Key Products and Services</h3>
+            <p><strong>TIS-IntelliMat ESG Navigator Platform:</strong> An AI-powered platform featuring 9 specialized agents for comprehensive ESG compliance management, supplier risk assessment, and regulatory reporting.</p>
+            
+            <p><strong>Strategic Partnerships:</strong></p>
+            <ul>
+                <li>IBM Business Partner Plus (IBM Watsonx AI orchestration)</li>
+                <li>Anthropic AI Partnership (Claude API integration)</li>
+                <li>ISO Standards4Sustainability (1 of 3 global organizations selected)</li>
+                <li>AWS Cloud Services (serverless infrastructure)</li>
+                <li>DRATA (SOC2 Type II compliance certification pathway)</li>
+            </ul>
+        </section>
+
+        <section id="section3">
+            <h2>3. Records Available Without Request</h2>
+            
+            <h3>3.1 Company Registration Documents</h3>
+            <p>Memorandum of Incorporation, Certificate of Incorporation, and company registration details are available from the Companies and Intellectual Property Commission (CIPC).</p>
+
+            <h3>3.2 Privacy Policy</h3>
+            <p>Available at: <a href="https://esgnavigator.ai/privacy.html">https://esgnavigator.ai/privacy.html</a></p>
+
+            <h3>3.3 This PAIA Manual</h3>
+            <p>Available at: <a href="https://esgnavigator.ai/paia.html">https://esgnavigator.ai/paia.html</a></p>
+
+            <h3>3.4 Terms of Service</h3>
+            <p>Available on request and via the company website.</p>
+
+            <h3>3.5 Marketing and Public Information</h3>
+            <p>Product brochures, case studies, and public marketing materials are available on the company website and social media channels.</p>
+
+            <h3>3.6 Corporate Governance Documents</h3>
+            <ul>
+                <li>Code of Conduct</li>
+                <li>Ethics Policy</li>
+                <li>Supplier Code of Conduct</li>
+            </ul>
+
+            <h3>3.7 Compliance Certifications</h3>
+            <ul>
+                <li>ISO certifications (where applicable)</li>
+                <li>SOC2 certification (in progress via DRATA)</li>
+                <li>B-BBEE certificates</li>
+            </ul>
+
+            <h3>3.8 Public Reports</h3>
+            <p>ESG performance reports, sustainability disclosures, and thought leadership publications (as made publicly available).</p>
+
+            <h3>3.9 Information Technology Records</h3>
+            <p>System architecture documentation, access control policies, data security frameworks (publicly shareable versions only).</p>
+
+            <h3>3.10 Financial Records</h3>
+            <p>Annual financial statements (as required by law to be publicly available).</p>
+
+            <h3>3.11 Human Resources Records</h3>
+            <p>General employment policies, health and safety policies (employee-facing versions).</p>
+        </section>
+
+        <section id="section4">
+            <h2>4. Records Available in Terms of Other Legislation</h2>
+            
+            <p>TIS Holdings maintains records as required by various South African legislation, including but not limited to:</p>
+            
+            <div class="legislation-grid">
+                <div class="legislation-item">
+                    <h3>Companies Act 71 of 2008</h3>
+                    <ul>
+                        <li>Memorandum of Incorporation</li>
+                        <li>Minutes of Board and Shareholder meetings</li>
+                        <li>Annual Financial Statements</li>
+                        <li>Register of Directors and Officers</li>
+                        <li>Share register and certificates</li>
+                        <li>Securities register</li>
+                    </ul>
+                </div>
+
+                <div class="legislation-item">
+                    <h3>Income Tax Act 58 of 1962</h3>
+                    <ul>
+                        <li>Tax returns and assessments</li>
+                        <li>PAYE records</li>
+                        <li>VAT records</li>
+                        <li>Supporting financial documentation</li>
+                        <li>Records of asset disposal</li>
+                    </ul>
+                </div>
+
+                <div class="legislation-item">
+                    <h3>Value-Added Tax Act 89 of 1991</h3>
+                    <ul>
+                        <li>VAT registration certificates</li>
+                        <li>Tax invoices and credit notes</li>
+                        <li>VAT returns</li>
+                        <li>Import and export documentation</li>
+                    </ul>
+                </div>
+
+                <div class="legislation-item">
+                    <h3>Basic Conditions of Employment Act 75 of 1997</h3>
+                    <ul>
+                        <li>Employment contracts</li>
+                        <li>Wage and salary records</li>
+                        <li>Leave records</li>
+                        <li>Disciplinary records</li>
+                        <li>Termination documentation</li>
+                    </ul>
+                </div>
+
+                <div class="legislation-item">
+                    <h3>Labour Relations Act 66 of 1995</h3>
+                    <ul>
+                        <li>Trade union agreements</li>
+                        <li>CCMA documentation</li>
+                        <li>Dispute resolution records</li>
+                        <li>Collective bargaining records</li>
+                    </ul>
+                </div>
+
+                <div class="legislation-item">
+                    <h3>Employment Equity Act 55 of 1998</h3>
+                    <ul>
+                        <li>Employment Equity Plans</li>
+                        <li>EE Reports submitted to Department of Labour</li>
+                        <li>Workforce profile analysis</li>
+                        <li>Consultation records</li>
+                    </ul>
+                </div>
+
+                <div class="legislation-item">
+                    <h3>Occupational Health and Safety Act 85 of 1993</h3>
+                    <ul>
+                        <li>Health and safety policies</li>
+                        <li>Incident and accident reports</li>
+                        <li>Risk assessments</li>
+                        <li>Training records</li>
+                    </ul>
+                </div>
+
+                <div class="legislation-item">
+                    <h3>Broad-Based Black Economic Empowerment Act 53 of 2003</h3>
+                    <ul>
+                        <li>B-BBEE certificates</li>
+                        <li>Verification reports</li>
+                        <li>Transformation charters</li>
+                        <li>Equity ownership records</li>
+                    </ul>
+                </div>
+
+                <div class="legislation-item">
+                    <h3>Electronic Communications and Transactions Act 25 of 2002</h3>
+                    <ul>
+                        <li>Electronic records and signatures</li>
+                        <li>Data messages</li>
+                        <li>Cybersecurity policies</li>
+                        <li>Website terms and conditions</li>
+                    </ul>
+                </div>
+
+                <div class="legislation-item">
+                    <h3>Protection of Personal Information Act 4 of 2013</h3>
+                    <ul>
+                        <li>Privacy policies</li>
+                        <li>Processing operations register</li>
+                        <li>Data subject consent records</li>
+                        <li>Data processing agreements</li>
+                        <li>Security safeguard documentation</li>
+                        <li>Breach notification records</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="section5">
+            <h2>5. Request Procedure</h2>
+            
+            <h3>5.1 Access Request Form</h3>
+            <p>All requests for access to records must be made using the prescribed Form A as set out in Annexure A of the PAIA Regulations. The form is available:</p>
+            <ul>
+                <li>On our website: <a href="https://esgnavigator.ai/paia.html">https://esgnavigator.ai/paia.html</a></li>
+                <li>From the Information Officer upon request</li>
+                <li>At the South African Human Rights Commission (SAHRC) website</li>
+            </ul>
+
+            <h3>5.2 Submission of Request</h3>
+            <p>Completed request forms must be submitted to:</p>
+            <div class="contact-box">
+                <p><strong>Information Officer: Dr. Terry Ramabulana</strong></p>
+                <p>Email: compliance@tisholdings.com</p>
+                <p>Phone: +27 83 455 8115</p>
+                <p>Physical Address: [TIS Holdings Registered Office Address]</p>
+            </div>
+
+            <h3>5.3 Information Required in Request</h3>
+            <p>To enable efficient processing, your request must include:</p>
+            <ul>
+                <li>Sufficient detail to identify the record(s) requested</li>
+                <li>Your identity number or registration number</li>
+                <li>Postal address, email address, or fax number</li>
+                <li>The form in which access is required (inspection, copy, transcript)</li>
+                <li>If requesting on behalf of another person, proof of capacity to make the request</li>
+                <li>The right you are seeking to exercise or protect, and explanation of why the record is required</li>
+            </ul>
+
+            <h3>5.4 Processing Timeline</h3>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <strong>Day 0:</strong> Request received and logged
+                </div>
+                <div class="timeline-item">
+                    <strong>Day 1-3:</strong> Acknowledgment sent to requester
+                </div>
+                <div class="timeline-item">
+                    <strong>Day 4-15:</strong> Request assessment and verification
+                </div>
+                <div class="timeline-item">
+                    <strong>Day 16-25:</strong> Record compilation and fee calculation
+                </div>
+                <div class="timeline-item">
+                    <strong>Day 26-30:</strong> Decision communicated to requester
+                </div>
+            </div>
+            <p><em>TIS Holdings will respond within 30 days from receipt of the request. This period may be extended by a further 30 days if necessary, with written notice to the requester.</em></p>
+
+            <h3>5.5 Third-Party Notification</h3>
+            <p>If the requested record contains information about a third party, TIS Holdings will notify that third party within 21 days of receiving the request, allowing them to make representations regarding access.</p>
+        </section>
+
+        <section id="section6">
+            <h2>6. Fees</h2>
+            
+            <h3>6.1 Request Fee</h3>
+            <p>A non-refundable request fee of <strong>R50.00</strong> is payable upon submission of the request (except for personal information requests by the data subject themselves).</p>
+
+            <h3>6.2 Access Fees</h3>
+            <p>If the request is granted, the following fees apply (as per PAIA regulations):</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Service</th>
+                        <th>Fee</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Photocopies (per A4 page)</td>
+                        <td>R1.10</td>
+                    </tr>
+                    <tr>
+                        <td>Printed copies (per A4 page)</td>
+                        <td>R0.75</td>
+                    </tr>
+                    <tr>
+                        <td>Copies on CD/USB (per device)</td>
+                        <td>R70.00</td>
+                    </tr>
+                    <tr>
+                        <td>Transcription (per A4 page)</td>
+                        <td>R20.00</td>
+                    </tr>
+                    <tr>
+                        <td>Copy of visual images (per A4 page)</td>
+                        <td>R60.00</td>
+                    </tr>
+                    <tr>
+                        <td>Inspection of records (no fee)</td>
+                        <td>Free</td>
+                    </tr>
+                    <tr>
+                        <td>Postage/courier (actual cost)</td>
+                        <td>Actual cost</td>
+                    </tr>
+                    <tr>
+                        <td>Search and preparation time (per hour, after first hour)</td>
+                        <td>R30.00</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>6.3 Payment Methods</h3>
+            <p>Fees must be paid before access is granted. Accepted payment methods:</p>
+            <ul>
+                <li>Electronic Fund Transfer (EFT) to TIS Holdings bank account</li>
+                <li>Bank-guaranteed cheque</li>
+                <li>Cash payment at registered office (by prior arrangement)</li>
+            </ul>
+
+            <h3>6.4 Fee Waiver</h3>
+            <p>The Information Officer may waive fees if:</p>
+            <ul>
+                <li>The requester is indigent and cannot afford the fee</li>
+                <li>The record contains information about human rights violations</li>
+                <li>It is in the public interest to waive the fee</li>
+            </ul>
+        </section>
+
+        <section id="section7">
+            <h2>7. Grounds for Refusal</h2>
+            
+            <p>TIS Holdings may refuse a request for access to records on the following grounds (as provided in PAIA):</p>
+
+            <h3>7.1 Mandatory Protection of Privacy of Third Parties</h3>
+            <p>If disclosure would involve the unreasonable disclosure of personal information about a third party (PAIA Section 63).</p>
+
+            <h3>7.2 Mandatory Protection of Commercial Information</h3>
+            <ul>
+                <li>Trade secrets (Section 36)</li>
+                <li>Financial, commercial, scientific, or technical information that could harm competitive position (Section 36)</li>
+                <li>Information disclosed in confidence (Section 37)</li>
+            </ul>
+
+            <h3>7.3 Protection of Confidential Information</h3>
+            <p>If disclosure would constitute breach of duty of confidence owed to third party (Section 37).</p>
+
+            <h3>7.4 Safety of Individuals and Protection of Property</h3>
+            <p>If disclosure could endanger life or physical safety of individuals or prejudice security of property (Section 38).</p>
+
+            <h3>7.5 Protection of Certain Confidential Communications</h3>
+            <ul>
+                <li>Legal professional privilege (Section 39)</li>
+                <li>Legal proceedings (Section 40)</li>
+            </ul>
+
+            <h3>7.6 Commercial Information of Private Body</h3>
+            <ul>
+                <li>If disclosure would result in financial loss or gain to TIS Holdings (Section 68)</li>
+                <li>If disclosure would prejudice competitive position (Section 68)</li>
+                <li>If disclosure would prejudice contractual negotiations (Section 68)</li>
+            </ul>
+
+            <h3>7.7 Research Information</h3>
+            <p>If disclosure would expose TIS Holdings or third party to serious disadvantage in research activities (Section 69).</p>
+
+            <h3>7.8 Manifestly Frivolous or Vexatious Requests</h3>
+            <p>If the request is manifestly frivolous, vexatious, or involves an unreasonable diversion of resources (Section 45).</p>
+
+            <h3>7.9 Procedure When Refusing Request</h3>
+            <p>If a request is refused:</p>
+            <ul>
+                <li>TIS Holdings will provide written notice of refusal within 30 days</li>
+                <li>Notice will state adequate reasons for refusal</li>
+                <li>Notice will cite applicable provisions of PAIA</li>
+                <li>Notice will inform requester of remedies available (internal appeal, court application)</li>
+            </ul>
+        </section>
+
+        <section id="section8">
+            <h2>8. Remedies Available</h2>
+            
+            <h3>8.1 Internal Appeal</h3>
+            <p>If your request is refused, you may lodge an internal appeal:</p>
+            <ul>
+                <li><strong>Within:</strong> 60 days of notification of refusal</li>
+                <li><strong>To:</strong> Chief Executive Officer, Dr. Terry Ramabulana</li>
+                <li><strong>Address:</strong> Same as Information Officer contact details</li>
+            </ul>
+            <p>The CEO will reconsider the decision and respond within 30 days.</p>
+
+            <h3>8.2 Court Application</h3>
+            <p>You may apply to Court for appropriate relief if:</p>
+            <ul>
+                <li>Your request is refused</li>
+                <li>The internal appeal is unsuccessful</li>
+                <li>You are dissatisfied with the access fee charged</li>
+                <li>You believe the procedure was not followed correctly</li>
+            </ul>
+            <p><strong>Timeframe:</strong> Application must be made within 180 days of exhausting internal remedies.</p>
+
+            <h3>8.3 South African Human Rights Commission (SAHRC)</h3>
+            <p>You may also approach the SAHRC for assistance:</p>
+            <div class="contact-box">
+                <p><strong>PAIA Unit - South African Human Rights Commission</strong></p>
+                <p>PAIA Unit, Promotion of Access to Information Act</p>
+                <p>The Research and Documentation Department</p>
+                <p>Postal: Private Bag 2700, Houghton, 2041</p>
+                <p>Phone: +27 11 877 3600</p>
+                <p>Fax: +27 11 403 0625</p>
+                <p>Website: www.sahrc.org.za</p>
+                <p>Email: PAIA@sahrc.org.za</p>
+            </div>
+
+            <h3>8.4 Information Regulator (for POPIA-related matters)</h3>
+            <div class="contact-box">
+                <p><strong>Information Regulator (South Africa)</strong></p>
+                <p>SALU Building, 316 Thabo Sehume Street, Pretoria, 0002</p>
+                <p>Phone: 012 406 4818</p>
+                <p>Fax: 086 500 3351</p>
+                <p>Email: inforeg@justice.gov.za</p>
+                <p>Website: www.justice.gov.za/inforeg</p>
+            </div>
+        </section>
+
+        <section id="section9">
+            <h2>9. Information Officer Contact Details</h2>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; margin: 30px 0;">
+                <div class="contact-box">
+                    <h3 style="margin-bottom: 15px;">Information Officer</h3>
+                    <p><strong>Dr. Terry Ramabulana</strong></p>
+                    <p>CEO & Managing Director</p>
+                    <p>TIS Holdings Pty Ltd</p>
+                    <p>Registration: 2007/XXXXX/07</p>
+                    <p>&nbsp;</p>
+                    <p><strong>Contact Information:</strong></p>
+                    <p>Email: compliance@tisholdings.com</p>
+                    <p>Phone: +27 83 455 8115</p>
+                    <p>Physical Address: [TIS Holdings Registered Office]</p>
+                </div>
+
+                <div class="contact-box">
+                    <h3 style="margin-bottom: 15px;">Deputy Information Officer</h3>
+                    <p><strong>[Chapu - GRC Manager]</strong></p>
+                    <p>Governance, Risk & Compliance Manager</p>
+                    <p>TIS Holdings Pty Ltd</p>
+                    <p>&nbsp;</p>
+                    <p><strong>Contact Information:</strong></p>
+                    <p>Email: compliance@tisholdings.com</p>
+                    <p>Phone: [Office Line]</p>
+                </div>
+            </div>
+
+            <h3>Business Hours</h3>
+            <p>Monday to Friday: 08:00 - 17:00 (South African Standard Time)</p>
+            <p>Closed: Weekends and South African public holidays</p>
+
+            <h3>Response Time</h3>
+            <p>Requests received will be acknowledged within 3 business days. Full responses will be provided within 30 days as required by PAIA.</p>
+        </section>
+
+        <section id="section10">
+            <h2>10. Availability of This Manual</h2>
+            
+            <h3>10.1 Online Access</h3>
+            <p>This PAIA Manual is available for free download at:</p>
+            <ul>
+                <li><a href="https://esgnavigator.ai/paia.html">https://esgnavigator.ai/paia.html</a></li>
+                <li>TIS Holdings website: [Company Website]</li>
+            </ul>
+
+            <h3>10.2 Physical Copy</h3>
+            <p>A printed copy of this manual is available for inspection, free of charge, at the registered office of TIS Holdings during business hours.</p>
+
+            <h3>10.3 Request for Copy</h3>
+            <p>A copy of this manual may be requested from the Information Officer. A nominal fee may be charged for printing and delivery.</p>
+
+            <h3>10.4 SAHRC Submission</h3>
+            <p>This manual has been submitted to the South African Human Rights Commission as required by PAIA Section 14.</p>
+
+            <h3>10.5 Updates and Revisions</h3>
+            <p>This manual is reviewed annually and updated as necessary. The current version is dated: <strong>[Insert Date]</strong></p>
+            <p><strong>Last Review Date:</strong> [Insert Date]</p>
+            <p><strong>Next Review Date:</strong> [Insert Date]</p>
+        </section>
+
+        <!-- APPENDICES -->
+        
+        <section id="appendix-a" class="appendix">
+            <h2>Appendix A: Processing Operations Register (POPIA Section 51)</h2>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Processing Activity</th>
+                        <th>Purpose</th>
+                        <th>Legal Basis</th>
+                        <th>Data Categories</th>
+                        <th>Data Subjects</th>
+                        <th>Recipients</th>
+                        <th>Retention Period</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>ESG Navigator Authentication</strong></td>
+                        <td>Platform access control and security</td>
+                        <td>Consent + Legitimate Interest</td>
+                        <td>Name, Email, Role, Company, Password Hash</td>
+                        <td>Platform users (internal team)</td>
+                        <td>Internal only</td>
+                        <td>Account lifetime + 5 years</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Supplier Risk Assessment</strong></td>
+                        <td>ESG compliance monitoring and due diligence</td>
+                        <td>Contract + Legitimate Interest</td>
+                        <td>Company name, contact details, compliance records, ESG scores</td>
+                        <td>Supplier representatives</td>
+                        <td>Client organizations (with consent)</td>
+                        <td>Contract duration + 7 years</td>
+                    </tr>
+                    <tr>
+                        <td><strong>AI Agent Processing</strong></td>
+                        <td>Automated ESG compliance analysis</td>
+                        <td>Consent + Legitimate Interest</td>
+                        <td>ESG data, compliance reports, supplier information</td>
+                        <td>Corporate clients, suppliers</td>
+                        <td>IBM Watsonx (processor), Anthropic Claude (processor)</td>
+                        <td>7 years (JSE requirement)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Client Engagement & CRM</strong></td>
+                        <td>Business development and relationship management</td>
+                        <td>Legitimate Interest</td>
+                        <td>Name, email, company, job title, interaction history</td>
+                        <td>Prospects, clients, partners</td>
+                        <td>Internal sales team only</td>
+                        <td>3 years after last contact</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Financial Transactions</strong></td>
+                        <td>Invoicing, payment processing, tax compliance</td>
+                        <td>Contract + Legal Obligation</td>
+                        <td>Client details, payment information, invoices, tax records</td>
+                        <td>Clients, suppliers</td>
+                        <td>Banks, auditors, SARS</td>
+                        <td>7 years (tax law)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Employee Records</strong></td>
+                        <td>HR administration, payroll, performance management</td>
+                        <td>Contract + Legal Obligation</td>
+                        <td>Personal details, employment contracts, payroll, performance reviews</td>
+                        <td>Employees, contractors</td>
+                        <td>Payroll provider, pension fund, medical aid</td>
+                        <td>Employment + 5 years</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Website Analytics</strong></td>
+                        <td>Platform improvement and user experience</td>
+                        <td>Legitimate Interest</td>
+                        <td>IP addresses, browser type, page views, session duration</td>
+                        <td>Website visitors</td>
+                        <td>Analytics provider (anonymized)</td>
+                        <td>2 years</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="appendix-b" class="appendix">
+            <h2>Appendix B: Third-Party Data Processors</h2>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Processor</th>
+                        <th>Service Provided</th>
+                        <th>Data Shared</th>
+                        <th>Location</th>
+                        <th>Safeguards</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>IBM Watsonx</strong></td>
+                        <td>AI orchestration and machine learning</td>
+                        <td>ESG data, compliance queries</td>
+                        <td>USA (cloud)</td>
+                        <td>Data Processing Agreement, SOC2, ISO 27001</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Anthropic Claude</strong></td>
+                        <td>AI analysis and natural language processing</td>
+                        <td>Compliance queries, document analysis</td>
+                        <td>USA</td>
+                        <td>Business Associate Agreement, Enterprise security</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Amazon Web Services (AWS)</strong></td>
+                        <td>Cloud infrastructure and serverless computing</td>
+                        <td>All platform data (encrypted)</td>
+                        <td>EU/USA (selectable regions)</td>
+                        <td>SOC2 Type II, ISO 27001, GDPR compliance</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Neon PostgreSQL</strong></td>
+                        <td>Database services</td>
+                        <td>All structured data</td>
+                        <td>EU/USA</td>
+                        <td>Encryption at rest/transit, SOC2</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Railway</strong></td>
+                        <td>Backend hosting and deployment</td>
+                        <td>API data, application code</td>
+                        <td>USA/EU</td>
+                        <td>Container isolation, encrypted environment</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Vercel</strong></td>
+                        <td>Frontend hosting and CDN</td>
+                        <td>User interface, static assets</td>
+                        <td>Global CDN</td>
+                        <td>DDoS protection, SSL/TLS</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Cloudflare</strong></td>
+                        <td>Security and DDoS protection</td>
+                        <td>Network traffic, DNS requests</td>
+                        <td>Global</td>
+                        <td>WAF rules, rate limiting, SSL</td>
+                    </tr>
+                    <tr>
+                        <td><strong>DRATA</strong></td>
+                        <td>SOC2 compliance automation</td>
+                        <td>Security controls, audit logs</td>
+                        <td>USA</td>
+                        <td>SOC2 certified, access controls</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p><strong>Note:</strong> All third-party processors operate under signed Data Processing Agreements (DPAs) that ensure POPIA and GDPR compliance. Standard Contractual Clauses (SCCs) are in place for international data transfers.</p>
+        </section>
+
+        <section id="appendix-c" class="appendix">
+            <h2>Appendix C: Categories of Data Subjects and Personal Information</h2>
+            
+            <h3>1. Employees and Contractors</h3>
+            <ul>
+                <li><strong>Identity Data:</strong> Name, ID number, passport number, date of birth</li>
+                <li><strong>Contact Data:</strong> Email, phone, physical address</li>
+                <li><strong>Employment Data:</strong> Job title, department, employment contract, performance reviews</li>
+                <li><strong>Financial Data:</strong> Bank details, salary, tax number, medical aid, pension fund</li>
+                <li><strong>Special Personal Information:</strong> Health information (for medical aid), trade union membership</li>
+            </ul>
+
+            <h3>2. Clients and Prospects</h3>
+            <ul>
+                <li><strong>Identity Data:</strong> Name, company name, job title</li>
+                <li><strong>Contact Data:</strong> Email, phone, business address</li>
+                <li><strong>Transaction Data:</strong> Purchase history, invoices, payment records</li>
+                <li><strong>Communication Data:</strong> Email correspondence, meeting notes, CRM records</li>
+            </ul>
+
+            <h3>3. Suppliers and Business Partners</h3>
+            <ul>
+                <li><strong>Company Data:</strong> Registration number, VAT number, B-BBEE status</li>
+                <li><strong>Contact Data:</strong> Authorized representatives, email, phone</li>
+                <li><strong>Compliance Data:</strong> ESG scores, ISO certifications, audit reports</li>
+                <li><strong>Financial Data:</strong> Banking details, payment terms, invoices</li>
+            </ul>
+
+            <h3>4. Platform Users (ESG Navigator)</h3>
+            <ul>
+                <li><strong>Account Data:</strong> Username, email, password hash, role assignment</li>
+                <li><strong>Usage Data:</strong> Login history, feature usage, AI agent queries</li>
+                <li><strong>Organization Data:</strong> Company affiliation, department, access permissions</li>
+            </ul>
+
+            <h3>5. Website Visitors</h3>
+            <ul>
+                <li><strong>Technical Data:</strong> IP address, browser type, device information</li>
+                <li><strong>Behavioral Data:</strong> Pages viewed, session duration, referral source</li>
+                <li><strong>Cookie Data:</strong> Preference settings, analytics identifiers</li>
+            </ul>
+        </section>
+
+        <section id="appendix-d" class="appendix">
+            <h2>Appendix D: Security Safeguards</h2>
+            
+            <h3>Technical Safeguards</h3>
+            <ul>
+                <li><strong>Encryption:</strong> TLS 1.3 for data in transit, AES-256 for data at rest</li>
+                <li><strong>Authentication:</strong> JWT-based authentication, bcrypt password hashing</li>
+                <li><strong>Access Control:</strong> Role-Based Access Control (RBAC) with least privilege principle</li>
+                <li><strong>Network Security:</strong> Cloudflare WAF, DDoS protection, rate limiting</li>
+                <li><strong>Database Security:</strong> Encrypted connections, parameterized queries, regular backups</li>
+                <li><strong>Infrastructure:</strong> Serverless architecture (AWS Lambda), container isolation (Railway)</li>
+            </ul>
+
+            <h3>Organizational Safeguards</h3>
+            <ul>
+                <li><strong>Data Governance:</strong> Data lineage tracking for all processing operations</li>
+                <li><strong>Access Management:</strong> Regular access reviews, immediate revocation on termination</li>
+                <li><strong>Training:</strong> Annual POPIA compliance training for all staff</li>
+                <li><strong>Incident Response:</strong> 24-hour incident logging, 72-hour breach notification protocol</li>
+                <li><strong>Vendor Management:</strong> Due diligence on all third-party processors, DPAs in place</li>
+                <li><strong>Audit Trail:</strong> Immutable logs retained for 7 years, quarterly security reviews</li>
+            </ul>
+
+            <h3>Physical Safeguards</h3>
+            <ul>
+                <li><strong>Office Security:</strong> Access control systems, visitor logs, secure document disposal</li>
+                <li><strong>Device Management:</strong> Full disk encryption, remote wipe capability, screen lock policies</li>
+                <li><strong>Data Center:</strong> Cloud providers with SOC2 Type II, ISO 27001 certification</li>
+            </ul>
+
+            <h3>Compliance Monitoring</h3>
+            <ul>
+                <li><strong>SOC2 Pathway:</strong> DRATA-managed continuous compliance monitoring</li>
+                <li><strong>Penetration Testing:</strong> Annual third-party security assessments</li>
+                <li><strong>Vulnerability Management:</strong> Automated scanning, patch management protocols</li>
+                <li><strong>Data Protection Impact Assessments:</strong> Conducted for high-risk processing</li>
+            </ul>
+        </section>
+
+        <section id="approval" class="approval-section">
+            <h2>Manual Approval and Updates</h2>
+            
+            <div class="approval-box">
+                <p><strong>This PAIA Manual has been approved by:</strong></p>
+                <p>&nbsp;</p>
+                <p>_________________________________</p>
+                <p><strong>Dr. Terry Ramabulana</strong></p>
+                <p>Chief Executive Officer & Information Officer</p>
+                <p>TIS Holdings Pty Ltd</p>
+                <p>&nbsp;</p>
+                <p><strong>Date:</strong> _________________________</p>
+                <p>&nbsp;</p>
+                <p><strong>Version:</strong> 1.0</p>
+                <p><strong>Effective Date:</strong> [Insert Date]</p>
+                <p><strong>Next Review Date:</strong> [Insert Date + 1 year]</p>
+            </div>
+
+            <h3>Revision History</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Version</th>
+                        <th>Date</th>
+                        <th>Changes Made</th>
+                        <th>Approved By</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1.0</td>
+                        <td>[Insert Date]</td>
+                        <td>Initial PAIA Manual creation</td>
+                        <td>Dr. Terry Ramabulana</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
     </div>
-    <h2>1. Details of the Private Body</h2>
-    <table>
-      <tr><th>Detail</th><th>Information</th></tr>
-      <tr><td>Name</td><td>TIS Holdings (Pty) Ltd</td></tr>
-      <tr><td>Registration</td><td>2007/020605/07</td></tr>
-      <tr><td>Head of Private Body</td><td>Dr. Terry Ramabulana (CEO &amp; Managing Director)</td></tr>
-      <tr><td>Information Officer</td><td>Dr. Terry Ramabulana</td></tr>
-      <tr><td>Deputy Information Officer</td><td>Raphie Lasilil</td></tr>
-      <tr><td>Address</td><td>21 Woodlands Drive, Building 2, Woodmead</td></tr>
-      <tr><td>Telephone</td><td>+27 83 455 8115</td></tr>
-      <tr><td>Email</td><td>terry@tisholdings.co.za</td></tr>
-      <tr><td>Website</td><td>www.tis-holdings.com</td></tr>
-      <tr><td>Platform</td><td>esgnavigator.ai</td></tr>
-    </table>
-    <h2>2. SAHRC Guide (Section 10)</h2>
-    <p>The South African Human Rights Commission has published a guide in terms of Section 10 of PAIA. Available from SAHRC: 33 Hoofd Street, Braamfontein, 2017. Tel: 011 877 3600. Website: www.sahrc.org.za</p>
-    <h2>3. Categories of Records Held</h2>
-    <h3>3.1 Company and Corporate Records</h3>
-    <p>Memorandum of Incorporation, board resolutions, shareholder agreements, annual financial statements, tax records, B-BBEE certificates, and insurance records.</p>
-    <h3>3.2 Human Resources Records</h3>
-    <p>Employment contracts, payroll records, leave records, performance evaluations, disciplinary records, UIF and SDL records, and training records.</p>
-    <h3>3.3 Financial Records</h3>
-    <p>Accounting records, banking statements, invoices, asset registers, audit reports, and VAT records.</p>
-    <h3>3.4 Client and Operational Records</h3>
-    <p>Client service agreements, ESG assessment data, supplier risk assessments, data processing agreements, NDAs, and project documentation.</p>
-    <h3>3.5 Technology and Platform Records</h3>
-    <p>Platform architecture documentation, system access logs, API documentation, data lineage records, security policies, SOC 2 evidence (DRATA), and ISO compliance documentation.</p>
-    <h3>3.6 Intellectual Property Records</h3>
-    <p>Trademarks, software and source code, proprietary AI models, R&amp;D documentation, and trade secrets.</p>
-    <h3>3.7 Partnership Records</h3>
-    <p>IBM Business Partner Plus documentation, Anthropic AI and AWS partnership records, ISO Standards4Sustainability programme records, and university partnership agreements.</p>
-# paste the content here
-<h3>3.8 Client and Customer Records</h3>
-    <p>Service agreements, ESG assessment reports generated for clients, onboarding documentation, correspondence, invoices, and platform usage records.</p>
 
-    <h3>3.9 Information Technology Records</h3>
-    <p>System architecture documentation, access control logs, API integration records, database schemas, deployment configurations, security audit reports, and incident response logs.</p>
-
-    <h3>3.10 Financial Records</h3>
-    <p>Annual financial statements, tax returns, VAT records, bank statements, management accounts, audit reports, and SARS correspondence.</p>
-
-    <h3>3.11 Human Resources Records</h3>
-    <p>Employment contracts, payroll records, performance reviews, disciplinary records, leave records, and skills development documentation.</p>
-
-    <h2>4. Request Procedure</h2>
-
-    <h3>4.1 How to Submit a Request</h3>
-    <p>A request for access to records held by TIS Holdings Pty Ltd must be made on the prescribed form (Form C) to the Information Officer at the contact details provided in Section 1 of this manual. The form is available from the South African Human Rights Commission at <a href="https://www.sahrc.org.za">www.sahrc.org.za</a>.</p>
-
-    <h3>4.2 Prescribed Fees</h3>
-    <p>The following fees apply in terms of Section 54 of PAIA:</p>
-    <ul>
-      <li><strong>Request fee:</strong> R50.00 (non-refundable, payable on submission)</li>
-      <li><strong>Access fee:</strong> Calculated based on reproduction, search, preparation, and postal costs as prescribed by regulation</li>
-    </ul>
-    <p>A requester who seeks access to a record containing personal information about that requester is not required to pay the request fee.</p>
-
-    <h3>4.3 Timeframes</h3>
-    <p>TIS Holdings will respond to a request within 30 days of receipt. This period may be extended by a further 30 days if the request requires a search through a large number of records, or if consultation with a third party or another body is required.</p>
-
-    <h2>5. Grounds for Refusal of Access</h2>
-    <p>TIS Holdings may refuse a request for access to records in accordance with the following provisions of PAIA:</p>
-    <ul>
-      <li><strong>Section 63:</strong> Mandatory protection of the privacy of a third party who is a natural person</li>
-      <li><strong>Section 64:</strong> Mandatory protection of the commercial information of a third party</li>
-      <li><strong>Section 65:</strong> Mandatory protection of certain confidential information and protection of certain other confidential information of a third party</li>
-      <li><strong>Section 66:</strong> Mandatory protection of safety of individuals and protection of property</li>
-      <li><strong>Section 67:</strong> Mandatory protection of records privileged from production in legal proceedings</li>
-      <li><strong>Section 68:</strong> Commercial information of the private body — including trade secrets, financial, commercial, scientific or technical information disclosure of which could cause harm to TIS Holdings</li>
-      <li><strong>Section 69:</strong> Mandatory protection where disclosure would constitute an action for breach of a duty of confidence</li>
-      <li><strong>Section 70:</strong> Mandatory protection of research information of a third party and protection of research information of the private body</li>
-    </ul>
-
-    <h2>6. Processing of Personal Information (POPIA Section 51(1)(c.1))</h2>
-
-    <h3>6.1 Purpose of Processing</h3>
-    <p>TIS Holdings processes personal information for the following purposes: client service delivery through the ESG Navigator platform, compliance with legal obligations, human resources administration, financial record-keeping, and communication with stakeholders.</p>
-
-    <h3>6.2 Categories of Data Subjects</h3>
-    <p>Employees and contractors, clients and their authorised representatives, suppliers and service providers, website visitors, and prospective business partners.</p>
-
-    <h3>6.3 Categories of Personal Information Processed</h3>
-    <p>Names and contact details, identity and registration numbers, financial information for billing purposes, employment information, platform authentication credentials, and usage analytics.</p>
-
-    <h3>6.4 Recipients of Personal Information</h3>
-    <p>Personal information may be shared with: South African Revenue Service, Department of Labour, external auditors, legal advisors, and technology service providers who process data on behalf of TIS Holdings under appropriate data processing agreements.</p>
-
-    <h3>6.5 Cross-Border Transfer of Personal Information</h3>
-    <p>In the course of delivering the ESG Navigator platform, certain data is processed by international service providers including Amazon Web Services (United States), Anthropic AI (United States), Neon PostgreSQL (United States), and Vercel (United States). These transfers are conducted in compliance with POPIA Section 72, supported by contractual safeguards and the service providers' adherence to internationally recognised data protection standards. No personal information of data subjects is transmitted to AI processing services — only anonymised or aggregated corporate ESG data is processed through these channels.</p>
-
-    <h3>6.6 Security Measures</h3>
-    <p>TIS Holdings implements role-based access control, encrypted data transmission (TLS 1.2+), secure authentication mechanisms, regular access reviews, and Cloudflare security services to protect personal information in accordance with POPIA Section 19.</p>
-
-    <h2>7. Availability of This Manual</h2>
-    <p>This manual is available:</p>
-    <ul>
-      <li>On the TIS Holdings website at <a href="https://esgnavigator.ai/paia.html">esgnavigator.ai/paia.html</a></li>
-      <li>At the offices of TIS Holdings Pty Ltd upon request</li>
-      <li>From the South African Human Rights Commission</li>
-    </ul>
-    <p>This manual is updated annually or when material changes occur to the categories of records held or the processing activities of TIS Holdings.</p>
-
-    <h2>8. Information Officer</h2>
-    <p><strong>Name:</strong> Dr. Terry Ramabulana</p>
-    <p><strong>Designation:</strong> CEO &amp; Managing Director</p>
-    <p><strong>Email:</strong> <a href="mailto:info@tisholdings.co.za">info@tisholdings.co.za</a></p>
-    <p><strong>Address:</strong> Johannesburg, Gauteng, South Africa</p>
-
-    <hr style="margin: 2rem 0; border: none; border-top: 1px solid #ddd;">
-    <p style="text-align: center; font-size: 0.85rem; color: #666;">
-      Last updated: February 2026 |
-      <a href="privacy.html" style="color: #1e3c72;">Privacy Policy</a> |
-      <a href="index.html" style="color: #1e3c72;">Home</a>
-    </p>
-
-  </div>
+    <footer>
+        <p>&copy; 2026 TIS Holdings Pty Ltd. All rights reserved.</p>
+        <p>This document is prepared in compliance with the Promotion of Access to Information Act (Act No. 2 of 2000)</p>
+    </footer>
 </body>
 </html>
