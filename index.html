@@ -158,7 +158,7 @@ nav.primary a:hover,nav.primary a.active{color:var(--gold)}
 
 /* Footer */
 footer{padding:5rem 2rem 2rem;border-top:1px solid var(--border);position:relative;z-index:1}
-.footer-grid{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3.5rem;margin-bottom:3.5rem}
+.footer-grid{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3.5rem}
 .footer-brand{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.4rem;font-weight:500;color:#fff;display:flex;align-items:baseline;gap:.4rem}
 .footer-brand em{font-style:italic;color:var(--gold);font-weight:400}
 .footer-name{font-size:.95rem;font-weight:500;margin:1.5rem 0 .65rem;color:#fff}
@@ -222,11 +222,11 @@ footer{padding:5rem 2rem 2rem;border-top:1px solid var(--border);position:relati
 <section class="hero">
   <div class="hero-inner">
     <div class="eyebrow">Johannesburg &middot; Pan-African &middot; Middle East</div>
-    <h1>Governance Intelligence<br>for a <em>Better Africa</em></h1>
-    <p class="hero-sub">ESG Navigator is the entry surface to IntelliMat — TIS Holdings' AI-powered governance intelligence platform. Audit-defensible assessments across 14+ frameworks from a single intake. Powered by IBM watsonx and Anthropic.</p>
+    <h1>Governance Intelligence<br>for <em>Africa and the Middle East</em></h1>
+    <p class="hero-sub">TIS Holdings is an IBM Build Partner delivering IBM Envizi, watsonx Orchestrate, and Maximo — with IntelliMat as the governance intelligence layer that makes IBM's ESG products audit-defensible under South African and African regulatory frameworks.</p>
     <div class="hero-ctas">
-      <a href="for-organisations.html" class="btn-gold">Explore the Platform</a>
-      <a href="contact.html" class="btn-outline">Contact Us</a>
+      <a href="#qualification-flow" class="btn-gold">Start 5-Minute Assessment</a>
+      <a href="enterprise.html" class="btn-outline">Book Enterprise Scoping Call</a>
     </div>
 
     <div class="ceo-block">
@@ -254,6 +254,99 @@ footer{padding:5rem 2rem 2rem;border-top:1px solid var(--border);position:relati
     </div>
   </div>
 </section>
+<!-- Qualification Flow -->
+<section id="qualification-flow" class="section" style="padding:5rem 2rem;background:rgba(255,255,255,.02);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="section-inner" style="max-width:800px">
+    <div class="section-head">
+      <div class="eyebrow">5-Minute Assessment</div>
+      <h2 class="section-title">Find Your <em>Right Fit</em></h2>
+      <p class="section-lead">Answer three questions to get a tailored recommendation and pricing.</p>
+    </div>
+    
+    <div id="qflow-container">
+      <!-- Question 1 -->
+      <div id="q1" class="qflow-question">
+        <p class="qflow-q-text">What is your annual turnover?</p>
+        <div class="qflow-options">
+          <button class="qflow-btn" onclick="handleQ1('p3')">Below R20m</button>
+          <button class="qflow-btn" onclick="handleQ1('p2')">R20m – R64m</button>
+          <button class="qflow-btn" onclick="handleQ1('p1')">Above R64m / JSE-listed / SOE</button>
+        </div>
+      </div>
+      
+      <!-- Question 2 -->
+      <div id="q2" class="qflow-question" style="display:none">
+        <p class="qflow-q-text">What is your industry?</p>
+        <div class="qflow-options">
+          <button class="qflow-btn" onclick="handleQ2('retail')">Retail / Consumer</button>
+          <button class="qflow-btn" onclick="handleQ2('banking')">Banking / Financial Services</button>
+          <button class="qflow-btn" onclick="handleQ2('property')">Property / Real Estate</button>
+          <button class="qflow-btn" onclick="handleQ2('mining')">Mining / Energy / Manufacturing</button>
+          <button class="qflow-btn" onclick="handleQ2('services')">Services / Professional</button>
+          <button class="qflow-btn" onclick="handleQ2('government')">Government / SOE</button>
+          <button class="qflow-btn" onclick="handleQ2('other')">Other</button>
+        </div>
+      </div>
+      
+      <!-- Question 3 -->
+      <div id="q3" class="qflow-question" style="display:none">
+        <p class="qflow-q-text">What do you need to report? (select all that apply)</p>
+        <div class="qflow-options" style="grid-template-columns:1fr">
+          <label class="qflow-checkbox"><input type="checkbox" value="bbbee"> B-BBEE Scorecard</label>
+          <label class="qflow-checkbox"><input type="checkbox" value="csi"> CSI / SED programme</label>
+          <label class="qflow-checkbox"><input type="checkbox" value="ee"> Employment Equity (EEA2/EEA4)</label>
+          <label class="qflow-checkbox"><input type="checkbox" value="esd"> ESD / Supplier Development</label>
+          <label class="qflow-checkbox"><input type="checkbox" value="ghg"> GHG emissions (Scope 1, 2, 3)</label>
+          <label class="qflow-checkbox"><input type="checkbox" value="esg"> Multi-framework ESG (King IV, ISSB, JSE SDR)</label>
+        </div>
+        <button class="btn-gold" style="margin-top:1.5rem" onclick="handleQ3()">Get Recommendation</button>
+      </div>
+      
+      <!-- Results -->
+      <div id="qflow-result" style="display:none">
+        <div id="result-content"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.qflow-question{margin-bottom:2rem}
+.qflow-q-text{font-size:1.1rem;font-weight:500;color:#fff;margin-bottom:1.5rem;text-align:center}
+.qflow-options{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.qflow-btn{padding:1rem 1.5rem;background:rgba(255,255,255,.025);border:1px solid var(--border);color:var(--text-soft);border-radius:6px;font-size:.92rem;cursor:pointer;transition:all .2s;font-family:inherit;font-weight:500}
+.qflow-btn:hover{border-color:var(--gold);background:rgba(201,163,91,.04);color:#fff}
+.qflow-checkbox{display:flex;align-items:center;gap:.75rem;padding:.85rem 1.25rem;background:rgba(255,255,255,.025);border:1px solid var(--border);border-radius:6px;cursor:pointer;transition:all .2s;font-size:.92rem;color:var(--text-soft)}
+.qflow-checkbox:hover{border-color:var(--gold);background:rgba(201,163,91,.04)}
+.qflow-checkbox input{width:18px;height:18px;cursor:pointer}
+#qflow-result{background:rgba(201,163,91,.06);border:1px solid var(--border-strong);border-radius:8px;padding:2.5rem 2rem;text-align:center}
+.result-tier{font-size:.7rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:.75rem}
+.result-title{font-family:'Cormorant Garamond',Georgia,serif;font-size:2rem;font-weight:400;color:#fff;margin-bottom:1rem}
+.result-price{font-size:1.5rem;font-weight:600;color:var(--gold);margin-bottom:1.5rem}
+.result-desc{font-size:.95rem;line-height:1.75;color:var(--text-soft);margin-bottom:2rem;max-width:600px;margin-left:auto;margin-right:auto}
+@media(max-width:720px){.qflow-options{grid-template-columns:1fr}}
+</style>
+
+<script>
+var qflowData={tier:null,industry:null,needs:[]};
+function handleQ1(tier){qflowData.tier=tier;if(tier==='p1'){window.location.href='enterprise.html';return}document.getElementById('q1').style.display='none';document.getElementById('q2').style.display='block'}
+function handleQ2(industry){qflowData.industry=industry;document.getElementById('q2').style.display='none';document.getElementById('q3').style.display='block'}
+function handleQ3(){var checks=document.querySelectorAll('#q3 input[type="checkbox"]:checked');qflowData.needs=Array.from(checks).map(c=>c.value);var hasGHGorESG=qflowData.needs.includes('ghg')||qflowData.needs.includes('esg');var result='';if(hasGHGorESG){result='<div class="result-tier">IBM-Integrated Solution</div><div class="result-title">Integrated IBM Emissions API + IntelliMat</div><div class="result-desc">Your reporting requirements include GHG emissions or multi-framework ESG, which requires IBM Envizi integration. Let\'s discuss your specific configuration.</div><a href="enterprise.html" class="btn-gold">Book Scoping Call</a>'}else{var tier=qflowData.tier;var price=tier==='p3'?'R 6,000':'R 15,000';var tierName=tier==='p3'?'P3 SMME':'P2 Mid-market';result='<div class="result-tier">Native IntelliMat</div><div class="result-title">'+tierName+'</div><div class="result-price">'+price+' / month</div><div class="result-desc">Perfect for your South African statutory reporting needs. Includes B-BBEE, CSI, EE, and basic ESG reporting with the SAIGE governance engine.</div><a href="pricing.html" class="btn-gold">View Full Pricing</a> <a href="contact.html" class="btn-outline" style="margin-left:1rem">Start Free Assessment</a>'}document.getElementById('q3').style.display='none';document.getElementById('result-content').innerHTML=result;document.getElementById('qflow-result').style.display='block'}
+</script>
+
+<!-- Native IntelliMat Fallback -->
+<section class="section" style="padding:4rem 2rem;background:rgba(255,255,255,.015);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="section-inner" style="max-width:900px">
+    <p style="font-size:1rem;line-height:1.85;color:var(--text-soft);margin-bottom:1.5rem">For organisations not yet ready for IBM Envizi but requiring B-BBEE, CSI, EE, and basic ESG reporting, IntelliMat is available as a standalone South African platform from <a href="pricing.html" style="color:var(--gold);font-weight:500">R6,000/month</a>.</p>
+    <p style="font-size:.95rem;line-height:1.85;color:var(--text-soft);margin-bottom:.75rem">Three South African markets currently use Native IntelliMat:</p>
+    <ul style="list-style:none;padding-left:0;font-size:.95rem;line-height:2;color:var(--text-soft)">
+      <li style="padding-left:1.5rem;position:relative"><span style="position:absolute;left:0;color:var(--gold)">•</span> SMMEs and supplier-development beneficiaries who do not yet have an IBM Envizi licence</li>
+      <li style="padding-left:1.5rem;position:relative"><span style="position:absolute;left:0;color:var(--gold)">•</span> B-BBEE verification agencies seeking verifier capacity expansion (engagement scoped per agency)</li>
+      <li style="padding-left:1.5rem;position:relative"><span style="position:absolute;left:0;color:var(--gold)">•</span> CSI / SED programme operators and corporate social investment funds (engagement scoped per programme)</li>
+    </ul>
+  </div>
+</section>
+
 
 <div class="stats">
   <div class="stats-inner">
@@ -358,6 +451,15 @@ footer{padding:5rem 2rem 2rem;border-top:1px solid var(--border);position:relati
         <a href="privacy.html">Privacy Policy</a>
         <a href="paia.html">PAIA Manual</a>
         <a href="https://app.esgnavigator.ai/login">Login</a>
+      </div>
+    </div>
+    <div>
+      <p class="footer-col-title">IBM Partnership</p>
+      <p class="footer-tagline" style="margin-top:1rem;margin-bottom:1rem">TIS Holdings is an IBM Build Partner.<br>We deliver IBM Envizi, watsonx Orchestrate, and Maximo across Africa and the Middle East.</p>
+      <div class="footer-links">
+        <a href="https://www.ibm.com/products/envizi" target="_blank" rel="noopener">IBM Envizi →</a>
+        <a href="https://www.ibm.com/products/watsonx-orchestrate" target="_blank" rel="noopener">IBM watsonx Orchestrate →</a>
+        <a href="https://www.ibm.com/partnerplus/directory/company/9897" target="_blank" rel="noopener">IBM PartnerPlus Directory →</a>
       </div>
     </div>
   </div>

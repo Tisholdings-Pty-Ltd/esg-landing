@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Enterprise ESG Governance | ESG Navigator — IBM and IntelliMat, Integrated</title>
+<meta name="description" content="Enterprise ESG governance for JSE-listed entities, State-Owned Enterprises, and multinationals. IBM Envizi, watsonx Orchestrate, and Maximo with IntelliMat governance intelligence layer.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#0A2540;
+  --navy-deep:#081d35;
+  --navy-soft:#16365A;
+  --gold:#C9A35B;
+  --gold-soft:#D4B576;
+  --gold-deep:#A8853F;
+  --text:#fff;
+  --text-soft:rgba(255,255,255,.72);
+  --text-mute:rgba(255,255,255,.45);
+  --border:rgba(255,255,255,.08);
+  --border-strong:rgba(201,163,91,.25);
+}
+html,body{background:var(--navy)}
+body{font-family:'Inter','Helvetica Neue',Arial,sans-serif;color:var(--text);overflow-x:hidden;font-weight:400;line-height:1.6;-webkit-font-smoothing:antialiased}
+::selection{background:rgba(201,163,91,.35);color:#fff}
+.serif{font-family:'Cormorant Garamond','Playfair Display',Georgia,serif;font-weight:400;letter-spacing:-.005em}
+a{color:inherit;text-decoration:none}
+
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 60% 50% at 75% 25%,rgba(22,54,90,.65) 0%,transparent 65%);pointer-events:none;z-index:0}
+
+/* Nav */
+header{position:fixed;top:0;width:100%;z-index:100;background:rgba(10,37,64,.85);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.05)}
+.nav{max-width:1280px;margin:0 auto;padding:0 2.5rem;height:80px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:baseline;gap:.4rem;text-decoration:none;color:#fff}
+.brand-tis{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.6rem;font-weight:500;letter-spacing:.04em;color:#fff}
+.brand-mark{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.6rem;font-weight:400;font-style:italic;color:var(--gold);letter-spacing:.01em}
+.brand-sub{font-size:.65rem;color:var(--text-mute);letter-spacing:.18em;text-transform:uppercase;margin-left:.5rem;border-left:1px solid rgba(255,255,255,.15);padding-left:.65rem;align-self:center}
+nav.primary{display:flex;align-items:center;gap:2.5rem}
+nav.primary a{font-size:.88rem;color:rgba(255,255,255,.8);transition:color .2s;font-weight:400}
+nav.primary a:hover,nav.primary a.active{color:var(--gold)}
+.nav-cta{padding:.65rem 1.4rem;border:1px solid rgba(255,255,255,.35);color:#fff;font-weight:500;border-radius:6px;font-size:.85rem;transition:all .2s}
+.nav-cta:hover{border-color:var(--gold);color:var(--gold)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{display:block;width:22px;height:1.5px;background:rgba(255,255,255,.7)}
+.mobile-nav{display:none;position:fixed;top:80px;left:0;right:0;background:var(--navy);border-bottom:1px solid rgba(255,255,255,.08);padding:1.5rem 2rem;z-index:99;flex-direction:column;gap:1.1rem}
+.mobile-nav a{font-size:.95rem;color:rgba(255,255,255,.8)}
+.mobile-nav.open{display:flex}
+
+/* Hero */
+.hero{min-height:70vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:calc(80px + 5rem) 2rem 5rem;position:relative;text-align:center;border-bottom:1px solid var(--border)}
+.hero-inner{max-width:1000px;margin:0 auto;width:100%;position:relative;z-index:1}
+.hero h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;font-size:clamp(2.4rem,6vw,4.8rem);line-height:1.1;letter-spacing:-.012em;margin-bottom:2rem;color:#fff}
+.hero h1 em{font-style:italic;color:var(--gold);font-weight:400;letter-spacing:0}
+.hero-sub{font-size:1.1rem;line-height:1.85;color:var(--text-soft);max-width:720px;margin:0 auto 2.5rem;font-weight:400}
+.btn-gold{padding:.95rem 2.25rem;background:var(--gold);color:var(--navy-deep);font-weight:600;font-size:.92rem;border-radius:6px;text-decoration:none;transition:all .2s;display:inline-block;border:1px solid var(--gold);letter-spacing:.01em}
+.btn-gold:hover{background:var(--gold-soft);border-color:var(--gold-soft)}
+
+/* Section */
+.section{padding:7rem 2rem;position:relative;z-index:1}
+.section-inner{max-width:1200px;margin:0 auto}
+.section-head{text-align:center;max-width:760px;margin:0 auto 4rem}
+.eyebrow{display:inline-flex;align-items:center;gap:.75rem;font-size:.7rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem}
+.eyebrow::before{content:'';width:14px;height:1.5px;background:var(--gold);display:inline-block}
+.section-title{font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;font-size:clamp(2rem,4.5vw,3.4rem);line-height:1.15;letter-spacing:-.012em;margin-bottom:1.25rem;color:#fff}
+.section-title em{font-style:italic;color:var(--gold);font-weight:400}
+.section-lead{font-size:1rem;line-height:1.85;color:var(--text-soft);max-width:640px;margin:0 auto;font-weight:400}
+
+/* Stack */
+.stack-list{list-style:none;max-width:800px;margin:3rem auto 0;counter-reset:stack}
+.stack-item{background:rgba(255,255,255,.025);border:1px solid var(--border);padding:2rem 2.5rem;margin-bottom:1.5rem;border-radius:8px;position:relative;padding-left:5rem}
+.stack-item::before{counter-increment:stack;content:counter(stack);position:absolute;left:2rem;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;background:rgba(201,163,91,.1);border:1px solid var(--border-strong);display:grid;place-items:center;font-family:'Cormorant Garamond',Georgia,serif;font-size:1.2rem;font-weight:600;color:var(--gold)}
+.stack-name{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.4rem;font-weight:500;color:#fff;margin-bottom:.5rem}
+.stack-desc{font-size:.92rem;line-height:1.75;color:var(--text-soft)}
+
+/* Why TIS */
+.why-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2rem;margin-top:3rem}
+.why-card{background:rgba(255,255,255,.025);border:1px solid var(--border);padding:2rem;border-radius:8px}
+.why-icon{font-size:2rem;margin-bottom:1rem}
+.why-title{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.3rem;font-weight:500;color:#fff;margin-bottom:.75rem}
+.why-desc{font-size:.9rem;line-height:1.75;color:var(--text-soft)}
+
+/* Financing */
+.financing-box{background:rgba(201,163,91,.06);border:1px solid var(--border-strong);padding:3rem 2.5rem;border-radius:8px;max-width:900px;margin:3rem auto 0;text-align:center}
+.financing-label{font-size:.7rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem}
+.financing-title{font-family:'Cormorant Garamond',Georgia,serif;font-size:2rem;font-weight:400;color:#fff;margin-bottom:1.5rem}
+.financing-desc{font-size:1rem;line-height:1.85;color:var(--text-soft);margin-bottom:2rem}
+.financing-benefits{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-bottom:2rem;text-align:left}
+.financing-benefits li{font-size:.9rem;color:var(--text-soft);padding-left:1.5rem;position:relative}
+.financing-benefits li::before{content:'•';position:absolute;left:0;color:var(--gold);font-weight:700}
+
+/* Outcomes */
+.outcomes-list{list-style:none;max-width:800px;margin:3rem auto 0}
+.outcomes-list li{background:rgba(255,255,255,.025);border:1px solid var(--border);padding:1.5rem 2rem;margin-bottom:1rem;border-radius:8px;font-size:.95rem;line-height:1.75;color:var(--text-soft);padding-left:3.5rem;position:relative}
+.outcomes-list li::before{content:'✓';position:absolute;left:1.5rem;top:50%;transform:translateY(-50%);color:var(--gold);font-weight:700;font-size:1.2rem}
+
+/* External ref */
+.external-ref{background:rgba(255,255,255,.015);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:3rem 2rem;text-align:center}
+.external-ref p{font-size:.95rem;line-height:1.85;color:var(--text-soft);max-width:700px;margin:0 auto 1.5rem}
+.external-ref a{color:var(--gold);text-decoration:underline}
+
+/* Footer */
+footer{padding:5rem 2rem 2rem;border-top:1px solid var(--border);position:relative;z-index:1}
+.footer-grid{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3.5rem}
+.footer-brand{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.4rem;font-weight:500;color:#fff;display:flex;align-items:baseline;gap:.4rem}
+.footer-brand em{font-style:italic;color:var(--gold);font-weight:400}
+.footer-name{font-size:.95rem;font-weight:500;margin:1.5rem 0 .65rem;color:#fff}
+.footer-tagline{font-size:.85rem;color:var(--text-mute);line-height:1.75}
+.footer-tagline a{color:var(--gold)}
+.footer-col-title{font-size:.7rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:1.25rem}
+.footer-links{display:flex;flex-direction:column;gap:.7rem}
+.footer-links a{font-size:.88rem;color:var(--text-mute);transition:color .2s}
+.footer-links a:hover{color:#fff}
+.footer-bottom{max-width:1280px;margin:0 auto;padding-top:2.5rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-copy{font-size:.78rem;color:rgba(255,255,255,.3)}
+.footer-pillars{font-size:.7rem;letter-spacing:.16em;color:rgba(201,163,91,.7);text-transform:uppercase;font-weight:600}
+
+/* Responsive */
+@media(max-width:960px){
+  .why-grid{grid-template-columns:1fr}
+  .financing-benefits{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:2.5rem}
+}
+@media(max-width:720px){
+  nav.primary{display:none}.hamburger{display:flex}
+  .footer-grid{grid-template-columns:1fr}
+  .nav{padding:0 1.5rem}
+  .brand-sub{display:none}
+  .stack-item{padding-left:2rem;padding-top:3.5rem}
+  .stack-item::before{left:50%;top:1.5rem;transform:translateX(-50%)}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="brand">
+      <span class="brand-tis">ESG</span><span class="brand-mark">Navigator</span>
+      <span class="brand-sub">by TIS Holdings</span>
+    </a>
+    <nav class="primary">
+      <a href="how-it-works.html">How It Works</a>
+      <a href="for-organisations.html">For Organisations</a>
+      <a href="for-practitioners.html">For Practitioners</a>
+      <a href="partnerships.html">Partnerships</a>
+      <a href="governance.html">Governance</a>
+      <a href="https://app.esgnavigator.ai/login" class="nav-cta">Login</a>
+    </nav>
+    <div class="hamburger" onclick="document.getElementById('mob').classList.toggle('open')"><span></span><span></span><span></span></div>
+  </div>
+  <div class="mobile-nav" id="mob">
+    <a href="how-it-works.html">How It Works</a>
+    <a href="for-organisations.html">For Organisations</a>
+    <a href="for-practitioners.html">For Practitioners</a>
+    <a href="partnerships.html">Partnerships</a>
+    <a href="governance.html">Governance</a>
+    <a href="contact.html">Contact</a>
+    <a href="https://app.esgnavigator.ai/login">Login →</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <h1>Enterprise ESG Governance —<br><em>IBM and IntelliMat, Integrated</em></h1>
+    <p class="hero-sub">For JSE-listed entities, State-Owned Enterprises, and multinationals operating across Africa and the Middle East.</p>
+    <a href="contact.html" class="btn-gold">Book Enterprise Scoping Call</a>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="eyebrow">The Integrated Stack</div>
+      <h2 class="section-title">Four layers. <em>One governance intelligence platform.</em></h2>
+      <p class="section-lead">IBM's ESG products, integrated with IntelliMat's governance intelligence layer for audit-defensible, board-ready output.</p>
+    </div>
+    
+    <ol class="stack-list">
+      <li class="stack-item">
+        <div class="stack-name">IBM Envizi ESG Suite</div>
+        <div class="stack-desc">Data foundation, GHG emissions, framework reporting</div>
+      </li>
+      <li class="stack-item">
+        <div class="stack-name">IBM watsonx Orchestrate</div>
+        <div class="stack-desc">Workflow automation and agent orchestration</div>
+      </li>
+      <li class="stack-item">
+        <div class="stack-name">IBM Maximo Application Suite (via Afrimax)</div>
+        <div class="stack-desc">Asset lifecycle and operational emissions</div>
+      </li>
+      <li class="stack-item">
+        <div class="stack-name">IntelliMat by TIS Holdings</div>
+        <div class="stack-desc">Governance intelligence layer with SAIGE + SDART + audit-defensible output</div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" style="background:rgba(255,255,255,.015);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="eyebrow">Why TIS as Your IBM Partner</div>
+      <h2 class="section-title">Regional expertise. <em>Global standards.</em></h2>
+    </div>
+    
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">🤝</div>
+        <div class="why-title">IBM Build Partner</div>
+        <div class="why-desc">Active Reseller Agreement, ESA, and Professional Services Agreement with IBM</div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🏆</div>
+        <div class="why-title">B-BBEE Level 1</div>
+        <div class="why-desc">Preferential procurement status for South African public sector and corporate clients</div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🌍</div>
+        <div class="why-title">Africa and Middle East Specialisation</div>
+        <div class="why-desc">Deep understanding of regional regulatory frameworks and market dynamics</div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🎓</div>
+        <div class="why-title">TIS Academy Certification</div>
+        <div class="why-desc">Internal team enablement pathway for sustained capability building</div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">⚙️</div>
+        <div class="why-title">Afrimax Solutions Partnership</div>
+        <div class="why-desc">IBM Gold Partner for Maximo implementation across Africa (TIS as Lead Partner)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="eyebrow">IBM Financing</div>
+      <h2 class="section-title">Accelerate deployment. <em>Preserve capital.</em></h2>
+    </div>
+    
+    <div class="financing-box">
+      <div class="financing-label">Available for Qualifying Deployments</div>
+      <div class="financing-title">0% interest · 12-month payment plans · Four quarterly payments</div>
+      <p class="financing-desc">IBM Financing compresses P1 sales cycles from 9–12 months to 3–4 months by moving the procurement decision from capex board approval to operating-budget signature.</p>
+      <div class="financing-benefits">
+        <li>No upfront capital expenditure</li>
+        <li>Predictable quarterly payments</li>
+        <li>0% interest for 12 months</li>
+        <li>Faster deployment timelines</li>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="eyebrow">Outcome of the Scoping Call</div>
+      <h2 class="section-title">What you'll <em>receive</em></h2>
+    </div>
+    
+    <ul class="outcomes-list">
+      <li>IBM Envizi AppPoint configuration tailored to your operational scale</li>
+      <li>IntelliMat licence sized to your reporting obligations</li>
+      <li>Maximo recommendation (where asset-intensive) via Afrimax</li>
+      <li>Indicative pricing across all components</li>
+      <li>Implementation roadmap and timeline</li>
+      <li>IBM Financing eligibility assessment</li>
+    </ul>
+    
+    <div style="text-align:center;margin-top:3rem">
+      <a href="contact.html" class="btn-gold">Book Enterprise Scoping Call</a>
+    </div>
+  </div>
+</section>
+
+<div class="external-ref">
+  <p>IBM Envizi product details and IBM-published pricing guidance are available at <a href="https://www.ibm.com/products/envizi" target="_blank" rel="noopener">ibm.com/products/envizi</a>.</p>
+  <p>TIS Holdings configures and resells under the IBM Enterprise Support Agreement.</p>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand"><span>ESG</span><em>Navigator</em></div>
+      <p class="footer-name">TIS Holdings (Pty) Ltd</p>
+      <p class="footer-tagline">Governance Intelligence for Africa and Beyond.<br>Reg. No. 2007/020605/07<br><br>21 Woodlands Drive, Building 2<br>Woodmead, Johannesburg 2191<br><a href="mailto:terryr@tis-holdings.com">terryr@tis-holdings.com</a></p>
+    </div>
+    <div>
+      <p class="footer-col-title">Platform</p>
+      <div class="footer-links">
+        <a href="how-it-works.html">How It Works</a>
+        <a href="catchment-model.html">Catchment Model</a>
+        <a href="about.html">About</a>
+        <a href="https://www.tis-holdings.com" target="_blank" rel="noopener">TIS Holdings</a>
+      </div>
+    </div>
+    <div>
+      <p class="footer-col-title">Engage</p>
+      <div class="footer-links">
+        <a href="for-organisations.html">For Organisations</a>
+        <a href="for-practitioners.html">For Practitioners</a>
+        <a href="partnerships.html">Partnerships</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+    <div>
+      <p class="footer-col-title">Trust</p>
+      <div class="footer-links">
+        <a href="governance.html">Governance</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="paia.html">PAIA Manual</a>
+        <a href="https://app.esgnavigator.ai/login">Login</a>
+      </div>
+    </div>
+    <div>
+      <p class="footer-col-title">IBM Partnership</p>
+      <p class="footer-tagline" style="margin-top:1rem;margin-bottom:1rem">TIS Holdings is an IBM Build Partner.<br>We deliver IBM Envizi, watsonx Orchestrate, and Maximo across Africa and the Middle East.</p>
+      <div class="footer-links">
+        <a href="https://www.ibm.com/products/envizi" target="_blank" rel="noopener">IBM Envizi →</a>
+        <a href="https://www.ibm.com/products/watsonx-orchestrate" target="_blank" rel="noopener">IBM watsonx Orchestrate →</a>
+        <a href="https://www.ibm.com/partnerplus/directory/company/9897" target="_blank" rel="noopener">IBM PartnerPlus Directory →</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">&copy; 2026 TIS Holdings (Pty) Ltd. All rights reserved. POPIA Information Officer: Dr. Terry Ramabulana.</p>
+    <p class="footer-pillars">Purpose &middot; Accountability &middot; Responsibility &middot; Governance &middot; Integrity</p>
+  </div>
+</footer>
+<script>document.querySelectorAll('nav.primary a, .mobile-nav a').forEach(a=>{if(a.getAttribute('href')==='enterprise.html')a.classList.add('active')});</script>
+</body>
+</html>
