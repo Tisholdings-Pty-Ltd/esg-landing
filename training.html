@@ -1,365 +1,629 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script src="/js/auth-guard.js"></script>
-  <script src="/js/api-client.js"></script>
-<meta charset="UTF-8"><title>Training & Coaching | ESG Navigator</title>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Professional training in AI Governance, ESG Compliance, ISO Management Systems, and Digital Transformation. Facilitated by Dr Terry Ramabulana.">
+<title>TIS Academy Africa — Full Certification Programme | ESG Navigator</title>
+<meta name="description" content="TIS Academy Africa: Pre-Certification Pathway (Digital Transformation, AI GRC, AI Adoption) plus three certification tiers — SDART Practitioner, Framework Specialist, and SAIGE Executive Governance. Built for African regulatory realities.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:system-ui,-apple-system,sans-serif;background:#ffffff;color:#1a1a1a;min-height:100vh}
-header{border-bottom:1px solid #e8e8e8;position:sticky;top:0;z-index:10;background:rgba(255,255,255,0.97);backdrop-filter:blur(12px)}
-.hdr{max-width:1200px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:72px}
-.logo{display:flex;align-items:center;gap:.75rem;font-size:.875rem;letter-spacing:.12em;text-transform:uppercase;color:#1a1a1a;text-decoration:none;font-weight:600}
-.logo-icon{width:34px;height:34px;border-radius:999px;background:#d4af37;display:grid;place-items:center;font-size:.65rem;color:#fff;font-weight:700}
-nav a{font-size:.8rem;color:#666;text-decoration:none;margin-left:1.5rem;transition:color .2s}
-nav a:hover{color:#d4af37}
-nav a.active{color:#d4af37;font-weight:600}
-.wrap{max-width:1200px;margin:0 auto;padding:2rem 1.5rem}
-.hero{text-align:center;padding:2rem 0 2.5rem;border-bottom:1px solid #eee}
-.hero-label{font-size:.65rem;text-transform:uppercase;letter-spacing:.15em;color:#d4af37;font-weight:600;margin-bottom:.75rem}
-.hero h1{font-size:1.8rem;font-weight:700;color:#1a1a1a;max-width:700px;margin:0 auto;line-height:1.35}
-.hero p{font-size:.88rem;color:#888;margin-top:.75rem;line-height:1.6;max-width:620px;margin-left:auto;margin-right:auto}
-.gold-div{height:3px;background:linear-gradient(90deg,#d4af37,#e8cc6e,#d4af37);border-radius:2px;margin:1.25rem auto 0;max-width:120px}
-.facilitator{display:flex;align-items:center;gap:1rem;justify-content:center;margin-top:1.5rem;padding:1rem 1.5rem;background:#fafafa;border:1px solid #e8e8e8;border-radius:12px;max-width:500px;margin-left:auto;margin-right:auto}
-.fac-avatar{width:48px;height:48px;border-radius:999px;background:#d4af37;display:grid;place-items:center;color:#fff;font-weight:700;font-size:.85rem;flex-shrink:0}
-.fac-info{text-align:left}
-.fac-name{font-size:.82rem;font-weight:600;color:#1a1a1a}
-.fac-title{font-size:.7rem;color:#888;line-height:1.4}
-.section{padding:2.5rem 0}
-.section-label{font-size:.6rem;text-transform:uppercase;letter-spacing:.15em;color:#d4af37;font-weight:700;margin-bottom:.5rem}
-.section h2{font-size:1.2rem;font-weight:700;color:#1a1a1a;margin-bottom:.5rem}
-.section-sub{font-size:.82rem;color:#888;margin-bottom:1.5rem;line-height:1.5}
-.formats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:2.5rem}
-.fmt{background:#fff;border:1px solid #e8e8e8;border-radius:12px;padding:1.25rem;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,0.04)}
-.fmt-icon{font-size:1.5rem;margin-bottom:.5rem}
-.fmt h4{font-size:.78rem;font-weight:600;color:#1a1a1a;margin-bottom:.25rem}
-.fmt p{font-size:.68rem;color:#999;line-height:1.4}
-.domains{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem;margin-bottom:2rem}
-.domain{background:#fff;border:1px solid #e8e8e8;border-radius:14px;padding:1.5rem;box-shadow:0 1px 3px rgba(0,0,0,0.04);transition:border-color .2s}
-.domain:hover{border-color:rgba(212,175,55,0.4)}
-.domain-head{display:flex;align-items:center;gap:.75rem;margin-bottom:1rem}
-.domain-num{width:36px;height:36px;border-radius:10px;background:rgba(212,175,55,0.08);display:grid;place-items:center;font-size:.72rem;font-weight:700;color:#d4af37;flex-shrink:0}
-.domain-head h3{font-size:.88rem;font-weight:600;color:#1a1a1a;line-height:1.3}
-.domain p{font-size:.75rem;color:#777;line-height:1.6;margin-bottom:.75rem}
-.domain-topics{list-style:none;padding:0;margin-bottom:.75rem}
-.domain-topics li{font-size:.72rem;color:#666;padding:.2rem 0 .2rem .8rem;position:relative;line-height:1.45}
-.domain-topics li::before{content:"\2192";position:absolute;left:0;color:#d4af37;font-size:.6rem}
-.domain-meta{display:flex;gap:1rem;flex-wrap:wrap;padding-top:.75rem;border-top:1px solid #f0f0f0}
-.dm-item{font-size:.62rem;color:#999;display:flex;align-items:center;gap:.25rem}
-.dm-item strong{color:#555}
-.featured{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:2rem}
-.feat{background:#fff;border:1px solid #e8e8e8;border-radius:12px;padding:1.25rem;box-shadow:0 1px 3px rgba(0,0,0,0.04)}
-.feat-tag{font-size:.55rem;text-transform:uppercase;letter-spacing:.06em;font-weight:600;padding:.15rem .4rem;border-radius:4px;display:inline-block;margin-bottom:.5rem}
-.feat-tag.exec{background:rgba(212,175,55,0.1);color:#b8960b}
-.feat-tag.cert{background:rgba(34,197,94,0.1);color:#15803d}
-.feat-tag.workshop{background:rgba(59,130,246,0.1);color:#1d4ed8}
-.feat h4{font-size:.82rem;font-weight:600;color:#1a1a1a;margin-bottom:.35rem}
-.feat p{font-size:.7rem;color:#888;line-height:1.5;margin-bottom:.5rem}
-.feat-detail{font-size:.68rem;color:#aaa;line-height:1.5}
-.feat-price{font-size:.88rem;font-weight:700;color:#d4af37;margin-top:.5rem}
-.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:2rem}
-.price-card{background:#fff;border:1px solid #e8e8e8;border-radius:14px;padding:1.5rem;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,0.04)}
-.price-card.highlight{border-color:#d4af37;position:relative}
-.price-card.highlight::before{content:"Most Popular";position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:#d4af37;color:#fff;font-size:.55rem;padding:.2rem .6rem;border-radius:4px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
-.price-type{font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:#999;font-weight:600;margin-bottom:.5rem}
-.price-val{font-size:1.5rem;font-weight:700;color:#1a1a1a}
-.price-unit{font-size:.72rem;color:#aaa;margin-bottom:.75rem}
-.price-features{list-style:none;padding:0;text-align:left}
-.price-features li{font-size:.72rem;color:#666;padding:.3rem 0 .3rem .8rem;position:relative;line-height:1.4}
-.price-features li::before{content:"\2713";position:absolute;left:0;color:#d4af37;font-size:.65rem;font-weight:700}
-.bundle-row{display:flex;gap:1rem;margin-top:1rem;justify-content:center;flex-wrap:wrap}
-.bundle{font-size:.68rem;background:#fafafa;border:1px solid #e8e8e8;border-radius:8px;padding:.4rem .8rem;color:#666}
-.bundle strong{color:#d4af37}
-.partners{display:flex;gap:2rem;justify-content:center;align-items:center;flex-wrap:wrap;padding:1.5rem 0;margin-bottom:1rem}
-.partner{text-align:center}
-.partner-name{font-size:.75rem;font-weight:600;color:#1a1a1a}
-.partner-type{font-size:.6rem;color:#aaa;margin-top:.15rem}
-.cta-section{text-align:center;padding:2.5rem 0;border-top:1px solid #eee;margin-top:1rem}
-.cta-section h2{font-size:1.3rem;font-weight:700;color:#1a1a1a;margin-bottom:.5rem}
-.cta-section p{font-size:.82rem;color:#888;margin-bottom:1.5rem;max-width:500px;margin-left:auto;margin-right:auto;line-height:1.6}
-.cta-buttons{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1.5rem;border-radius:10px;font-size:.82rem;font-weight:600;text-decoration:none;transition:all .25s}
-.btn-gold{background:linear-gradient(135deg,#d4af37,#e8cc6e);color:#000}
-.btn-gold:hover{transform:translateY(-1px);box-shadow:0 4px 20px rgba(212,175,55,0.25)}
-.btn-outline{background:transparent;border:1px solid #ddd;color:#666}
-.btn-outline:hover{border-color:#d4af37;color:#b8960b}
-footer{border-top:1px solid #e8e8e8;padding:1.5rem 0;text-align:center}
-footer .copy{font-size:.65rem;color:#ccc}
-footer a{color:#d4af37;text-decoration:none}
-@media(max-width:900px){.formats{grid-template-columns:repeat(2,1fr)}.domains{grid-template-columns:1fr}.featured{grid-template-columns:1fr}.pricing-grid{grid-template-columns:1fr}}
-@media(max-width:500px){.formats{grid-template-columns:1fr}}
+:root{
+  --navy:#0A2540;--navy-deep:#081d35;--navy-soft:#16365A;
+  --gold:#C9A35B;--gold-soft:#D4B576;--gold-pale:rgba(201,163,91,.08);--gold-border:rgba(201,163,91,.25);
+  --purple:#7c5cd8;--purple-pale:rgba(124,92,216,.07);--purple-border:rgba(124,92,216,.2);
+  --text:#fff;--text-soft:rgba(255,255,255,.72);--text-mute:rgba(255,255,255,.45);
+  --border:rgba(255,255,255,.08);--border-strong:rgba(201,163,91,.25);
+}
+html,body{background:var(--navy)}
+body{font-family:'Inter','Helvetica Neue',Arial,sans-serif;color:var(--text);overflow-x:hidden;font-weight:400;line-height:1.6;-webkit-font-smoothing:antialiased}
+::selection{background:rgba(201,163,91,.35);color:#fff}
+a{color:inherit;text-decoration:none}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 60% 50% at 75% 25%,rgba(22,54,90,.65) 0%,transparent 65%);pointer-events:none;z-index:0}
 
-.domain-book{display:flex;gap:.75rem;margin-top:.75rem;align-items:center}
-.domain-book a{display:inline-flex;align-items:center;gap:.4rem;padding:.5rem 1rem;border-radius:8px;font-size:.72rem;font-weight:600;text-decoration:none;transition:all .2s;font-family:system-ui}
-.btn-book{background:linear-gradient(135deg,#d4af37,#e8cc6e);color:#000}
-.btn-book:hover{box-shadow:0 4px 12px rgba(212,175,55,.25);transform:translateY(-1px)}
-.btn-enquire{border:1.5px solid #d4af37;color:#d4af37;background:transparent}
-.btn-enquire:hover{background:rgba(212,175,55,.06)}
+/* ── NAV ── */
+header{position:fixed;top:0;width:100%;z-index:100;background:rgba(10,37,64,.88);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.05)}
+.nav{max-width:1280px;margin:0 auto;padding:0 2.5rem;height:80px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:baseline;gap:.4rem;text-decoration:none;color:#fff}
+.brand-tis{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.6rem;font-weight:500;letter-spacing:.04em}
+.brand-mark{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.6rem;font-weight:400;font-style:italic;color:var(--gold)}
+.brand-sub{font-size:.65rem;color:var(--text-mute);letter-spacing:.18em;text-transform:uppercase;margin-left:.5rem;border-left:1px solid rgba(255,255,255,.15);padding-left:.65rem;align-self:center}
+nav.primary{display:flex;align-items:center;gap:2.5rem}
+nav.primary a{font-size:.88rem;color:rgba(255,255,255,.8);transition:color .2s;font-weight:400}
+nav.primary a:hover,nav.primary a.active{color:var(--gold)}
+.nav-cta{padding:.65rem 1.4rem;border:1px solid rgba(255,255,255,.35);color:#fff;font-weight:500;border-radius:6px;font-size:.85rem;transition:all .2s}
+.nav-cta:hover{border-color:var(--gold);color:var(--gold)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{display:block;width:22px;height:1.5px;background:rgba(255,255,255,.7)}
+.mobile-nav{display:none;position:fixed;top:80px;left:0;right:0;background:var(--navy);border-bottom:1px solid rgba(255,255,255,.08);padding:1.5rem 2rem;z-index:99;flex-direction:column;gap:1.1rem}
+.mobile-nav a{font-size:.95rem;color:rgba(255,255,255,.8)}
+.mobile-nav.open{display:flex}
+
+/* ── EYEBROW ── */
+.eyebrow{display:inline-flex;align-items:center;gap:.75rem;font-size:.7rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem}
+.eyebrow::before{content:'';width:14px;height:1.5px;background:var(--gold);display:inline-block}
+.eyebrow.purple{color:var(--purple)}
+.eyebrow.purple::before{background:var(--purple)}
+
+/* ── PAGE HERO ── */
+.page-hero{padding:calc(80px + 6rem) 2rem 5rem;position:relative;border-bottom:1px solid var(--border);text-align:center}
+.page-title{font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;font-size:clamp(2.4rem,5.5vw,4.4rem);line-height:1.1;letter-spacing:-.012em;margin-bottom:1.5rem;color:#fff}
+.page-title em{font-style:italic;color:var(--gold);font-weight:400}
+.page-lead{font-size:1.05rem;line-height:1.85;color:var(--text-soft);max-width:720px;margin:0 auto 2.5rem;font-weight:400}
+.hero-meta{display:flex;justify-content:center;gap:3rem;flex-wrap:wrap;margin-top:2.5rem;padding-top:2.5rem;border-top:1px solid var(--border)}
+.hero-meta-item{}
+.hero-meta-label{font-size:.62rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--text-mute);margin-bottom:.3rem}
+.hero-meta-val{font-size:.92rem;color:#fff;font-weight:500}
+
+/* ── SECTIONS ── */
+.section{padding:6rem 2rem;position:relative;z-index:1}
+.section-inner{max-width:1200px;margin:0 auto}
+.section-head{text-align:center;max-width:760px;margin:0 auto 4rem}
+.section-head .eyebrow{justify-content:center}
+.section-title{font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;font-size:clamp(2rem,4.5vw,3.2rem);line-height:1.15;letter-spacing:-.012em;margin-bottom:1.25rem;color:#fff}
+.section-title em{font-style:italic;color:var(--gold);font-weight:400}
+.section-lead{font-size:1rem;line-height:1.85;color:var(--text-soft);max-width:640px;margin:0 auto;font-weight:400}
+
+.divider{height:1px;background:var(--border);margin:0;border:0}
+
+/* ── OVERVIEW TABLE ── */
+.overview-wrap{overflow-x:auto;margin:0 0 1rem}
+.tbl{width:100%;border-collapse:collapse;margin-top:0}
+.tbl thead tr{background:rgba(255,255,255,.04)}
+.tbl th{padding:1rem 1.25rem;text-align:left;font-size:.68rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);border-bottom:1px solid var(--border-strong)}
+.tbl td{padding:1rem 1.25rem;font-size:.9rem;color:var(--text-soft);border-bottom:1px solid var(--border);vertical-align:top;line-height:1.65}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr:hover td{background:rgba(255,255,255,.02)}
+.tbl strong{color:#fff;font-weight:500}
+.badge{display:inline-block;font-size:.65rem;font-weight:600;letter-spacing:.08em;padding:.25rem .65rem;border-radius:3px;text-transform:uppercase;white-space:nowrap}
+.badge-purple{background:var(--purple-pale);color:#a98ff0;border:1px solid var(--purple-border)}
+.badge-gold{background:var(--gold-pale);color:var(--gold-soft);border:1px solid var(--gold-border)}
+.badge-green{background:rgba(34,197,94,.07);color:#4ade80;border:1px solid rgba(34,197,94,.18)}
+.badge-blue{background:rgba(59,130,212,.08);color:#93c5fd;border:1px solid rgba(59,130,212,.2)}
+.threshold{display:inline-block;font-size:.68rem;font-weight:600;padding:.25rem .6rem;border-radius:3px;background:rgba(34,197,94,.08);color:#4ade80;border:1px solid rgba(34,197,94,.18);white-space:nowrap}
+
+/* ── PHASE BAND ── */
+.phase-band{display:flex;align-items:center;gap:1rem;padding:.8rem 1.3rem;border-radius:4px;margin-bottom:1.5rem}
+.phase-band.pre{background:var(--purple-pale);border:1px solid var(--purple-border)}
+.phase-band.cert{background:var(--gold-pale);border:1px solid var(--gold-border)}
+.phase-label{font-size:.6rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.phase-band.pre .phase-label{color:#a98ff0}
+.phase-band.cert .phase-label{color:var(--gold-soft)}
+.phase-title{font-size:.95rem;font-weight:600;color:#fff}
+.phase-meta{font-size:.8rem;color:var(--text-mute);margin-left:auto;text-align:right;line-height:1.4}
+
+/* ── COURSE CARDS ── */
+.course{border:1px solid var(--border);border-radius:6px;overflow:hidden;margin-bottom:1.75rem}
+.course-hdr{padding:1.4rem 1.8rem;display:flex;align-items:flex-start;gap:1.3rem;background:rgba(255,255,255,.03)}
+.course-tag{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.38rem .85rem;border-radius:3px;white-space:nowrap;flex-shrink:0;margin-top:.12rem}
+.course-tag.pre{background:var(--purple);color:#fff}
+.course-tag.cert{background:var(--gold);color:var(--navy-deep)}
+.course-title{font-size:1.15rem;font-weight:500;color:#fff;line-height:1.25;margin-bottom:.3rem}
+.course-sub{font-size:.8rem;color:var(--text-mute);font-style:italic;line-height:1.5}
+.course-goal{background:rgba(255,255,255,.02);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:1rem 1.8rem;font-size:.9rem;line-height:1.75;color:var(--text-soft)}
+.course-goal strong{color:#fff}
+.course-body{padding:1.8rem}
+
+/* ── MODULE BLOCKS ── */
+.module{margin-bottom:1.4rem;border:1px solid var(--border);border-radius:4px;overflow:hidden}
+.module:last-of-type{margin-bottom:0}
+.module-hdr{display:flex;align-items:center;gap:.85rem;padding:.8rem 1.2rem;border-bottom:1px solid var(--border)}
+.module-hdr.pre-mh{background:rgba(124,92,216,.06)}
+.module-hdr.cert-mh{background:rgba(201,163,91,.05)}
+.module-tag{font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.28rem .65rem;border-radius:3px;white-space:nowrap;flex-shrink:0}
+.module-tag.pre-mt{background:var(--purple);color:#fff}
+.module-tag.cert-mt{background:var(--gold);color:var(--navy-deep)}
+.module-title{font-size:.95rem;font-weight:600;color:#fff}
+.module-dur{margin-left:auto;font-size:.75rem;color:var(--text-mute);white-space:nowrap;flex-shrink:0}
+.module-body{padding:1.1rem 1.2rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.col-label{font-size:.6rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:.5rem}
+.col-label.topics{color:var(--text-mute)}
+.col-label.lab{color:#a98ff0}
+.col-label.lab-cert{color:var(--gold-soft)}
+.topic-list{font-size:.85rem;line-height:1.7;color:var(--text-soft)}
+.topic-list ul{padding-left:1.1rem}
+.topic-list ul li{margin-bottom:.3rem}
+.lab-box{border-radius:4px;padding:.85rem 1rem;font-size:.85rem;line-height:1.7;color:var(--text-soft)}
+.lab-box.pre-lab{background:var(--purple-pale);border:1px solid var(--purple-border)}
+.lab-box.cert-lab{background:var(--gold-pale);border:1px solid var(--gold-border)}
+.lab-title{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.4rem}
+.lab-box.pre-lab .lab-title{color:#a98ff0}
+.lab-box.cert-lab .lab-title{color:var(--gold-soft)}
+
+/* ── CAPSTONE ── */
+.capstone{margin-top:1.6rem;border:2px solid var(--gold);border-radius:4px;overflow:hidden}
+.capstone-hdr{background:rgba(201,163,91,.08);padding:.85rem 1.2rem;display:flex;align-items:center;gap:.85rem;border-bottom:1px solid var(--gold-border)}
+.capstone-tag{font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--gold);color:var(--navy-deep);padding:.28rem .65rem;border-radius:3px;flex-shrink:0}
+.capstone-title{font-size:.95rem;font-weight:600;color:#fff}
+.capstone-dur{margin-left:auto;font-size:.75rem;color:var(--text-mute);flex-shrink:0}
+.capstone-body{padding:1.2rem 1.4rem}
+.capstone-body p{font-size:.9rem;line-height:1.8;color:var(--text-soft);margin-bottom:.7rem}
+.capstone-body p:last-child{margin-bottom:0}
+.capstone-body strong{color:#fff}
+
+/* ── CASE STUDY BLOCK ── */
+.case-wrap{border:1px solid var(--border-strong);border-radius:6px;overflow:hidden;margin-bottom:1.75rem}
+.case-hdr{background:rgba(201,163,91,.06);padding:1.2rem 1.6rem;border-bottom:1px solid var(--border-strong)}
+.case-hdr-eyebrow{font-size:.62rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem}
+.case-hdr-title{font-size:1.1rem;font-weight:600;color:#fff}
+.case-body{padding:1.6rem}
+.case-body h4{font-size:.9rem;font-weight:600;color:var(--gold-soft);margin:1.2rem 0 .5rem}
+.case-body h4:first-child{margin-top:0}
+.case-body p{font-size:.9rem;line-height:1.8;color:var(--text-soft);margin-bottom:.7rem}
+.case-body ul,ol{padding-left:1.3rem;font-size:.9rem;line-height:1.75;color:var(--text-soft);margin-bottom:.7rem}
+.case-body ul li,ol li{margin-bottom:.3rem}
+.case-body strong{color:#fff}
+.case-divider{height:1px;background:var(--border);margin:1.2rem 0}
+
+/* ── ANSWER KEY ── */
+.ak-section{margin-bottom:1.5rem;border:1px solid var(--border);border-radius:4px;overflow:hidden}
+.ak-hdr{display:flex;align-items:center;gap:.85rem;padding:.85rem 1.2rem;border-bottom:1px solid var(--border)}
+.ak-hdr.s1{background:rgba(59,130,212,.06)}
+.ak-hdr.s2{background:rgba(34,197,94,.06)}
+.ak-hdr.s3{background:rgba(239,68,68,.06)}
+.ak-hdr.s4{background:rgba(201,163,91,.06)}
+.ak-pts{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.28rem .65rem;border-radius:3px;white-space:nowrap;flex-shrink:0}
+.ak-hdr.s1 .ak-pts{background:rgba(59,130,212,.12);color:#93c5fd;border:1px solid rgba(59,130,212,.2)}
+.ak-hdr.s2 .ak-pts{background:rgba(34,197,94,.1);color:#4ade80;border:1px solid rgba(34,197,94,.2)}
+.ak-hdr.s3 .ak-pts{background:rgba(239,68,68,.08);color:#fca5a5;border:1px solid rgba(239,68,68,.18)}
+.ak-hdr.s4 .ak-pts{background:var(--gold-pale);color:var(--gold-soft);border:1px solid var(--gold-border)}
+.ak-title{font-size:.95rem;font-weight:600;color:#fff}
+.ak-body{padding:1.1rem 1.2rem}
+.ak-item{display:flex;gap:.85rem;padding:.7rem 0;border-bottom:1px solid var(--border)}
+.ak-item:last-child{border-bottom:none}
+.ak-item-pts{font-size:.68rem;font-weight:700;letter-spacing:.06em;color:var(--gold-soft);background:var(--gold-pale);border:1px solid var(--gold-border);padding:.22rem .55rem;border-radius:3px;white-space:nowrap;flex-shrink:0;margin-top:.15rem}
+.ak-item-title{font-size:.88rem;font-weight:600;color:#fff;margin-bottom:.3rem}
+.ak-item-body{font-size:.85rem;line-height:1.7;color:var(--text-soft)}
+.ak-item-body strong{color:#fff}
+
+/* ── RUBRIC TABLE ── */
+.rubric-tbl{width:100%;border-collapse:collapse;font-size:.88rem}
+.rubric-tbl thead tr{background:rgba(255,255,255,.04)}
+.rubric-tbl th{padding:.85rem 1.1rem;text-align:left;font-size:.65rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);border-bottom:1px solid var(--border-strong)}
+.rubric-tbl td{padding:.85rem 1.1rem;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.65;color:var(--text-soft)}
+.rubric-tbl tr:last-child td{border-bottom:none}
+.rubric-tbl td strong{color:#fff}
+.weight{display:inline-block;font-size:.75rem;font-weight:700;padding:.25rem .6rem;border-radius:3px;background:rgba(255,255,255,.06);color:rgba(255,255,255,.8);border:1px solid var(--border)}
+
+/* ── OUTCOME ── */
+.outcome{margin-top:1.2rem;border-radius:4px;padding:.95rem 1.1rem;font-size:.88rem;line-height:1.75}
+.outcome.pre-out{background:var(--purple-pale);border:1px solid var(--purple-border)}
+.outcome.pre-out strong{color:#a98ff0}
+.outcome.cert-out{background:var(--gold-pale);border:1px solid var(--gold-border)}
+.outcome.cert-out strong{color:var(--gold-soft)}
+
+/* ── 2-COL ── */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-bottom:1.2rem}
+.info-box{background:rgba(255,255,255,.025);border:1px solid var(--border);border-radius:4px;padding:1rem 1.1rem}
+.info-box-label{font-size:.62rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem}
+.info-box ul{padding-left:1rem;font-size:.86rem;line-height:1.7;color:var(--text-soft)}
+.info-box ul li{margin-bottom:.25rem}
+
+/* ── CTA STRIP ── */
+.cta-strip{padding:6rem 2rem;text-align:center;background:linear-gradient(180deg,transparent,rgba(201,163,91,.04));border-top:1px solid var(--border);position:relative;z-index:1}
+.cta-strip h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;font-size:clamp(2rem,4vw,2.8rem);line-height:1.2;letter-spacing:-.01em;margin-bottom:2rem;color:#fff;max-width:680px;margin-left:auto;margin-right:auto}
+.cta-strip h2 em{font-style:italic;color:var(--gold);font-weight:400}
+.cta-btns{display:inline-flex;gap:1rem;flex-wrap:wrap;justify-content:center}
+.btn-gold{padding:.95rem 2.25rem;background:var(--gold);color:var(--navy-deep);font-weight:600;font-size:.92rem;border-radius:6px;text-decoration:none;transition:all .2s;display:inline-flex;align-items:center;gap:.5rem;border:1px solid var(--gold)}
+.btn-gold:hover{background:var(--gold-soft);border-color:var(--gold-soft)}
+.btn-outline{padding:.95rem 2.25rem;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:6px;font-size:.92rem;font-weight:500;transition:all .2s;display:inline-flex;align-items:center;gap:.5rem}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+
+/* ── FOOTER ── */
+footer{padding:5rem 2rem 2rem;border-top:1px solid var(--border);position:relative;z-index:1}
+.footer-grid{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3.5rem}
+.footer-brand{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.4rem;font-weight:500;color:#fff;display:flex;align-items:baseline;gap:.4rem}
+.footer-brand em{font-style:italic;color:var(--gold);font-weight:400}
+.footer-name{font-size:.95rem;font-weight:500;margin:1.5rem 0 .65rem;color:#fff}
+.footer-tagline{font-size:.85rem;color:var(--text-mute);line-height:1.75}
+.footer-tagline a{color:var(--gold)}
+.footer-col-title{font-size:.7rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:1.25rem}
+.footer-links{display:flex;flex-direction:column;gap:.7rem}
+.footer-links a{font-size:.88rem;color:var(--text-mute);transition:color .2s}
+.footer-links a:hover{color:#fff}
+.footer-bottom{max-width:1280px;margin:0 auto;padding-top:2.5rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-copy{font-size:.78rem;color:rgba(255,255,255,.3)}
+.footer-pillars{font-size:.7rem;letter-spacing:.16em;color:rgba(201,163,91,.7);text-transform:uppercase;font-weight:600}
+
+/* ── RESPONSIVE ── */
+@media(max-width:960px){.grid-2{grid-template-columns:1fr}.module-body{grid-template-columns:1fr}}
+@media(max-width:720px){nav.primary{display:none}.hamburger{display:flex}.footer-grid{grid-template-columns:1fr;gap:2.5rem}.nav{padding:0 1.5rem}.brand-sub{display:none}.hero-meta{gap:1.5rem}}
 </style>
 </head>
 <body>
 
-<header><div class="hdr">
-<a href="index.html" class="logo"><div class="logo-icon">ESG</div>ESG Navigator</a>
-<nav>
-<a href="index.html">Home</a>
-<a href="dashboard.html">Dashboard</a>
-<a href="assistant.html">Assistant</a>
-<a href="pricing.html">Pricing</a>
-<a href="training.html" class="active">Training</a>
-<a href="https://www.tis-holdings.com" target="_blank">TIS Holdings</a>
-</nav>
-</div></header>
+<header>
+  <div class="nav">
+    <a href="index.html" class="brand">
+      <span class="brand-tis">ESG</span><span class="brand-mark">Navigator</span>
+      <span class="brand-sub">by TIS Holdings</span>
+    </a>
+    <nav class="primary">
+      <a href="how-it-works.html">How It Works</a>
+      <a href="for-organisations.html">For Organisations</a>
+      <a href="for-practitioners.html">For Practitioners</a>
+      <a href="training.html" class="active">Academy</a>
+      <a href="partnerships.html">Partnerships</a>
+      <a href="governance.html">Governance</a>
+      <a href="https://app.esgnavigator.ai/login" class="nav-cta">Login</a>
+    </nav>
+    <div class="hamburger" onclick="document.getElementById('mob').classList.toggle('open')"><span></span><span></span><span></span></div>
+  </div>
+  <div class="mobile-nav" id="mob">
+    <a href="how-it-works.html">How It Works</a>
+    <a href="for-organisations.html">For Organisations</a>
+    <a href="for-practitioners.html">For Practitioners</a>
+    <a href="training.html">Academy</a>
+    <a href="partnerships.html">Partnerships</a>
+    <a href="governance.html">Governance</a>
+    <a href="contact.html">Contact</a>
+    <a href="https://app.esgnavigator.ai/login">Login &rarr;</a>
+  </div>
+</header>
 
-<div class="wrap">
+<!-- ═══ HERO ═══ -->
+<section class="page-hero">
+  <div class="eyebrow" style="display:inline-flex">TIS Academy Africa</div>
+  <h1 class="page-title">The complete pathway to<br><em>governance intelligence.</em></h1>
+  <p class="page-lead">From digital transformation readiness through to executive AI governance certification — a five-track programme built from the regulatory reality of Africa and the Middle East, not adapted from somewhere else.</p>
+  <div class="hero-meta">
+    <div class="hero-meta-item"><div class="hero-meta-label">Phase 1</div><div class="hero-meta-val">3 Pre-Certification Courses</div></div>
+    <div class="hero-meta-item"><div class="hero-meta-label">Phase 2</div><div class="hero-meta-val">3 Certification Tiers</div></div>
+    <div class="hero-meta-item"><div class="hero-meta-label">Delivery Hubs</div><div class="hero-meta-val">Johannesburg · Nairobi · Harare</div></div>
+    <div class="hero-meta-item"><div class="hero-meta-label">Standards</div><div class="hero-meta-val">ISO/IEC 42001 · NIST AI RMF · POPIA · Kenya DPA</div></div>
+    <div class="hero-meta-item"><div class="hero-meta-label">Academic Partners</div><div class="hero-meta-val">UJ · University of Venda</div></div>
+  </div>
+</section>
 
-<div class="hero">
-<div class="hero-label">Professional Development & Coaching</div>
-<h1>AI Governance, ESG Compliance & Digital Transformation Training</h1>
-<p>Sector-specific programmes across 8 domains — equipping leaders, professionals, and organisations with the governance capabilities demanded by global markets.</p>
-<div class="gold-div"></div>
-<div class="facilitator">
-<div class="fac-avatar">TR</div>
-<div class="fac-info">
-<div class="fac-name">Dr Terry Ramabulana</div>
-<div class="fac-title">PhD in AI Governance · Professor of Practice, University of Johannesburg<br>CEO & MD, TIS Holdings Pty Ltd · 25 years executive experience</div>
-</div>
-</div>
-</div>
+<!-- ═══ OVERVIEW TABLE ═══ -->
+<section class="section" style="padding-bottom:3rem">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="eyebrow">Pathway at a Glance</div>
+      <h2 class="section-title">Six tracks. <em>One progression.</em></h2>
+      <p class="section-lead">The pre-certification pathway ensures every candidate arrives at the main cohort with shared terminology and a passed diagnostic assessment. Certification tiers then deliver the credentials that IntelliMat client deployments demand.</p>
+    </div>
+    <div class="overview-wrap">
+      <table class="tbl">
+        <thead><tr><th>Track</th><th>Primary Focus</th><th>Audience</th><th>Format</th><th>Duration</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Pre-Cert 1: Digital Transformation &amp; AI Readiness</strong><br><span class="badge badge-purple">Pre-Certification</span></td><td>Business alignment, legacy integration, use-case selection</td><td>Executives, project managers, operational leads</td><td>40% Self-Paced / 60% Live Workshop</td><td><strong>2 Days</strong> · 12–14 hrs</td></tr>
+          <tr><td><strong>Pre-Cert 2: AI Governance, Risk &amp; Compliance</strong><br><span class="badge badge-purple">Pre-Certification</span></td><td>Regulatory frameworks, bias audits, ISO/NIST standards</td><td>Risk officers, legal/compliance teams, auditors</td><td>30% Self-Paced / 70% Case Labs</td><td><strong>3 Days</strong> · 18–21 hrs</td></tr>
+          <tr><td><strong>Pre-Cert 3: Practical AI Adoption &amp; Change Management</strong><br><span class="badge badge-purple">Pre-Certification</span></td><td>Workflow integration, human oversight, workforce upskilling</td><td>Department heads, product owners, technical leads</td><td>30% Self-Paced / 70% Simulation</td><td><strong>2 Days</strong> · 12–14 hrs</td></tr>
+          <tr><td><strong>Tier 1: SDART Practitioner Certification</strong><br><span class="badge badge-gold">Certification</span></td><td>SDART data ingestion, assessment &amp; reporting workflow</td><td>Sustainability professionals, ESG consultants</td><td>Cohort-based, blended</td><td>Cohort schedule</td></tr>
+          <tr><td><strong>Tier 2: Framework Specialist Modules</strong><br><span class="badge badge-gold">Certification</span></td><td>ISSB, TNFD, GISTM, King IV, GRI, JSE SDR, B-BBEE, ISO</td><td>Framework experts, verification practitioners</td><td>Modular</td><td>Per module</td></tr>
+          <tr><td><strong>Tier 3: SAIGE Executive Governance Programme</strong><br><span class="badge badge-gold">Certification</span></td><td>AI governance, ESG intelligence, regulatory positioning</td><td>Board, C-suite, Chief AI Officers, Audit chairs</td><td>Executive format</td><td>Executive schedule</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <table class="tbl" style="margin-top:1.5rem">
+      <thead><tr><th>Course</th><th>Format Split</th><th>Key Deliverable / Lab</th><th>Passing Threshold</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Pre-Cert 1: Digital Transformation</strong></td><td>40% Self-Paced / 60% Live Workshop</td><td>Enterprise AI Readiness Scorecard</td><td><span class="threshold">75% on diagnostic rubric</span></td></tr>
+        <tr><td><strong>Pre-Cert 2: AI GRC</strong></td><td>30% Self-Paced / 70% Case Labs</td><td>Algorithmic Impact Assessment (AIA)</td><td><span class="threshold">80% on compliance audit</span></td></tr>
+        <tr><td><strong>Pre-Cert 3: AI Adoption</strong></td><td>30% Self-Paced / 70% Simulation</td><td>Responsible AI Rollout &amp; Incident Plan</td><td><span class="threshold">80% on capstone defence</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
 
-<!-- Delivery Formats -->
-<div class="section">
-<div class="section-label">Delivery Formats</div>
-<h2>Flexible Learning for Every Organisation</h2>
-<div class="formats">
-<div class="fmt"><div class="fmt-icon">&#128187;</div><h4>Virtual Live</h4><p>Weekly online sessions<br>2 hours per session<br>Interactive facilitation</p></div>
-<div class="fmt"><div class="fmt-icon">&#127970;</div><h4>In-Person</h4><p>On-premise delivery<br>Full-day workshops<br>Group bookings available</p></div>
-<div class="fmt"><div class="fmt-icon">&#127891;</div><h4>Certificate</h4><p>3–5 day intensive<br>Assessment included<br>TIS Holdings certification</p></div>
-<div class="fmt"><div class="fmt-icon">&#128188;</div><h4>Executive</h4><p>1–2 day programmes<br>Board & C-suite focus<br>Strategic orientation</p></div>
-</div>
-</div>
+<hr class="divider">
 
-<!-- 8 Domains -->
-<div class="section">
-<div class="section-label">The 8 Domains</div>
-<h2>Comprehensive Curriculum Aligned to Industry Requirements</h2>
-<p class="section-sub">Each domain runs over a maximum of 12 weeks with weekly online sessions. Companies can book group on-premise delivery with custom pricing.</p>
+<!-- ═══ PHASE 1 — PRE-CERT ═══ -->
+<section class="section">
+  <div class="section-inner">
+    <div class="phase-band pre">
+      <div class="phase-label">Phase 1</div>
+      <div class="phase-title">Pre-Certification Pathway — Digital Transformation &amp; AI Adoption</div>
+      <div class="phase-meta">3 Courses · 7 Days · 42–49 hrs · Blended Delivery</div>
+    </div>
 
-<div class="domains">
+    <!-- PRE-CERT 1 -->
+    <div class="course">
+      <div class="course-hdr">
+        <div class="course-tag pre">Pre-Cert 1</div>
+        <div>
+          <div class="course-title">Digital Transformation &amp; AI Readiness</div>
+          <div class="course-sub">Executives · Project managers · Operational leads &nbsp;|&nbsp; 2 Days (12–14 hrs) &nbsp;|&nbsp; 40% Self-Paced / 60% Live Workshop</div>
+        </div>
+      </div>
+      <div class="course-goal"><strong>Goal:</strong> Align leadership and delivery teams on business value and data prerequisites before selecting AI tools.</div>
+      <div class="course-body">
+        <div class="module"><div class="module-hdr pre-mh"><div class="module-tag pre-mt">M1</div><div class="module-title">Digital Strategy &amp; Infrastructure Maturity</div><div class="module-dur">3 hrs</div></div><div class="module-body"><div><div class="col-label topics">Topics</div><div class="topic-list"><ul><li>Legacy ERP/CRM bottlenecks and integration debt</li><li>Hybrid cloud vs. on-premise trade-offs for African enterprises</li><li>Bandwidth and compute constraints across SADC and East Africa</li><li>5-stage Digital Maturity Matrix: Reactive → Aware → Defined → Managed → Optimised</li></ul></div></div><div><div class="col-label lab">Practical Lab</div><div class="lab-box pre-lab"><div class="lab-title">Digital Maturity Scorecard</div>Score a sample mid-sized African financial or telecoms enterprise using the 5-stage matrix. Identify the top three infrastructure constraints blocking AI deployment and propose a remediation sequence.</div></div></div></div>
+        <div class="module"><div class="module-hdr pre-mh"><div class="module-tag pre-mt">M2</div><div class="module-title">AI Fundamentals for Decision-Makers</div><div class="module-dur">3 hrs</div></div><div class="module-body"><div><div class="col-label topics">Topics</div><div class="topic-list"><ul><li>Rule-based RPA vs. predictive ML vs. generative AI — a decision-maker's map</li><li>Foundational model limitations: hallucination, context windows, training cutoffs</li><li>Build-vs.-buy economics for African enterprises</li><li>Identifying "AI washing" in vendor pitches</li></ul></div></div><div><div class="col-label lab">Practical Lab</div><div class="lab-box pre-lab"><div class="lab-title">Technology Matching Exercise</div>Match six real-world African enterprise bottlenecks (e.g., SASSA fraud detection, mobile money dispute resolution) to the simplest viable technology — avoiding over-engineering.</div></div></div></div>
+        <div class="module"><div class="module-hdr pre-mh"><div class="module-tag pre-mt">M3</div><div class="module-title">High-Value Use-Case Selection</div><div class="module-dur">3 hrs</div></div><div class="module-body"><div><div class="col-label topics">Topics</div><div class="topic-list"><ul><li>Value-feasibility prioritisation matrices</li><li>Total cost of ownership (TCO) modelling</li><li>Defining non-technical KPIs: NPS lift, churn reduction, compliance cost avoidance</li><li>Pilot scoping: avoiding over-scoped MVPs</li></ul></div></div><div><div class="col-label lab">Practical Lab</div><div class="lab-box pre-lab"><div class="lab-title">1-Page Business Case</div>Draft a structured one-page business case for a high-priority use case (credit scoring, fraud detection, ESG data extraction, or customer support triage). Include value hypothesis, feasibility rating, and three measurable KPIs.</div></div></div></div>
+        <div class="module"><div class="module-hdr pre-mh"><div class="module-tag pre-mt">M4</div><div class="module-title">Data as a Strategic Asset</div><div class="module-dur">3 hrs</div></div><div class="module-body"><div><div class="col-label topics">Topics</div><div class="topic-list"><ul><li>Master data management architecture</li><li>Unstructured data hygiene and consent management under POPIA and Kenya DPA</li><li>Data lineage tracking — the foundation for SDART ingestion</li><li>Data quality dimensions: completeness, accuracy, validity, currency</li></ul></div></div><div><div class="col-label lab">Practical Lab</div><div class="lab-box pre-lab"><div class="lab-title">Data Quality Blocker Identification</div>Identify critical data quality blockers in a mock customer dataset. Flag POPIA consent gaps, missing lineage metadata, and format inconsistencies using the SDART quality dimensions framework.</div></div></div></div>
+        <div class="outcome pre-out"><strong>Outcome:</strong> Completed Enterprise AI Readiness Scorecard, shortlisted use-case register, and mapped data quality gap report. <strong>Passing threshold: 75% on diagnostic rubric.</strong></div>
+      </div>
+    </div>
 
-<div class="domain">
-<div class="domain-head"><div class="domain-num">01</div><h3>AI Governance & Ethics</h3></div>
-<p>Foundational programme for leaders managing AI systems, covering governance frameworks, responsible AI principles, and organisational implementation.</p>
-<ul class="domain-topics">
-<li>AI governance frameworks and oversight structures</li>
-<li>Responsible AI principles and ethical deployment</li>
-<li>Risk assessment for AI systems</li>
-<li>King IV and AI — board-level accountability</li>
-<li>Bias detection, fairness, and transparency</li>
-</ul>
-<div class="domain-meta"><div class="dm-item"><strong>12 weeks</strong> · Weekly</div><div class="dm-item"><strong>R35,000</strong> per participant</div><div class="dm-item"><strong>Certificate:</strong> AI Governance Practitioner</div></div>
-<div class="domain-book"><a href="https://book.titan.email/tis-holdings/ai-governance-training" target="_blank" class="btn-book">&#128197; Book Consultation</a><a href="mailto:info@tisholdings.co.za?subject=Training+Enquiry+-+AI+Governance+%26+Ethics" class="btn-enquire">&#9993; Enquire</a></div>
-</div>
+    <!-- PRE-CERT 2 -->
+    <div class="course">
+      <div class="course-hdr">
+        <div class="course-tag pre">Pre-Cert 2</div>
+        <div>
+          <div class="course-title">AI Governance, Risk &amp; Compliance (GRC)</div>
+          <div class="course-sub">Risk officers · Legal/compliance teams · Auditors &nbsp;|&nbsp; 3 Days (18–21 hrs) &nbsp;|&nbsp; 30% Self-Paced / 70% Case Labs</div>
+        </div>
+      </div>
+      <div class="course-goal"><strong>Goal:</strong> Equip practitioners to build auditable governance structures satisfying local regulators and international standards. This is the core bridge into the certification programme.</div>
+      <div class="course-body">
+        <div class="module"><div class="module-hdr pre-mh"><div class="module-tag pre-mt">M1</div><div class="module-title">African &amp; Global Regulatory Landscapes</div><div class="module-dur">5 hrs</div></div><div class="module-body"><div><div class="col-label topics">Topics</div><div class="topic-list"><ul><li>POPIA Section 71: automated decision-making rights and objection procedures</li><li>Kenya Data Protection Act: automated processing, data subject rights, cross-border transfers</li><li>AU Continental AI Strategy: sovereignty, inclusion, continental data infrastructure</li><li>EU AI Act: extraterritorial reach — implications for African BPOs, exporters, and SaaS providers</li><li>Jurisdiction matrix: which rules apply, to whom, and when</li></ul></div></div><div><div class="col-label lab">Practical Lab</div><div class="lab-box pre-lab"><div class="lab-title">Cross-Border Regulatory Gap Analysis</div>Conduct a cross-border gap analysis for an AI tool deployed across SADC and East African jurisdictions simultaneously. Produce a jurisdiction obligation matrix: applicable law, Article/Section, obligation type, responsible party.</div></div></div></div>
+        <div class="module"><div class="module-hdr pre-mh"><div class="module-tag pre-mt">M2</div><div class="module-title">International Governance Standards</div><div class="module-dur">5 hrs</div></div><div class="module-body"><div><div class="col-label topics">Topics</div><div class="topic-list"><ul><li>ISO/IEC 42001: AI Management System (AIMS) — scope, context, leadership, planning, evaluation</li><li>ISO/IEC 42001 Clause 5 (Leadership): AI policy, roles, responsibilities, board accountability</li><li>NIST AI RMF: Govern, Map, Measure, Manage — practical function mapping</li><li>Mapping ISO/IEC 42001 onto existing ISO 27001 / ISO 9001 management systems</li></ul></div></div><div><div class="col-label lab">Practical Lab</div><div class="lab-box pre-lab"><div class="lab-title">AI Policy Charter Draft</div>Draft an AI Policy Charter aligned with ISO/IEC 42001 Clause 5 (Leadership). Include governance scope statement, roles and responsibilities table, board accountability clause, and AI ethical principles declaration.</div></div></div></div>
+        <div class="module"><div class="module-hdr pre-mh"><div class="module-tag pre-mt">M3</div><div class="module-title">Algorithmic Risk &amp; Impact Assessments</div><div class="module-dur">5 hrs</div></div><div class="module-body"><div><div class="col-label topics">Topics</div><div class="topic-list"><ul><li>Proxy discrimination: protected attributes, correlates, and indirect bias vectors</li><li>Local linguistic/cultural representation gaps in African training data</li><li>Explainability vs. accuracy trade-offs in high-stakes decisions (credit, hiring)</li><li>Socio-economic impact assessment methodology</li><li>SAIGE alignment: how IntelliMat's audit trail satisfies AIA requirements</li></ul></div></div><div><div class="col-label lab">Practical Lab</div><div class="lab-box pre-lab"><div class="lab-title">Full Algorithmic Impact Assessment (AIA)</div>Complete a full AIA for a high-risk credit or hiring model in the South African or Kenyan market. Include: purpose statement, data sources, bias risk rating, explainability approach, affected demographics, recommended controls. <em>This is the Course 2 formal deliverable.</em></div></div></div></div>
+        <div class="module"><div class="module-hdr pre-mh"><div class="module-tag pre-mt">M4</div><div class="module-title">Accountability &amp; Third-Party Vendor Risk</div><div class="module-dur">4 hrs</div></div><div class="module-body"><div><div class="col-label topics">Topics</div><div class="topic-list"><ul><li>Board oversight duties under King IV and ISO/IEC 42001</li><li>RACI matrices for AI lifecycle: development, deployment, monitoring, decommission</li><li>Vendor due diligence questionnaire (DDQ) design</li><li>Indemnity clauses and liability allocation for AI-generated errors</li><li>Human-in-the-loop (HITL) contractual obligations vs. technical implementation</li></ul></div></div><div><div class="col-label lab">Practical Lab</div><div class="lab-box pre-lab"><div class="lab-title">Contract Red-Flag Review</div>Review a sample SaaS AI vendor contract. Identify and annotate high-risk clauses: insufficient liability caps, missing HITL obligations, weak data subject rights, inadequate audit-access rights. Produce a negotiation priority list.</div></div></div></div>
+        <div class="outcome pre-out"><strong>Outcome:</strong> Completed AIA (formal deliverable), jurisdiction obligation matrix, ISO/IEC 42001 gap analysis, AI Policy Charter draft, annotated vendor contract. <strong>Passing threshold: 80% on compliance audit rubric.</strong></div>
+      </div>
+    </div>
 
-<div class="domain">
-<div class="domain-head"><div class="domain-num">02</div><h3>Governance, Risk & Compliance</h3></div>
-<p>Corporate governance, risk management, and compliance frameworks covering King IV, ESG integration, and regulatory landscape.</p>
-<ul class="domain-topics">
-<li>Corporate governance frameworks and board structures</li>
-<li>ESG risk identification and assessment</li>
-<li>Compliance management systems</li>
-<li>King IV principles and application</li>
-<li>Internal audit and assurance in ESG context</li>
-</ul>
-<div class="domain-meta"><div class="dm-item"><strong>12 weeks</strong> · Weekly</div><div class="dm-item"><strong>R24,000</strong> per participant</div><div class="dm-item"><strong>Certificate:</strong> GRC Professional</div></div>
-<div class="domain-book"><a href="https://book.titan.email/tis-holdings/governance-risk-and-compliance-grc-automation" target="_blank" class="btn-book">&#128197; Book Consultation</a><a href="mailto:info@tisholdings.co.za?subject=Training+Enquiry+-+Governance+Risk+%26+Compliance" class="btn-enquire">&#9993; Enquire</a></div>
-</div>
+    <!-- PRE-CERT 3 -->
+    <div class="course">
+      <div class="course-hdr">
+        <div class="course-tag pre">Pre-Cert 3</div>
+        <div>
+          <div class="course-title">Practical AI Adoption &amp; Change Management</div>
+          <div class="course-sub">Department heads · Product owners · Technical leads &nbsp;|&nbsp; 2 Days (12–14 hrs) &nbsp;|&nbsp; 30% Self-Paced / 70% Simulation</div>
+        </div>
+      </div>
+      <div class="course-goal"><strong>Goal:</strong> Transition governance frameworks into daily operational controls, human oversight, and workforce adoption. Policy without execution is documentation.</div>
+      <div class="course-body">
+        <div class="module"><div class="module-hdr pre-mh"><div class="module-tag pre-mt">M1</div><div class="module-title">Operationalising Responsible AI</div><div class="module-dur">4 hrs</div></div><div class="module-body"><div><div class="col-label topics">Topics</div><div class="topic-list"><ul><li>Translating AI policy into engineering SOPs and operational runbooks</li><li>Model cards: purpose, intended use, out-of-scope use, performance metrics, limitations</li><li>Dataset nutrition labels: provenance, consent status, known gaps, refresh cadence</li><li>Continuous logging: what to capture, retention periods, auditability requirements</li></ul></div></div><div><div class="col-label lab">Practical Lab</div><div class="lab-box pre-lab"><div class="lab-title">Model Card Production</div>Populate a standardised Model Card for an internal generative AI assistant (e.g., an ESG document summariser). Include intended use, out-of-scope warnings, performance benchmarks, known failure modes, and human oversight checkpoint definitions.</div></div></div></div>
+        <div class="module"><div class="module-hdr pre-mh"><div class="module-tag pre-mt">M2</div><div class="module-title">Human Oversight &amp; Incident Response</div><div class="module-dur">4 hrs</div></div><div class="module-body"><div><div class="col-label topics">Topics</div><div class="topic-list"><ul><li>HITL vs. HOTL — design criteria for each; SAIGE checkpoint alignment</li><li>Model drift: detection triggers, re-evaluation gates, rollback procedures</li><li>Prompt injection attacks: anatomy, detection, mitigation</li><li>Data leakage in generative AI pipelines: PII exposure, retrieval poisoning</li><li>Incident classification: severity tiers, response timelines, regulatory notification obligations</li></ul></div></div><div><div class="col-label lab">Practical Lab</div><div class="lab-box pre-lab"><div class="lab-title">Tabletop Crisis Simulation</div>Live simulation: respond to a model hallucination event causing a customer-facing compliance breach in an ESG reporting context. Work through: detection, severity classification, escalation path, regulatory notification decision, post-incident review. Produce a completed Incident Response Playbook.</div></div></div></div>
+        <div class="module"><div class="module-hdr pre-mh"><div class="module-tag pre-mt">M3</div><div class="module-title">Workforce Adoption &amp; Cultural Change</div><div class="module-dur">3 hrs</div></div><div class="module-body"><div><div class="col-label topics">Topics</div><div class="topic-list"><ul><li>Identifying and managing "shadow AI" in operational teams</li><li>Drafting Acceptable Use Policies (AUPs) for generative AI tools</li><li>Role redesign: augmentation vs. displacement framing for African labour markets</li><li>Building cross-functional AI champion networks</li></ul></div></div><div><div class="col-label lab">Practical Lab</div><div class="lab-box pre-lab"><div class="lab-title">90-Day Rollout Plan</div>Create a 90-day internal communications and upskilling rollout plan for a generative AI tool deployment. Include: stakeholder communication schedule, training touchpoints by role, champion network structure, shadow AI monitoring protocol.</div></div></div></div>
 
-<div class="domain">
-<div class="domain-head"><div class="domain-num">03</div><h3>ESG Leadership & Sustainability</h3></div>
-<p>Strategic ESG programme covering environmental, social, and governance frameworks, reporting standards, and sustainability strategy.</p>
-<ul class="domain-topics">
-<li>ESG frameworks — GRI, SASB, ISSB, TCFD</li>
-<li>Climate risk and carbon management</li>
-<li>Social impact measurement and reporting</li>
-<li>JSE Sustainability Disclosure Guidance</li>
-<li>Stakeholder engagement and materiality</li>
-</ul>
-<div class="domain-meta"><div class="dm-item"><strong>12 weeks</strong> · Weekly</div><div class="dm-item"><strong>R28,000</strong> per participant</div><div class="dm-item"><strong>Certificate:</strong> ESG Leadership</div></div>
-<div class="domain-book"><a href="https://book.titan.email/tis-holdings/intro" target="_blank" class="btn-book">&#128197; Book Consultation</a><a href="mailto:info@tisholdings.co.za?subject=Training+Enquiry+-+ESG+Leadership+%26+Sustainability" class="btn-enquire">&#9993; Enquire</a></div>
-</div>
+        <div class="capstone">
+          <div class="capstone-hdr">
+            <div class="capstone-tag">Capstone</div>
+            <div class="capstone-title">Pre-Certification Readiness Dossier — Certification Gateway</div>
+            <div class="capstone-dur">3 hrs</div>
+          </div>
+          <div class="capstone-body">
+            <p><strong>Format:</strong> Candidates receive a comprehensive case file for a mid-sized African financial services or mining organisation preparing to scale AI across two jurisdictions. They independently produce a <strong>Pre-Certification Readiness Dossier</strong> covering four sections: ① AI readiness gap assessment, ② regulatory risk register (POPIA, Kenya DPA, ISO/IEC 42001), ③ risk mitigation controls (bias-testing plan, HITL design, vendor DDQ), ④ 6-month AI governance roadmap with RACI accountability and incident escalation paths.</p>
+            <p><strong>Defence:</strong> Dossier submitted 48 hours before the final session. Candidates present a 10-minute summary to the facilitator panel. <strong>80% or above required to unlock Tier 1 SDART Practitioner cohort entry.</strong></p>
+          </div>
+        </div>
 
-<div class="domain">
-<div class="domain-head"><div class="domain-num">04</div><h3>ISO Management Systems</h3></div>
-<p>Implementation-focused training across ISO 14001, 45001, 50001, and 27001 with practical gap analysis and audit preparation.</p>
-<ul class="domain-topics">
-<li>ISO 14001 Environmental Management implementation</li>
-<li>ISO 45001 Occupational Health & Safety</li>
-<li>ISO 50001 Energy Management</li>
-<li>ISO 27001 Information Security</li>
-<li>Integrated management systems and audit readiness</li>
-</ul>
-<div class="domain-meta"><div class="dm-item"><strong>12 weeks</strong> · Weekly</div><div class="dm-item"><strong>R35,000</strong> per participant</div><div class="dm-item"><strong>Certificate:</strong> ISO Implementation Specialist</div></div>
-<div class="domain-book"><a href="https://book.titan.email/tis-holdings/intro" target="_blank" class="btn-book">&#128197; Book Consultation</a><a href="mailto:info@tisholdings.co.za?subject=Training+Enquiry+-+ISO+Management+Systems" class="btn-enquire">&#9993; Enquire</a></div>
-</div>
+        <div class="outcome pre-out"><strong>Outcome:</strong> Responsible AI Rollout &amp; Incident Plan, completed Model Card, 90-day rollout plan, and a submitted and defended Pre-Certification Readiness Dossier. <strong>Passing threshold: 80% on capstone defence. Dossier pass = Tier 1 entry qualification.</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-<div class="domain">
-<div class="domain-head"><div class="domain-num">05</div><h3>Mining Compliance & GISTM</h3></div>
-<p>Sector-specific programme covering GISTM tailings management, Mining Charter, Mine Health & Safety Act, and environmental compliance for mining operations.</p>
-<ul class="domain-topics">
-<li>GISTM implementation and conformance</li>
-<li>Mine Health & Safety Act compliance</li>
-<li>Mining Charter requirements and reporting</li>
-<li>Environmental impact and rehabilitation</li>
-<li>Community engagement and social licence</li>
-</ul>
-<div class="domain-meta"><div class="dm-item"><strong>12 weeks</strong> · Weekly</div><div class="dm-item"><strong>R42,000</strong> per participant</div><div class="dm-item"><strong>Certificate:</strong> Mining ESG Compliance</div></div>
-<div class="domain-book"><a href="https://book.titan.email/tis-holdings/intro" target="_blank" class="btn-book">&#128197; Book Consultation</a><a href="mailto:info@tisholdings.co.za?subject=Training+Enquiry+-+Mining+Compliance+%26+GISTM" class="btn-enquire">&#9993; Enquire</a></div>
-</div>
+<hr class="divider">
 
-<div class="domain">
-<div class="domain-head"><div class="domain-num">06</div><h3>Data Analytics & Business Intelligence</h3></div>
-<p>Data-driven decision making programme covering analytics tools, ESG data management, dashboard design, and business intelligence for compliance.</p>
-<ul class="domain-topics">
-<li>ESG data collection and management</li>
-<li>Dashboard design and KPI development</li>
-<li>Data governance and quality assurance</li>
-<li>Reporting automation and analytics</li>
-<li>Data lineage and audit trail management</li>
-</ul>
-<div class="domain-meta"><div class="dm-item"><strong>12 weeks</strong> · Weekly</div><div class="dm-item"><strong>R25,000</strong> per participant</div><div class="dm-item"><strong>Certificate:</strong> ESG Data Analytics</div></div>
-<div class="domain-book"><a href="https://book.titan.email/tis-holdings/intro" target="_blank" class="btn-book">&#128197; Book Consultation</a><a href="mailto:info@tisholdings.co.za?subject=Training+Enquiry+-+Data+Analytics+%26+BI" class="btn-enquire">&#9993; Enquire</a></div>
-</div>
+<!-- ═══ CAPSTONE CASE STUDY ═══ -->
+<section class="section">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="eyebrow">Capstone Case Study</div>
+      <h2 class="section-title">Zambezi-Rift Microfinance <em>Holdings</em></h2>
+      <p class="section-lead">The official capstone case study prompt and facilitator answer key. Candidates receive Part 1 only. Part 2 is for facilitator and instructional designer use.</p>
+    </div>
 
-<div class="domain">
-<div class="domain-head"><div class="domain-num">07</div><h3>Digital Transformation</h3></div>
-<p>Process automation and digital strategy programme covering RPA, cloud architecture, platform modernisation, and AI-powered workflow design.</p>
-<ul class="domain-topics">
-<li>Digital transformation strategy and roadmapping</li>
-<li>Robotic Process Automation (RPA) fundamentals</li>
-<li>Cloud architecture for compliance platforms</li>
-<li>AI-powered process automation</li>
-<li>Change management for digital adoption</li>
-</ul>
-<div class="domain-meta"><div class="dm-item"><strong>12 weeks</strong> · Weekly</div><div class="dm-item"><strong>R28,000</strong> per participant</div><div class="dm-item"><strong>Certificate:</strong> Digital Transformation</div></div>
-<div class="domain-book"><a href="https://book.titan.email/tis-holdings/intro" target="_blank" class="btn-book">&#128197; Book Consultation</a><a href="mailto:info@tisholdings.co.za?subject=Training+Enquiry+-+Digital+Transformation" class="btn-enquire">&#9993; Enquire</a></div>
-</div>
+    <!-- PART 1 — CANDIDATE PROMPT -->
+    <div class="case-wrap">
+      <div class="case-hdr">
+        <div class="case-hdr-eyebrow">Part 1 — Candidate Prompt</div>
+        <div class="case-hdr-title">Pre-Certification Readiness Dossier — Candidate Assignment</div>
+      </div>
+      <div class="case-body">
+        <h4>Scenario: Zambezi-Rift Microfinance Holdings (ZRMH)</h4>
+        <p>ZRMH is a fast-growing digital lender headquartered in Johannesburg, South Africa, with active retail operations in Nairobi, Kenya, and Harare, Zimbabwe. ZRMH serves 1.2 million underbanked SMEs and gig-economy workers via a mobile app.</p>
 
-<div class="domain">
-<div class="domain-head"><div class="domain-num">08</div><h3>Climate & Carbon Management</h3></div>
-<p>Specialised programme on climate risk, carbon accounting, ISSB disclosure, and transition planning for net-zero commitments.</p>
-<ul class="domain-topics">
-<li>Carbon accounting — Scope 1, 2, and 3 emissions</li>
-<li>ISSB climate disclosure (IFRS S1/S2)</li>
-<li>Climate scenario analysis and TCFD</li>
-<li>Transition planning and net-zero pathways</li>
-<li>Carbon markets and offset strategies</li>
-</ul>
-<div class="domain-meta"><div class="dm-item"><strong>12 weeks</strong> · Weekly</div><div class="dm-item"><strong>R25,000</strong> per participant</div><div class="dm-item"><strong>Certificate:</strong> Climate & Carbon Management</div></div>
-<div class="domain-book"><a href="https://book.titan.email/tis-holdings/intro" target="_blank" class="btn-book">&#128197; Book Consultation</a><a href="mailto:info@tisholdings.co.za?subject=Training+Enquiry+-+Climate+%26+Carbon+Management" class="btn-enquire">&#9993; Enquire</a></div>
-</div>
+        <h4>The Initiative — "Project Simba"</h4>
+        <p>To reduce loan processing times from 48 hours to under 5 minutes, ZRMH's executive team has procured <strong>FinScore AI</strong> — a third-party cloud-based automated underwriting tool developed by a European vendor.</p>
 
-</div>
-</div>
+        <h4>Current Operational Context</h4>
+        <p><strong>1. Data &amp; Infrastructure:</strong> ZRMH's core banking data sits on an aging on-premise SQL database with inconsistent customer demographic records (missing gender/region tags for 35% of Kenyan users). To train and run FinScore AI, ZRMH plans to ingest mobile money transaction logs, smartphone metadata (battery habits, app usage), and call-log frequency.</p>
+        <p><strong>2. Deployment Plan:</strong> FinScore AI will automatically approve or reject loans under $1,500 without human intervention. Rejected applicants receive a generic SMS: <em>"Your loan application did not meet our automated credit criteria."</em></p>
+        <p><strong>3. Vendor Terms:</strong> The vendor's standard SaaS agreement states that FinScore AI's algorithm is proprietary ("black box"), prohibits ZRMH from auditing the underlying weights, and grants the vendor perpetual rights to use ZRMH's borrower data to improve its global model.</p>
+        <p><strong>4. Internal Adoption:</strong> Branch loan officers in Harare and Nairobi have not been briefed on Project Simba. Meanwhile, customer service agents have already begun pasting sensitive customer complaints into public generative AI tools (e.g., free ChatGPT accounts) to draft faster email replies.</p>
 
-<!-- Featured Programmes -->
-<div class="section" style="border-top:1px solid #eee;padding-top:2.5rem">
-<div class="section-label">Featured Programmes</div>
-<h2>Short Courses & Executive Workshops</h2>
+        <div class="case-divider"></div>
 
-<div class="featured">
-<div class="feat"><span class="feat-tag exec">Executive</span><h4>AI Fundamentals for Leaders</h4><p>Strategic overview of AI capabilities, risks, and governance for board members and C-suite executives.</p><div class="feat-detail">1 day · Max 10 participants</div><div class="feat-price">R18,000 per participant</div></div>
-<div class="feat"><span class="feat-tag cert">Certificate</span><h4>GISTM Implementation</h4><p>Intensive programme on Global Industry Standard on Tailings Management conformance and audit readiness.</p><div class="feat-detail">3 days · Max 15 participants</div><div class="feat-price">R42,000 per participant</div></div>
-<div class="feat"><span class="feat-tag workshop">Workshop</span><h4>ESG Essentials</h4><p>One-day foundational workshop covering ESG frameworks, reporting standards, and compliance requirements.</p><div class="feat-detail">1 day · Max 25 participants</div><div class="feat-price">R12,000 per participant</div></div>
-<div class="feat"><span class="feat-tag cert">Certificate</span><h4>ISO 27001 Implementation</h4><p>Comprehensive information security management system implementation with practical exercises.</p><div class="feat-detail">4 days · Max 15 participants</div><div class="feat-price">R48,000 per participant</div></div>
-<div class="feat"><span class="feat-tag exec">Executive</span><h4>King IV Essentials</h4><p>Board governance programme covering King IV principles, ESG committee formation, and oversight frameworks.</p><div class="feat-detail">1 day · Max 10 participants</div><div class="feat-price">R18,000 per participant</div></div>
-<div class="feat"><span class="feat-tag workshop">Workshop</span><h4>Carbon Accounting</h4><p>Hands-on workshop covering Scope 1, 2, and 3 emissions calculation, reporting, and reduction strategies.</p><div class="feat-detail">2 days · Max 20 participants</div><div class="feat-price">R25,000 per participant</div></div>
-</div>
-</div>
+        <h4>Your Assignment — Pre-Certification Readiness Dossier (max. 1,500 words)</h4>
+        <p>As the appointed <strong>AI Governance &amp; Transformation Lead</strong>, prepare a Pre-Certification Readiness Dossier for the ZRMH Board Risk Committee addressing four mandatory sections:</p>
+        <ol>
+          <li><strong>Digital &amp; Data Readiness Audit (25%)</strong> — Identify three critical infrastructure or data bottlenecks that must be resolved before deploying FinScore AI, and recommend one immediate architectural fix.</li>
+          <li><strong>Regulatory &amp; Standards Gap Analysis (30%)</strong> — Identify specific legal breaches across South Africa (POPIA) and Kenya (Data Protection Act, 2019), and map three urgent controls required under ISO/IEC 42001 or the NIST AI RMF.</li>
+          <li><strong>Algorithmic Risk &amp; Vendor Governance (25%)</strong> — Detail two major algorithmic/fairness risks in FinScore AI's data inputs and list three non-negotiable redlines for renegotiating the vendor contract.</li>
+          <li><strong>Operational Adoption &amp; Incident Roadmap (20%)</strong> — Design a Human-in-the-Loop (HITL) escalation workflow, an immediate action plan to stop "shadow AI" in customer service, and a 90-day staff change-management rollout.</li>
+        </ol>
+      </div>
+    </div>
 
-<!-- Pricing -->
-<div class="section" style="border-top:1px solid #eee;padding-top:2.5rem">
-<div class="section-label">Investment</div>
-<h2>Per-Participant Pricing</h2>
+    <!-- PART 2 — ANSWER KEY -->
+    <div class="case-wrap">
+      <div class="case-hdr">
+        <div class="case-hdr-eyebrow">Part 2 — Facilitator Answer Key &amp; Grading Guide</div>
+        <div class="case-hdr-title">Sample Answers · Pass Benchmark: 80 / 100</div>
+      </div>
+      <div class="case-body" style="padding-bottom:.5rem">
 
-<div class="pricing-grid">
-<div class="price-card">
-<div class="price-type">Workshop</div>
-<div class="price-val">R3,500</div>
-<div class="price-unit">per person · 1 day</div>
-<ul class="price-features">
-<li>Half or full-day workshop</li>
-<li>Course materials included</li>
-<li>Certificate of attendance</li>
-<li>Virtual or in-person</li>
-</ul>
-</div>
-<div class="price-card highlight">
-<div class="price-type">Short Course</div>
-<div class="price-val">R6,500</div>
-<div class="price-unit">per person · 2 days</div>
-<ul class="price-features">
-<li>Two-day intensive programme</li>
-<li>Practical exercises included</li>
-<li>Assessment and certification</li>
-<li>Post-course support (30 days)</li>
-</ul>
-</div>
-<div class="price-card">
-<div class="price-type">Certificate</div>
-<div class="price-val">R12,500</div>
-<div class="price-unit">per person · 3–5 days</div>
-<ul class="price-features">
-<li>Full certificate programme</li>
-<li>Comprehensive assessment</li>
-<li>TIS Holdings certification</li>
-<li>Post-course support (90 days)</li>
-</ul>
-</div>
-</div>
+        <div class="ak-section">
+          <div class="ak-hdr s1"><div class="ak-pts">25 pts</div><div class="ak-title">Section 1 — Digital &amp; Data Readiness Audit</div></div>
+          <div class="ak-body">
+            <div class="ak-item"><div class="ak-item-pts">6 pts</div><div><div class="ak-item-title">Bottleneck 1 — Legacy Integration Latency</div><div class="ak-item-body">Pushing real-time mobile telemetry from an aging on-premise SQL database to a cloud API will cause timeout failures, directly undermining the 5-minute approval KPI. The database was not designed for concurrent real-time reads at scale.</div></div></div>
+            <div class="ak-item"><div class="ak-item-pts">7 pts</div><div><div class="ak-item-title">Bottleneck 2 — Missing Demographic Labels (highest value)</div><div class="ak-item-body">With 35% of Kenyan records missing demographic tags, ZRMH cannot run disaggregated fairness testing to detect regional or gender bias. Any fairness claim made without this data is undefendable in a regulatory audit.</div></div></div>
+            <div class="ak-item"><div class="ak-item-pts">6 pts</div><div><div class="ak-item-title">Bottleneck 3 — Invasive / Unstructured Telemetry</div><div class="ak-item-body">Ingesting smartphone battery habits and call-log frequency creates massive data-cleaning overhead and violates data minimisation principles under both POPIA and the Kenya DPA. This data has no demonstrated predictive validity for creditworthiness.</div></div></div>
+            <div class="ak-item"><div class="ak-item-pts">6 pts</div><div><div class="ak-item-title">Recommended Architectural Fix</div><div class="ak-item-body">Build a secure, staged cloud data lake / API middleware layer with automated data validation schemas. Restrict ingestion strictly to <strong>verified financial and mobile-money cashflow data</strong>. Implement real-time demographic completeness checks at intake, with hard blocks on incomplete records entering the scoring pipeline.</div></div></div>
+          </div>
+        </div>
 
-<div class="bundle-row">
-<div class="bundle"><strong>3 programmes:</strong> 10% discount</div>
-<div class="bundle"><strong>5 programmes:</strong> 15% discount</div>
-<div class="bundle"><strong>10+ programmes:</strong> 20% discount</div>
-<div class="bundle"><strong>Annual partnership:</strong> 25% discount</div>
-</div>
+        <div class="ak-section">
+          <div class="ak-hdr s2"><div class="ak-pts">30 pts</div><div class="ak-title">Section 2 — Regulatory &amp; Standards Gap Analysis</div></div>
+          <div class="ak-body">
+            <div class="ak-item"><div class="ak-item-pts">8 pts</div><div><div class="ak-item-title">South Africa — POPIA Section 71 Breach</div><div class="ak-item-body">Fully automated loan rejections without human recourse violate <strong>Section 71 of POPIA</strong>, which protects data subjects from decisions based solely on automated processing unless appropriate safeguards are in place — including the right to make representations to a responsible person and to obtain human intervention. The generic SMS rejection satisfies none of these requirements.</div></div></div>
+            <div class="ak-item"><div class="ak-item-pts">8 pts</div><div><div class="ak-item-title">Kenya — Data Protection Act 2019 Breaches (two required)</div><div class="ak-item-body"><strong>Section 35 (Automated Individual Decision-Making):</strong> Requires notifying the applicant that automated profiling is in use and providing a mechanism to request human reconsideration of any automated decision.<br><br><strong>Section 48 (Cross-Border Data Transfers):</strong> Sending Kenyan borrower data to a European cloud vendor requires proof of commensurate data protection safeguards and either explicit consent or regulatory notification to the Office of the Data Protection Commissioner.</div></div></div>
+            <div class="ak-item"><div class="ak-item-pts">14 pts</div><div><div class="ak-item-title">ISO/IEC 42001 &amp; NIST AI RMF Controls (three required)</div><div class="ak-item-body"><strong>NIST AI RMF — GOVERN 1.2 &amp; MAP 2.3:</strong> Establish formal AI risk tolerances and document intended use boundaries before deployment. ZRMH has not completed either step.<br><br><strong>ISO/IEC 42001 — Clause 6.1.4 (AI System Impact Assessment):</strong> Mandate a formal Algorithmic Impact Assessment (AIA) prior to go-live. No AIA has been conducted for FinScore AI.<br><br><strong>ISO/IEC 42001 — Clause 8.4 (Transparency &amp; Explainability):</strong> Replace the generic SMS rejection with meaningful, actionable adverse-action explanations that allow the applicant to understand and contest the basis of the decision.</div></div></div>
+          </div>
+        </div>
 
-<p style="text-align:center;font-size:.75rem;color:#999;margin-top:1.5rem">Group on-premise bookings and enterprise training packages available on request.<br>Contact <a href="mailto:info@tisholdings.co.za" style="color:#d4af37;text-decoration:none">info@tisholdings.co.za</a> or <a href="https://book.titan.email/tis-holdings" target="_blank" style="color:#d4af37;text-decoration:none">book a consultation</a> for custom proposals.</p>
-</div>
+        <div class="ak-section">
+          <div class="ak-hdr s3"><div class="ak-pts">25 pts</div><div class="ak-title">Section 3 — Algorithmic Risk &amp; Vendor Governance</div></div>
+          <div class="ak-body">
+            <div class="ak-item"><div class="ak-item-pts">5 pts</div><div><div class="ak-item-title">Algorithmic Risk 1 — Proxy Discrimination</div><div class="ak-item-body">Smartphone metadata (battery levels, device type, call frequency) often functions as a proxy for socio-economic status, rural connectivity gaps, or gender roles — systematically penalising low-income or rural borrowers who may be creditworthy but appear unfavourable to a model trained on European consumption patterns.</div></div></div>
+            <div class="ak-item"><div class="ak-item-pts">5 pts</div><div><div class="ak-item-title">Algorithmic Risk 2 — Model Drift / Contextual Mismatch</div><div class="ak-item-body">A European-built credit model lacks calibration for African informal-sector cashflows — seasonal agricultural income, stokvel / chama group savings cycles, and mobile money micro-transaction patterns. The model will produce systematically biased outputs for the majority of ZRMH's target market.</div></div></div>
+            <div class="ak-item"><div class="ak-item-pts">5 pts</div><div><div class="ak-item-title">Redline 1 — Data Ownership &amp; Secondary Training Prohibition</div><div class="ak-item-body">Strike the clause granting the vendor perpetual rights to use ZRMH customer data to improve its global model. Mandate strict tenant data isolation. ZRMH borrower data must not leave ZRMH's control without explicit consent.</div></div></div>
+            <div class="ak-item"><div class="ak-item-pts">5 pts</div><div><div class="ak-item-title">Redline 2 — Right to Audit &amp; Explainability</div><div class="ak-item-body">Require local explainability outputs (e.g., SHAP/LIME feature-importance scores) for every individual loan decision, and contractual rights to annual third-party algorithmic audit. The current "black box" prohibition is incompatible with POPIA Section 71 and ISO/IEC 42001 Clause 8.4.</div></div></div>
+            <div class="ak-item"><div class="ak-item-pts">5 pts</div><div><div class="ak-item-title">Redline 3 — Regulatory Indemnity &amp; SLA Liability</div><div class="ak-item-body">Vendor must warrant compliance with POPIA and Kenya DPA security standards and <strong>indemnify ZRMH against regulatory fines</strong> caused by vendor-side model defects or data breaches. Current SLA terms are silent on regulatory liability — an unacceptable gap for a licensed financial institution.</div></div></div>
+          </div>
+        </div>
 
-<!-- Academic Partners -->
-<div class="section" style="border-top:1px solid #eee;padding-top:2rem">
-<div class="section-label">Academic & Strategic Partners</div>
-<h2 style="text-align:center;margin-bottom:1.5rem">Trusted By Leading Institutions</h2>
-<div class="partners">
-<div class="partner"><div class="partner-name">University of Johannesburg</div><div class="partner-type">Academic Partnership · AI Governance</div></div>
-<div class="partner"><div class="partner-name">University of Venda</div><div class="partner-type">5-Year Agreement · Digital Transformation</div></div>
-<div class="partner"><div class="partner-name">IBM</div><div class="partner-type">Business Partner Plus · watsonx</div></div>
-<div class="partner"><div class="partner-name">Anthropic</div><div class="partner-type">AI Partnership · Claude</div></div>
-<div class="partner"><div class="partner-name">ISO</div><div class="partner-type">Standards4Sustainability Programme</div></div>
-</div>
-</div>
+        <div class="ak-section">
+          <div class="ak-hdr s4"><div class="ak-pts">20 pts</div><div class="ak-title">Section 4 — Operational Adoption &amp; Incident Roadmap</div></div>
+          <div class="ak-body">
+            <div class="ak-item"><div class="ak-item-pts">7 pts</div><div><div class="ak-item-title">HITL Escalation Workflow</div><div class="ak-item-body">Implement a <strong>confidence-band routing rule</strong>: auto-approve high-confidence scores (above a validated threshold); auto-flag borderline rejections and any customer-contested rejection into a 24-hour human review queue staffed by trained loan officers in Nairobi, Harare, and Johannesburg. All routed decisions must be documented with officer rationale and stored in the audit log.</div></div></div>
+            <div class="ak-item"><div class="ak-item-pts">6 pts</div><div><div class="ak-item-title">Containing Shadow AI</div><div class="ak-item-body">Immediately issue an interim <strong>Generative AI Acceptable Use Policy (AUP)</strong> banning PII and customer data from all public LLMs. If technically feasible, block public AI domains (ChatGPT, Gemini, etc.) on the corporate network. Concurrently procure an enterprise-licensed, zero-data-retention AI workspace (e.g., ChatGPT Enterprise or equivalent) for customer service agents to use safely within policy.</div></div></div>
+            <div class="ak-item"><div class="ak-item-pts">7 pts</div><div><div class="ak-item-title">90-Day Change Management Rollout</div><div class="ak-item-body"><strong>Days 1–30:</strong> Appoint regional AI Champions in each hub (Johannesburg, Nairobi, Harare). Conduct full briefings for all branch loan officers on Project Simba scope, their revised role (managing complex SME underwriting and HITL appeals), and the AUP. Issue the AUP company-wide.<br><br><strong>Days 31–60:</strong> Conduct sandbox pilot testing with shadow scoring — FinScore AI runs in parallel with human officers to compare outcomes and identify systematic bias before go-live.<br><br><strong>Days 61–90:</strong> Phased production go-live with weekly drift and bias monitoring reports submitted to the Board Risk Committee. Trigger the HITL escalation workflow from day one of go-live.</div></div></div>
+          </div>
+        </div>
 
-<!-- CTA -->
-<div class="cta-section">
-<h2>Invest in Your Organisation's ESG Capability</h2>
-<p>Education is the bedrock of all industries. Equip your team with the governance, compliance, and digital transformation skills demanded by global markets.</p>
-<div class="cta-buttons">
-<a href="https://book.titan.email/tis-holdings" target="_blank" class="btn btn-gold">&#128197; Book Training Consultation</a>
-<a href="/dashboard.html" class="btn btn-outline">View Platform</a>
-<a href="https://www.tis-holdings.com" class="btn btn-outline" target="_blank">TIS Holdings &#8594;</a>
-</div>
-</div>
+      </div>
+    </div>
 
-</div>
+    <!-- RUBRIC -->
+    <div class="section-head" style="margin-top:3rem;text-align:left;max-width:100%">
+      <div class="eyebrow purple">Evaluation Rubric</div>
+      <h3 style="font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;font-size:1.8rem;color:#fff;margin-bottom:.5rem">Pre-Certification Capstone — <em>Grading Guide</em></h3>
+      <p style="font-size:.93rem;color:var(--text-soft);line-height:1.75;max-width:720px">Pass threshold: 80/100. Scores 70–79% trigger a remediation review. Below 70% requires course re-take before the next cohort intake. Each criterion is independently scored by two facilitators; divergence &gt;10 points triggers a third adjudicator.</p>
+    </div>
+    <div class="overview-wrap">
+      <table class="rubric-tbl">
+        <thead><tr><th>Criterion</th><th>Weight</th><th>What Facilitators Evaluate</th><th>Common Failure Modes</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1. Strategic &amp; Data Alignment</strong></td><td><span class="weight">25%</span></td><td style="color:var(--text-soft)">AI use cases accurately tied to measurable business outcomes. Foundational data gaps (quality, lineage, consent) correctly identified and sequenced. Roadmap reflects realistic delivery capacity.</td><td style="color:var(--text-mute)">Vague KPIs. Data gaps listed but not prioritised. Roadmap ignores data remediation as a prerequisite to model deployment.</td></tr>
+          <tr><td><strong>2. Regulatory &amp; Standards Precision</strong></td><td><span class="weight">30%</span></td><td style="color:var(--text-soft)">Correctly applies POPIA Section 71, Kenya DPA automated decision-making obligations, and ISO/IEC 42001 or NIST AI RMF controls with specific clause references. Jurisdiction-specific obligations not generalised.</td><td style="color:var(--text-mute)">Conflating POPIA and GDPR. Citing ISO/IEC 42001 without mapping specific clauses. Missing cross-border transfer obligations. Treating EU AI Act as directly applicable without extraterritorial analysis.</td></tr>
+          <tr><td><strong>3. Risk Mitigation &amp; Technical Controls</strong></td><td><span class="weight">25%</span></td><td style="color:var(--text-soft)">Specific, realistic bias-testing protocols. HITL checkpoints positioned at genuine decision nodes. Vendor governance measures with named contractual levers. Controls proportionate to the risk level of each use case.</td><td style="color:var(--text-mute)">Generic controls copied from templates. HITL checkpoints placed at non-decision points. No differentiation between high-risk and low-risk use cases. Vendor governance limited to "request SOC 2 report."</td></tr>
+          <tr><td><strong>4. Operational Feasibility</strong></td><td><span class="weight">20%</span></td><td style="color:var(--text-soft)">Clear RACI with named role types (not generic departments). Credible incident escalation with time-bound response tiers. Workforce change management appropriate to the organisation's size, sector, and geography.</td><td style="color:var(--text-mute)">RACI with "IT Department" as a catch-all. Incident response without time commitments. Change management plan ignoring frontline workers. 90-day roadmap with no milestones in days 1–30.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ═══ PHASE 2 — CERTIFICATION ═══ -->
+<section class="section">
+  <div class="section-inner">
+    <div class="phase-band cert">
+      <div class="phase-label">Phase 2</div>
+      <div class="phase-title">TIS Academy Africa Certification Programme</div>
+      <div class="phase-meta">3 Tiers · Entry requires Capstone pass · Cohort-based &amp; Modular</div>
+    </div>
+
+    <!-- TIER 1 -->
+    <div class="course">
+      <div class="course-hdr"><div class="course-tag cert">Tier 1</div><div><div class="course-title">SDART Practitioner Certification</div><div class="course-sub">Sustainability professionals · ESG consultants · Reporting officers &nbsp;|&nbsp; Cohort-based delivery</div></div></div>
+      <div class="course-goal"><strong>Goal:</strong> Certify practitioners in the full SDART data ingestion, assessment, and reporting workflow. Tier 1 graduates can deploy SDART independently for clients across Southern and East Africa.</div>
+      <div class="course-body">
+        <div class="grid-2">
+          <div class="info-box"><div class="info-box-label">Curriculum</div><ul><li>SDART data ingestion process end-to-end</li><li>Integrity dimensions: completeness, accuracy, validity, currency</li><li>IntelliMat assessment workflow: intake → scoring → framework mapping</li><li>SAIGE governance layer: citations, confidence scoring, audit trail</li><li>Structured reporting outputs: draft, review, release</li><li>Client deployment methodology and support protocols</li></ul></div>
+          <div class="info-box"><div class="info-box-label">Who Should Apply</div><ul><li>ESG and sustainability consultants</li><li>Reporting officers and analysts</li><li>B-BBEE verification agency practitioners</li><li>CSI / SED programme operators</li><li>Environmental compliance officers</li><li>Pre-Cert pathway graduates (priority intake)</li></ul></div>
+        </div>
+        <div class="outcome cert-out"><strong>Outcome:</strong> Certified to deploy SDART independently for clients across Southern and East Africa. Prerequisite for all Tier 2 specialist modules. Cohort sizes are limited.</div>
+      </div>
+    </div>
+
+    <!-- TIER 2 -->
+    <div class="course">
+      <div class="course-hdr"><div class="course-tag cert">Tier 2</div><div><div class="course-title">Framework Specialist Modules</div><div class="course-sub">Framework experts · Sector specialists · Verification practitioners &nbsp;|&nbsp; Modular — taken individually or as a full track</div></div></div>
+      <div class="course-goal"><strong>Goal:</strong> Deliver framework-specific depth — the assessment criteria, evidence standards, and disclosure mechanics required for defensible client work in each regulatory instrument.</div>
+      <div class="course-body">
+        <div class="overview-wrap">
+          <table class="tbl">
+            <thead><tr><th>Module</th><th>Framework</th><th>Coverage</th></tr></thead>
+            <tbody>
+              <tr><td><strong>ISSB / IFRS S1 &amp; S2</strong></td><td><span class="badge badge-blue">International</span></td><td>Climate-related financial disclosures, general sustainability requirements, TCFD alignment, assurance-ready outputs</td></tr>
+              <tr><td><strong>TNFD</strong></td><td><span class="badge badge-green">Nature</span></td><td>Nature-related Financial Disclosures — LEAP approach, dependency and impact assessment, sector-specific metrics</td></tr>
+              <tr><td><strong>GISTM</strong></td><td><span class="badge badge-gold">Mining</span></td><td>Global Industry Standard on Tailings Management — full 77 requirements, evidence hierarchy, independent review obligations</td></tr>
+              <tr><td><strong>King IV</strong></td><td><span class="badge badge-blue">South Africa</span></td><td>Corporate governance, board accountability, stakeholder inclusive model, 17 principles and recommended practices</td></tr>
+              <tr><td><strong>GRI Standards</strong></td><td><span class="badge badge-green">International</span></td><td>Topic standards, sector disclosures, assurance-ready reporting, materiality determination</td></tr>
+              <tr><td><strong>JSE SDR</strong></td><td><span class="badge badge-blue">South Africa</span></td><td>JSE Sustainability &amp; Climate Disclosure Requirements — mandatory vs. encouraged disclosures, assurance obligations</td></tr>
+              <tr><td><strong>B-BBEE Specialist</strong></td><td><span class="badge badge-gold">South Africa</span></td><td>Generic Scorecard automation — element-level analysis across all 5 pillars, sector charter cross-reference</td></tr>
+              <tr><td><strong>ISO 14001 / 45001 / 50001</strong></td><td><span class="badge badge-green">ISO</span></td><td>Environmental management, occupational health &amp; safety, energy management — audit criteria and implementation evidence</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="outcome cert-out"><strong>Outcome:</strong> Framework-specific certification recognised for verification, assurance, and advisory mandates across Africa and the Middle East. Each module is a discrete standalone credential.</div>
+      </div>
+    </div>
+
+    <!-- TIER 3 -->
+    <div class="course">
+      <div class="course-hdr"><div class="course-tag cert">Tier 3</div><div><div class="course-title">SAIGE Executive Governance Programme</div><div class="course-sub">Board members · C-suite · Chief AI Officers · Audit &amp; Risk Committee chairs &nbsp;|&nbsp; Executive format</div></div></div>
+      <div class="course-goal"><strong>Goal:</strong> Build the oversight capability required to govern AI-driven ESG reporting — not just receive it. Not a technical course. A governance programme.</div>
+      <div class="course-body">
+        <div class="grid-2">
+          <div class="info-box"><div class="info-box-label">Programme Themes</div><ul><li>AI governance frameworks and board accountability</li><li>ESG intelligence in board oversight and audit committee work</li><li>Regulatory positioning: CSRD, ISSB, TNFD — what boards must demonstrate</li><li>Double materiality and audit exposure for listed entities</li><li>Responsible AI policy design at enterprise level</li><li>Questioning AI systems: what to ask, demand, and reject</li></ul></div>
+          <div class="info-box"><div class="info-box-label">Who Should Attend</div><ul><li>Non-executive directors (JSE-listed and SOE)</li><li>Group CEOs and Group CFOs</li><li>Chief Sustainability Officers</li><li>Chief AI / Data Officers</li><li>Audit and Risk Committee members</li><li>Investment officers at institutional investors</li></ul></div>
+        </div>
+        <div class="outcome cert-out"><strong>Outcome:</strong> Executive certification under the SAIGE governance framework. Leaders leave with the vocabulary, oversight posture, and governance questions required to govern AI-driven ESG reporting — and hold the people and systems responsible for it to account.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ CTA STRIP ═══ -->
+<section class="cta-strip">
+  <h2>Ready to begin the <em>pathway?</em></h2>
+  <p style="font-size:1rem;line-height:1.85;color:var(--text-soft);max-width:600px;margin:0 auto 2rem">Pre-Certification cohorts are forming now across Johannesburg, Nairobi, and Harare. Tier 1 applications are open. Cohort sizes are limited across all tracks.</p>
+  <div class="cta-btns">
+    <a href="contact.html" class="btn-gold">Apply for TIS Academy &rarr;</a>
+    <a href="for-practitioners.html" class="btn-outline">Certification Overview</a>
+  </div>
+</section>
 
 <footer>
-<div class="copy">&copy; 2026 <a href="https://www.tis-holdings.com">TIS Holdings Pty Ltd</a> &mdash; ESG Navigator. Powered by Anthropic Claude &amp; IBM watsonx. PURPOSE drives behaviour.</div>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand"><span>ESG</span><em>Navigator</em></div>
+      <p class="footer-name">TIS Holdings (Pty) Ltd</p>
+      <p class="footer-tagline">Governance Intelligence for Africa and Beyond.<br>Reg. No. 2007/020605/07<br><br>21 Woodlands Drive, Building 2<br>Woodmead, Johannesburg 2191<br><a href="mailto:terryr@tis-holdings.com">terryr@tis-holdings.com</a></p>
+    </div>
+    <div>
+      <p class="footer-col-title">Platform</p>
+      <div class="footer-links">
+        <a href="how-it-works.html">How It Works</a>
+        <a href="catchment-model.html">Catchment Model</a>
+        <a href="about.html">About</a>
+        <a href="https://www.tis-holdings.com" target="_blank" rel="noopener">TIS Holdings</a>
+      </div>
+    </div>
+    <div>
+      <p class="footer-col-title">Academy</p>
+      <div class="footer-links">
+        <a href="training.html">Full Programme</a>
+        <a href="for-practitioners.html">Certification Tiers</a>
+        <a href="contact.html">Apply / Enrol</a>
+      </div>
+    </div>
+    <div>
+      <p class="footer-col-title">Engage</p>
+      <div class="footer-links">
+        <a href="for-organisations.html">For Organisations</a>
+        <a href="partnerships.html">Partnerships</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+    <div>
+      <p class="footer-col-title">Trust</p>
+      <div class="footer-links">
+        <a href="governance.html">Governance</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="paia.html">PAIA Manual</a>
+        <a href="https://app.esgnavigator.ai/login">Login</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">&copy; 2026 TIS Holdings (Pty) Ltd. All rights reserved. POPIA Information Officer: Dr. Terry Ramabulana.</p>
+    <p class="footer-pillars">Purpose &middot; Accountability &middot; Responsibility &middot; Governance &middot; Integrity</p>
+  </div>
 </footer>
 
+<script>document.querySelectorAll('nav.primary a, .mobile-nav a').forEach(a=>{if(a.getAttribute('href')==='training.html')a.classList.add('active')});</script>
 </body>
 </html>
